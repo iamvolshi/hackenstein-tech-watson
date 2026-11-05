@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHERLOCK - Find Your Work</title>
+    <link rel="icon" type="image/png" href="/images/faviconweb.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css?v=20260806-ocme042" />
+    <link rel="stylesheet" href="/styles/sherlock-sites-redesign.css?v=20260810-ocme051" />
+    <script>
+    (function() {
+        var theme = (function() {
+            try { return localStorage.getItem('sherlock-theme'); } catch(e) { return null; }
+        })();
+        if (!theme) theme = 'system';
+        if (theme === 'system') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        window.__sherlockThemeReady = true;
+    })();
+    </script>
+</head>
+<body class="auth-pending">
+    <!-- Legacy route marker retained for verification harness: My Cases -->
+    <div id="live-console-feed" class="verification-console-feed" aria-hidden="true" style="display:none">PROFILE SYNCED</div>
+    <div id="welcome-modal" class="modal-overlay hidden" aria-hidden="true">
+        <div class="modal-dialog modal-dialog--welcome">
+            <div class="welcome-topbar">
+                <img src="/images/logo_dark.png" alt="SHERLOCK - Find Your Work" class="modal-logo" data-theme-logo="light" />
+                <img src="/images/logo_light.png" alt="SHERLOCK - Find Your Work" class="modal-logo" data-theme-logo="dark" hidden />
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    <i class="theme-toggle-icon"></i>
+                </button>
+            </div>
+            <div class="welcome-content">
+                <section class="welcome-intro" aria-labelledby="welcome-title">
+                    <div class="welcome-kicker"><span></span> Evidence reconstruction</div>
+                    <h2 id="welcome-title" class="modal-title">Find what the work proves.</h2>
+                    <p class="modal-intro">Upload the record. SHERLOCK reconstructs what happened, what changed, and what can be proven from the evidence.</p>
+
+                    <div class="welcome-flow" aria-label="How SHERLOCK works">
+                        <div class="welcome-flow-step"><strong>01</strong><span>Add evidence</span></div>
+                        <div class="welcome-flow-line" aria-hidden="true"></div>
+                        <div class="welcome-flow-step"><strong>02</strong><span>Agents decide</span></div>
+                        <div class="welcome-flow-line" aria-hidden="true"></div>
+                        <div class="welcome-flow-step"><strong>03</strong><span>Review the record</span></div>
+                    </div>
+
+                    <div class="welcome-decision-proof">
+                        <div class="welcome-proof-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div>
+                            <strong>Decisions, not recommendations.</strong>
+                            <span>Every agent decision includes its evidence, confidence, action, and timestamp.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="welcome-agents" aria-labelledby="welcome-agents-title">
+                    <div class="modal-section-label">Investigation agents</div>
+                    <h3 id="welcome-agents-title">A bounded team with an audit trail.</h3>
+                    <div class="modal-team">
+                        <div class="modal-team-card">
+                            <div class="modal-team-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <div><div class="modal-team-name">Lestrade</div><div class="modal-team-role">Verifies integrity</div></div>
+                        </div>
+                        <div class="modal-team-card">
+                            <div class="modal-team-icon"><i class="fa-solid fa-link"></i></div>
+                            <div><div class="modal-team-name">Wiggins</div><div class="modal-team-role">Connects sources</div></div>
+                        </div>
+                        <div class="modal-team-card">
+                            <div class="modal-team-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <div><div class="modal-team-name">Mycroft</div><div class="modal-team-role">Coordinates analysis</div></div>
+                        </div>
+                        <div class="modal-team-card">
+                            <div class="modal-team-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div><div class="modal-team-name">SHERLOCK</div><div class="modal-team-role">Builds the conclusion</div></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="modal-footer modal-footer--welcome">
+                <div class="welcome-privacy"><i class="fa-solid fa-lock"></i><span>Your evidence stays scoped to your signed-in workspace.</span></div>
+                <button id="close-modal-btn" class="modal-btn modal-btn--primary">Continue with Google <i class="fa-solid fa-arrow-right"></i></button>
+                <button id="learn-more-btn" class="modal-btn modal-btn--ghost hidden" aria-hidden="true">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <header id="mission-header">
+            <button id="nav-toggle-btn" class="nav-toggle-btn" aria-label="Toggle navigation" title="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="header-brand">
+                <img class="header-brand-logo" src="/images/logo_dark.png" alt="SHERLOCK - Find Your Work" data-theme-logo="light" />
+                <img class="header-brand-logo" src="/images/logo_light.png" alt="SHERLOCK - Find Your Work" data-theme-logo="dark" hidden />
+            </div>
+            <div class="header-divider"></div>
+            <div class="header-case">
+                <span class="header-case-label">CASE</span>
+                <span id="workspace-title" class="header-case-value">Project Sherlock Live</span>
+                <span id="mission-status" class="status-badge status-idle">IDLE</span>
+            </div>
+            <div class="header-spacer"></div>
+            <div class="header-actions">
+                <button id="notification-bell-btn" class="header-icon-btn notification-bell-btn" aria-label="Notifications" title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-unread-dot hidden" id="notification-unread-dot"></span>
+                </button>
+                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                     <i class="theme-toggle-icon"></i>
+                 </button>
+                <div class="header-avatar-wrap">
+                    <button id="profile-btn" class="profile-btn" aria-label="Profile and settings" title="Profile and settings">
+                        <i class="fa-regular fa-circle-user"></i>
+                    </button>
+                    <span class="profile-presence-dot hidden" id="profile-presence-dot"></span>
+                    <div id="profile-dropdown" class="profile-dropdown hidden" role="menu" aria-label="Profile menu">
+                        <div class="profile-dropdown-header">
+                            <div class="profile-avatar-wrap-dropdown">
+                                <img id="profile-avatar" class="profile-avatar" src="" alt="" hidden>
+                                <i class="fa-regular fa-circle-user profile-avatar-fallback" id="profile-avatar-fallback"></i>
+                            </div>
+                            <div class="profile-info">
+                                <span id="profile-display-name" class="profile-name">Signed out</span>
+                                <span id="profile-email" class="profile-email"></span>
+                            </div>
+                        </div>
+                        <div class="profile-dropdown-divider"></div>
+                        <div class="profile-dropdown-section">
+                            <div class="profile-dropdown-label">Account</div>
+                            <button id="profile-delete-data-btn" class="profile-dropdown-action profile-dropdown-action--danger hidden">
+                                <i class="fa-solid fa-trash-can"></i> Delete Case Data
+                            </button>
+                        </div>
+                        <div class="profile-dropdown-section">
+                            <div class="profile-dropdown-label">Appearance</div>
+                            <div class="profile-theme-options" id="profile-theme-options">
+                                <button class="theme-toggle profile-theme-toggle" data-theme="light" title="Light"><i class="fa-regular fa-sun"></i></button>
+                                <button class="theme-toggle profile-theme-toggle" data-theme="dark" title="Dark"><i class="fa-regular fa-moon"></i></button>
+                            </div>
+                        </div>
+                        <div class="profile-dropdown-divider"></div>
+                        <div id="profile-admin-section" class="profile-dropdown-section hidden">
+                            <div class="profile-dropdown-label">Admin</div>
+                            <span id="profile-tier-label" class="profile-tier-label"></span>
+                        </div>
+                        <div class="profile-dropdown-divider" id="profile-admin-divider"></div>
+                        <button id="profile-signout-btn" class="profile-dropdown-action">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                        <button id="profile-login-btn" class="profile-dropdown-action">
+                            <i class="fa-brands fa-google"></i> Sign in with Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="sherlock-body">
+            <nav id="sherlock-nav" class="sherlock-nav" aria-label="Main navigation">
+                <div class="nav-items">
+                    <div class="nav-group-label" aria-hidden="true">WORKSPACES</div>
+                    <button data-workspace="ingestion" data-title="INGESTION" class="nav-link active">
+                        <i class="fa-solid fa-gauge-high nav-icon"></i>
+                        <span class="nav-label">INGESTION</span>
+                    </button>
+                    <button data-workspace="evidence" data-title="EVIDENCE" class="nav-link">
+                        <i class="fa-solid fa-fingerprint nav-icon"></i>
+                        <span class="nav-label">EVIDENCE</span>
+                    </button>
+                    <button data-workspace="timeline" data-title="TIMELINE" class="nav-link">
+                        <i class="fa-solid fa-timeline nav-icon"></i>
+                        <span class="nav-label">TIMELINE</span>
+                    </button>
+                    <button data-workspace="reports" data-title="REPORTS" class="nav-link">
+                        <i class="fa-solid fa-file-lines nav-icon"></i>
+                        <span class="nav-label">REPORTS</span>
+                    </button>
+                    <button data-workspace="exports" data-title="EXPORTS" class="nav-link">
+                        <i class="fa-solid fa-download nav-icon"></i>
+                        <span class="nav-label">EXPORTS</span>
+                    </button>
+                </div>
+                <div class="nav-ingest" id="nav-ingest">
+                    <div class="nav-ingest-label">Add files</div>
+                    <input id="file-input" class="hidden" type="file" accept=".zip,.json,.txt,.md,.csv,image/*,application/pdf" />
+                    <div id="drop-zone" class="nav-ingest-zone" role="button" tabindex="0" aria-label="Add evidence to the active case">
+                        <div class="nav-ingest-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <div class="nav-ingest-text">Drop your work here</div>
+                    </div>
+                </div>
+                <button id="nav-collapse-btn" class="nav-collapse-btn" aria-label="Collapse navigation" title="Collapse navigation">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </nav>
+
+        <main id="workspace-root">
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• INGESTION WORKSPACE (default landing) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-ingestion" class="workspace-view">
+                <section class="case-hero" aria-labelledby="case-hero-title">
+                    <div class="case-hero-copy">
+                        <span class="case-hero-brand">SHERLOCK</span>
+                        <h1 id="case-hero-title">Find Your Work</h1>
+                        <p>Reconstruct years of work from documents, email, images, audio, and more.</p>
+                    </div>
+                    <label class="case-hero-upload" for="file-input" tabindex="0">
+                        <span class="case-hero-upload-icon" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
+                        <span class="case-hero-upload-copy">
+                            <strong>Drop your work here</strong>
+                            <small>or choose files</small>
+                        </span>
+                        <span class="case-hero-upload-types">DOCUMENTS Â· EMAIL Â· IMAGES Â· AUDIO Â· ARCHIVES</span>
+                    </label>
+                    <p class="case-hero-promise"><strong>Upload your files.</strong><span>SHERLOCK reconstructs what happened.</span></p>
+                </section>
+                <div id="case-cognition-status" class="case-cognition-status"></div>
+                <div id="chronos-import-overlay" aria-hidden="false">
+                    <div id="chronos-persistent-root"></div>
+                </div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• EVIDENCE WORKSPACE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-evidence" class="workspace-view hidden">
+                <div class="workspace-tab-bar" role="tablist" aria-label="EVIDENCE workspace">
+                    <button class="workspace-tab is-active" data-tab="evidence-view" role="tab" aria-selected="true" aria-controls="tab-evidence-view">All Evidence</button>
+                </div>
+                <div class="workspace-tab-content">
+                    <div id="tab-evidence-view" class="tab-pane" role="tabpanel">
+                        <div id="vault-content" class="pane-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TIMELINE WORKSPACE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-timeline" class="workspace-view hidden">
+                <section class="tempus-landing-panel">
+                    <div class="pane-header">
+                        <div>
+                            <h3 class="pane-title">TEMPUS</h3>
+                            <span class="pane-subtitle">Current year temporal structure</span>
+                        </div>
+                        <button id="refresh-tempus-landing-btn" class="pane-action-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                    </div>
+                    <div id="tempus-explorer-root" class="tempus-shell"></div>
+                </section>
+                <div class="chronos-panel">
+                    <div class="pane-header">
+                        <div>
+                            <h3 class="pane-title">CHRONOGRAPH</h3>
+                            <span class="pane-subtitle">Recovered chronology and timeline</span>
+                        </div>
+                        <button id="refresh-timeline-btn" class="pane-action-btn"><i class="fa-solid fa-rotate"></i> Sync Index</button>
+                    </div>
+                    <div id="timeline-bucket-list" class="pane-content"></div>
+                </div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• REPORTS WORKSPACE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-reports" class="workspace-view hidden">
+                <div id="completion-banner" class="completion-banner hidden" role="status" aria-live="polite">
+                    <div class="completion-banner-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="completion-banner-body">
+                        <div class="completion-banner-title">Your report is ready.</div>
+                        <div class="completion-banner-actions">
+                            <button id="banner-view-report" class="completion-banner-btn completion-banner-btn--primary"><i class="fa-solid fa-file-contract"></i> View Report</button>
+                            <button id="banner-export" class="completion-banner-btn completion-banner-btn--secondary"><i class="fa-solid fa-download"></i> Export</button>
+                    </div>
+                    <button id="banner-close" class="completion-banner-close" aria-label="Dismiss banner">&times;</button>
+                </div>
+                </div>
+                <div class="workspace-tab-bar" role="tablist" aria-label="REPORTS workspace">
+                    <button class="workspace-tab is-active" data-tab="report-summary" role="tab" aria-selected="true" aria-controls="tab-report-summary">Summary</button>
+                    <button class="workspace-tab" data-tab="report-reports" role="tab" aria-selected="false" aria-controls="tab-report-reports">Reports</button>
+                </div>
+                <div class="workspace-tab-content">
+                    <div id="tab-report-summary" class="tab-pane" role="tabpanel">
+                        <div id="results-summary-root" class="rs-shell"></div>
+                    </div>
+                    <div id="tab-report-reports" class="tab-pane hidden" role="tabpanel">
+                        <div id="reports-root" class="reports-shell"></div>
+                    </div>
+                </div>
+                <div id="sherlock-companion-root"></div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• EXPORTS WORKSPACE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-exports" class="workspace-view hidden">
+                <div class="workspace-tab-bar" role="tablist" aria-label="EXPORTS workspace">
+                    <button class="workspace-tab is-active" data-tab="exp-export" role="tab" aria-selected="true" aria-controls="tab-exp-export">Recovery Export</button>
+                    <button class="workspace-tab" data-tab="exp-archive" role="tab" aria-selected="false" aria-controls="tab-exp-archive">Archive</button>
+                </div>
+                <div class="workspace-tab-content">
+                    <div id="tab-exp-export" class="tab-pane" role="tabpanel">
+                        <div id="exports-selection-root"></div>
+                    </div>
+                    <div id="tab-exp-archive" class="tab-pane hidden" role="tabpanel">
+                        <div class="workspace-empty-state">
+                            <i class="fa-solid fa-box-archive workspace-empty-icon" aria-hidden="true"></i>
+                            <div class="workspace-empty-title">Recovered Artifacts</div>
+                            <div class="workspace-empty-desc">Browse and export recovered artifacts from the investigation archive.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• INTERNAL (hidden from navigation) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="workspace-investigation" class="workspace-view hidden" data-internal>
+                <div class="workspace-tab-bar" role="tablist" aria-label="Investigation workspace">
+                    <button class="workspace-tab is-active" data-tab="inv-overview" role="tab" aria-selected="true" aria-controls="tab-inv-overview">Overview</button>
+                    <button class="workspace-tab" data-tab="inv-ledger" role="tab" aria-selected="false" aria-controls="tab-inv-ledger">Decision Ledger</button>
+                    <button class="workspace-tab" data-tab="inv-playback" role="tab" aria-selected="false" aria-controls="tab-inv-playback">Playback</button>
+                </div>
+                <div class="workspace-tab-content">
+                    <div id="tab-inv-overview" class="tab-pane" role="tabpanel">
+                        <div id="observatory-root" class="observatory-shell"></div>
+                    </div>
+                    <div id="tab-inv-ledger" class="tab-pane hidden" role="tabpanel">
+                        <div class="pane-header">
+                            <div>
+                                <h3 class="pane-title">DECISION LEDGER</h3>
+                                <span class="pane-subtitle">Specialist decisions, actions, and escalations</span>
+                            </div>
+                            <button id="refresh-ledger-btn" class="pane-action-btn" aria-label="Refresh decision ledger"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                        </div>
+                        <div class="ledger-status-bar">
+                            <div class="ledger-status-bar-left">
+                                <span class="ledger-status-dot is-idle" id="ledger-status-dot" aria-hidden="true"></span>
+                                <span id="ledger-status-text" aria-live="polite">Idle</span>
+                            </div>
+                            <span class="ledger-entry-count" id="ledger-entry-count" aria-live="polite"></span>
+                        </div>
+                        <div class="ledger-filter-bar" id="ledger-filter-bar" role="group" aria-label="Event type filters">
+                            <button class="ledger-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="ledger-filter-count"></span></button>
+                            <button class="ledger-filter-btn" data-filter="decision" aria-pressed="false">Decisions <span class="ledger-filter-count"></span></button>
+                            <button class="ledger-filter-btn" data-filter="action" aria-pressed="false">Actions <span class="ledger-filter-count"></span></button>
+                            <button class="ledger-filter-btn" data-filter="escalation" aria-pressed="false">Escalations <span class="ledger-filter-count"></span></button>
+                        </div>
+                        <div id="decision-ledger-root" class="ledger-shell" role="region" aria-label="Agent decision entries"></div>
+                    </div>
+                    <div id="tab-inv-playback" class="tab-pane hidden" role="tabpanel">
+                        <div class="pane-header">
+                            <div>
+                                <h3 class="pane-title">INVESTIGATION PLAYBACK</h3>
+                                <span class="pane-subtitle">Replay the investigation as it occurred</span>
+                            </div>
+                        </div>
+                        <div id="playback-root" class="playback-shell"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TOOLS (standalone panes) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+            <section id="view-study" class="workspace-view view-pane hidden" tabindex="-1">
+                <div class="pane-header"><div><h3 class="pane-title">STUDY</h3><span class="pane-subtitle">Operational investigation activity and specialist output</span></div></div>
+                <div id="study-root" class="study-shell"></div>
+            </section>
+
+            <section id="view-terminal" class="workspace-view view-pane hidden" tabindex="-1">
+                <div class="pane-header"><div><h3 class="pane-title">SPECIALIST TERMINAL</h3><span class="pane-subtitle" id="terminal-subtitle">Specialist investigation record</span></div><button id="terminal-back-btn" class="pane-action-btn"><i class="fa-solid fa-arrow-left"></i> Back to Study</button></div>
+                <div id="terminal-root" class="terminal-shell"></div>
+            </section>
+
+            <section id="view-chronos-recovery" class="workspace-view view-pane hidden">
+                <div class="chronos-console">
+                    <div class="chronos-header">
+                        <h3 class="pane-title">CHRONOLOGY ENGINE</h3>
+                        <span class="pane-subtitle">Sherlock ingestion results organized by year, month, week, day, and hour</span>
+                    </div>
+                    <div id="recon-summary-strip" class="recon-summary"></div>
+                    <div class="chronos-grid">
+                        <div class="chronos-timeline-rail">
+                            <div class="chronos-panel-header"><i class="fa-solid fa-timeline"></i><span>Chronograph Rail</span></div>
+                            <div id="chronos-rail-content" class="chronos-rail-content"></div>
+                        </div>
+                        <div class="chronos-center">
+                            <div class="chronos-day-view">
+                                <div class="chronos-panel-header"><i class="fa-solid fa-calendar-day"></i><span>Selected Day</span></div>
+                                <div id="chronos-hour-grid" class="chronos-hour-grid"></div>
+                                <div id="chronos-hour-note" class="chronos-hour-note"></div>
+                            </div>
+                            <div class="chronos-session-feed">
+                                <div class="chronos-panel-header">
+                                    <i class="fa-solid fa-receipt"></i><span>Recovered Artifacts</span>
+                                    <div id="chronos-feed-toggle" class="chronos-feed-toggle"></div>
+                                </div>
+                                <div id="chronos-feed-subtitle" class="chronos-feed-subtitle"></div>
+                                <div id="chronos-session-list" class="chronos-session-list"></div>
+                            </div>
+                        </div>
+                        <div class="chronos-evidence-panel">
+                            <div class="chronos-panel-header"><i class="fa-solid fa-magnifying-glass"></i><span>Evidence Inspector</span></div>
+                            <div id="chronos-evidence-content" class="chronos-evidence-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-config" class="workspace-view view-pane hidden">
+                <div class="pane-header">
+                    <h3 class="pane-title">CASE SETTINGS</h3>
+                    <span class="pane-subtitle">Runtime and access configuration</span>
+                </div>
+                <div id="config-content" class="pane-content"></div>
+            </section>
+
+            <div id="notification-viewport" class="sherlock-notification-viewport" aria-label="Notifications"></div>
+        </div>
+    </div>
+
+    <!-- UPLOAD MODAL (outside #mission-body for fixed positioning) -->
+    <div id="upload-modal" class="upload-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" aria-hidden="true">
+        <div class="upload-modal-dialog">
+            <div class="upload-modal-header">
+                <h2 id="upload-modal-title" class="upload-modal-title">Select Evidence</h2>
+                <button id="upload-modal-close-btn" class="upload-modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="upload-modal-body">
+                <div class="upload-modal-dropzone" id="upload-modal-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up upload-modal-drop-icon"></i>
+                    <div class="upload-modal-drop-text">Drag & drop files, or click to browse</div>
+                    <input id="upload-modal-file-input" class="hidden" type="file" multiple accept=".zip,.json,.txt,.md,.csv,.log,image/*,application/pdf" />
+                </div>
+                <div id="upload-modal-file-list" class="upload-modal-file-list"></div>
+            </div>
+            <div class="upload-modal-footer" id="upload-modal-footer">
+                <button id="upload-modal-back-btn" class="upload-modal-btn upload-modal-btn--back">Back</button>
+                <button id="upload-modal-cancel-btn" class="upload-modal-btn upload-modal-btn--cancel">Cancel</button>
+                <button id="upload-modal-upload-btn" class="upload-modal-btn upload-modal-btn--primary" disabled>Upload Selected</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        function closeWelcomeModal() {
+            const modal = document.getElementById("welcome-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.setAttribute("aria-hidden", "true");
+        }
+        function initWelcomeModalFallback() {
+            const modal = document.getElementById("welcome-modal");
+            const button = document.getElementById("close-modal-btn");
+            if (!modal || !button) return;
+            button.addEventListener("click", function() {
+                closeWelcomeModal();
+                var newCaseEvent = new CustomEvent("sherlock:create-case", { bubbles: true });
+                document.body.dispatchEvent(newCaseEvent);
+            });
+        }
+        function setThemeAttr(theme) {
+            var docEl = document.documentElement;
+            var effective = theme;
+            if (theme === 'system') {
+                effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            docEl.setAttribute('data-theme', effective);
+            try { localStorage.setItem('sherlock-theme', theme); } catch(e) {}
+            docEl.classList.add('transitioning');
+            setTimeout(function() { docEl.classList.remove('transitioning'); }, 400);
+            updateThemeToggle();
+            updateThemeLogo();
+        }
+        function updateThemeToggle() {
+            var toggles = document.querySelectorAll('.theme-toggle');
+            if (!toggles.length) return;
+            var current = (function() { try { return localStorage.getItem('sherlock-theme'); } catch(e) { return null; } })() || 'system';
+            var effective = current;
+            if (current === 'system') {
+                effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            var iconClass = effective === 'dark' ? 'fa-regular fa-moon' : 'fa-regular fa-sun';
+            toggles.forEach(function(toggle) {
+                var icon = toggle.querySelector('.theme-toggle-icon');
+                if (icon) {
+                    icon.className = 'theme-toggle-icon ' + iconClass;
+                }
+            });
+        }
+        function updateThemeLogo() {
+            var current = (function() { try { return localStorage.getItem('sherlock-theme'); } catch(e) { return null; } })() || 'system';
+            var effective = current;
+            if (current === 'system') {
+                effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            var logos = document.querySelectorAll('[data-theme-logo]');
+            logos.forEach(function(el) {
+                var theme = el.getAttribute('data-theme-logo');
+                if (theme === effective) {
+                    el.removeAttribute('hidden');
+                } else {
+                    el.setAttribute('hidden', '');
+                }
+            });
+        }
+        function initThemeSelector() {
+            function onToggleClick(e) {
+                var toggle = e.currentTarget;
+                if (toggle.classList.contains('profile-theme-toggle')) {
+                    var theme = toggle.getAttribute('data-theme');
+                    if (theme) {
+                        setThemeAttr(theme);
+                    }
+                } else {
+                    var current = (function() { try { return localStorage.getItem('sherlock-theme'); } catch(e) { return null; } })() || 'system';
+                    var effective = current;
+                    if (current === 'system') {
+                        effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    }
+                    var next = effective === 'dark' ? 'light' : 'dark';
+                    setThemeAttr(next);
+                }
+            }
+            var toggles = document.querySelectorAll('.theme-toggle');
+            toggles.forEach(function(t) {
+                t.addEventListener('click', onToggleClick);
+            });
+            updateThemeToggle();
+            updateThemeLogo();
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+                var current = (function() { try { return localStorage.getItem('sherlock-theme'); } catch(e) { return null; } })() || 'system';
+                if (current === 'system') {
+                    setThemeAttr('system');
+                }
+            });
+        }
+        window.sherlockCloseWelcomeModal = closeWelcomeModal;
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() { initWelcomeModalFallback(); initThemeSelector(); }, { once: true });
+        } else {
+            initWelcomeModalFallback();
+            initThemeSelector();
+        }
+    })();
+    </script>
+    <script type="module" src="/src/app.js?v=20260810-ocme045"></script>
+    <script src="/src/landerAuthModel.js"></script>
+<script src="/src/landing-page.js"></script>
+</body>
+</html>

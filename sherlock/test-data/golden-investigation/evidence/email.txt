@@ -1,0 +1,35 @@
+From: alex.chen@example.com
+To: sarah.jones@example.com
+Subject: Delivery Status — Sprint 12 Milestone
+Date: 2026-05-12 14:30:00
+
+Hi Sarah,
+
+Following up on the Sprint 12 milestone delivery. As discussed in our
+meeting on May 5, I've completed all deliverables outlined in the SOW.
+
+The following items are ready for review:
+1. User authentication module (https://github.com/example/auth-module)
+2. API documentation (see attached)
+3. Test coverage report showing 87% coverage
+
+Please confirm receipt and let me know if you need anything else.
+
+Best,
+Alex Chen
+--
+Independent Contractor | CodeWorks LLC
+
+----- Forwarded message -----
+From: sarah.jones@example.com
+To: alex.chen@example.com
+Subject: Re: Delivery Status — Sprint 12 Milestone
+Date: 2026-05-12 16:45:00
+
+Thanks Alex. I've reviewed the deliverables. The auth module looks
+good but I need the deployment guide before I can mark this as
+complete. The SOW section 3.2 requires deployment documentation.
+
+Please send that over.
+
+Sarah

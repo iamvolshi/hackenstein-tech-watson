@@ -1,0 +1,37 @@
+{
+  "name": "functions",
+  "description": "Cloud Functions for Firebase",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log",
+    "test": "jest --forceExit --detectOpenHandles --testPathIgnorePatterns=firestoreRules.test.js",
+    "test:golden": "jest --forceExit --detectOpenHandles __tests__/goldenInvestigation.test.js",
+    "test:replay": "jest --forceExit --detectOpenHandles --no-cache --config ../jest.config.cjs ../tests/golden/goldenReplay.test.js",
+    "test:rules": "jest --runInBand __tests__/firestoreRules.test.js",
+    "smoke:nonadmin": "node scripts/nonAdminSmoke.mjs",
+    "report:compatibility": "node scripts/compatibilityReport.mjs",
+    "report:compatibility:init": "node scripts/compatibilityReport.mjs --initialize",
+    "report:recovery-inventory": "node scripts/recoveryInventoryAudit.js"
+  },
+  "engines": {
+    "node": "24"
+  },
+  "main": "bootstrap.js",
+  "dependencies": {
+    "@google/genai": "^2.16.0",
+    "archiver": "^7.0.1",
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.3.2",
+    "stripe": "^18.5.0",
+    "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.1",
+    "firebase-functions-test": "^3.4.1",
+    "jest": "^30.4.2"
+  },
+  "private": true
+}

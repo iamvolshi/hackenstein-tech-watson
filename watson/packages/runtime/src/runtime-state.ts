@@ -1,0 +1,8 @@
+export enum RuntimeState {
+  CREATED = 'CREATED',
+  CONFIGURED = 'CONFIGURED',
+  STARTING = 'STARTING',
+  RUNNING = 'RUNNING',
+  STOPPING = 'STOPPING',
+  STOPPED = 'STOPPED',
+}

@@ -1,0 +1,29 @@
+{
+  "name": "sherlock-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "frontend:sync": "node tools/sync-frontend.mjs",
+    "frontend:sync:clean": "node tools/sync-frontend.mjs --clean",
+    "frontend:check": "node tools/sync-frontend.mjs --check",
+    "syntax:frontend": "node tools/check-frontend-syntax.mjs",
+    "test:ingestion": "node --test tests/ingestion-progress.test.mjs",
+    "test:investigation": "node --test tests/investigation-model.test.mjs",
+    "test:artifact-inventory": "node --test tests/artifact-inventory-model.test.mjs",
+    "test:timeline": "node --test tests/investigation-timeline.test.mjs",
+    "test:workspace": "node --test tests/workspace-presentation.test.mjs",
+    "test:reports": "node --test tests/report-materialization.test.mjs",
+    "test:e2e": "playwright test --grep-invert visible.workflow",
+    "test:e2e:workflow": "playwright test --grep visible.workflow",
+    "test:e2e:headed": "playwright test --grep-invert visible.workflow --headed",
+    "test:verification": "node --test tests/verification-runner.test.mjs",
+    "test:golden": "npm --prefix functions run test:golden",
+    "test:replay": "npm --prefix functions run test:replay",
+    "verify:fast": "node tools/verify.mjs fast",
+    "verify:full": "node tools/verify.mjs full",
+    "verify:demo": "node tools/verify.mjs demo"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.1"
+  }
+}

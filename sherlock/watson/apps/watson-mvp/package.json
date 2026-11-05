@@ -1,0 +1,33 @@
+{
+  "name": "@archetron/watson-mvp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Watson MVP — interactive evidence investigation console",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean",
+    "start": "node dist/app.js"
+  },
+  "dependencies": {
+    "@archetron/watson-runtime": "*",
+    "@archetron/watson-commands": "*",
+    "@archetron/watson-events": "*",
+    "@archetron/watson-persistence": "*",
+    "@archetron/watson-replay": "*",
+    "@archetron/watson-projections": "*",
+    "@archetron/watson-investigations": "*",
+    "@archetron/watson-health": "*",
+    "@archetron/watson-configuration": "*",
+    "@archetron/watson-logging": "*",
+    "@archetron/watson-scheduler": "*"
+  }
+}

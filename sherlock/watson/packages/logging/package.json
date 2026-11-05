@@ -1,0 +1,22 @@
+{
+  "name": "@archetron/watson-logging",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Logging infrastructure — structured logging with levels, context, and pluggable writers",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@archetron/watson-foundation": "*"
+  }
+}

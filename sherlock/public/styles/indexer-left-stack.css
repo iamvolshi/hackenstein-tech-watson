@@ -1,0 +1,132 @@
+/* INDEXER left panel stack
+ * Replaces the tiny floating watch/status joke with a compact, readable status stack.
+ */
+
+#chronos-import-overlay .chronos-watch-zone {
+    display: block !important;
+    align-items: initial !important;
+    justify-content: initial !important;
+    padding: .85rem !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .indexer-current-card {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: .58rem !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+#chronos-import-overlay .chronos-watch {
+    display: none !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: .78rem .85rem !important;
+    border: 1px solid rgba(23, 104, 60, .16) !important;
+    border-left: 3px solid #17683c !important;
+    border-radius: 10px !important;
+    background: rgba(23, 104, 60, .055) !important;
+    text-align: left !important;
+}
+
+#chronos-import-overlay .chronos-stage-label {
+    display: block !important;
+    color: #17683c !important;
+    font-size: .64rem !important;
+    line-height: 1 !important;
+    letter-spacing: .1em !important;
+    font-weight: 800 !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy p {
+    margin: .28rem 0 0 !important;
+    max-width: none !important;
+    color: #27352d !important;
+    font-size: .78rem !important;
+    line-height: 1.32 !important;
+}
+
+#chronos-import-overlay .indexer-source-meta {
+    grid-column: 1 !important;
+    margin: 0 !important;
+    padding: .62rem .72rem !important;
+    border-radius: 10px !important;
+    background: rgba(232, 232, 219, .72) !important;
+}
+
+#chronos-import-overlay .indexer-source-meta span,
+#chronos-import-overlay .chronos-telemetry-label {
+    font-size: .5rem !important;
+    letter-spacing: .1em !important;
+}
+
+#chronos-import-overlay .indexer-source-meta strong {
+    margin-top: .16rem !important;
+    color: #101612 !important;
+    font-size: .78rem !important;
+    line-height: 1.15 !important;
+}
+
+#chronos-import-overlay .indexer-source-meta small {
+    margin-top: .12rem !important;
+    color: #55615a !important;
+    font-size: .57rem !important;
+    line-height: 1.2 !important;
+}
+
+#chronos-import-overlay .chronos-worker-telemetry {
+    grid-column: 1 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .42rem !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-item {
+    min-width: 0 !important;
+    padding: .52rem .58rem !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 250, .76) !important;
+}
+
+#chronos-import-overlay .chronos-worker-telemetry .chronos-telemetry-item:nth-child(3) {
+    grid-column: 1 / -1 !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-value {
+    color: #101612 !important;
+    font-size: .76rem !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+@media (max-height: 760px) {
+    #chronos-import-overlay .chronos-watch-zone {
+        padding: .68rem !important;
+    }
+
+    #chronos-import-overlay .indexer-current-card {
+        gap: .48rem !important;
+    }
+
+    #chronos-import-overlay .chronos-stage-copy,
+    #chronos-import-overlay .indexer-source-meta,
+    #chronos-import-overlay .chronos-telemetry-item {
+        padding-top: .48rem !important;
+        padding-bottom: .48rem !important;
+    }
+}

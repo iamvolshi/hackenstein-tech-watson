@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../events" },
+    { "path": "../runtime" },
+    { "path": "../logging" },
+    { "path": "../container" }
+  ]
+}

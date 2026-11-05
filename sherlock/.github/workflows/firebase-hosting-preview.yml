@@ -1,0 +1,56 @@
+﻿name: Firebase Hosting Preview
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: sherlock-xprize
+          workload_identity_provider: projects/621733676533/locations/global/workloadIdentityPools/github-actions/providers/sherlock
+          service_account: github-action-1290948302@sherlock-xprize.iam.gserviceaccount.com
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Synchronize frontend
+        run: npm run frontend:sync
+
+      - name: Verify frontend synchronization
+        run: npm run frontend:check
+
+      - name: Check frontend syntax
+        run: npm run syntax:frontend
+
+      - name: Deploy Firebase preview
+        run: >
+          npx --yes firebase-tools@latest
+          hosting:channel:deploy
+          pr-${{ github.event.pull_request.number }}
+          --project sherlock-xprize
+          --expires 7d
+          --non-interactive

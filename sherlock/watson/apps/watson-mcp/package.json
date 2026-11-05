@@ -1,0 +1,52 @@
+{
+  "name": "@archetron/watson-mcp",
+  "version": "1.1.0",
+  "description": "Watson MCP Adapter — exposes Watson Version 1.1.0 through the Model Context Protocol",
+  "private": true,
+  "license": "MIT",
+  "author": "ARCHETRON (https://github.com/ArchePersona/watson)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArchePersona/watson.git",
+    "directory": "apps/watson-mcp"
+  },
+  "homepage": "https://github.com/ArchePersona/watson/tree/main/apps/watson-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ArchePersona/watson/issues"
+  },
+  "keywords": [
+    "watson",
+    "mcp",
+    "model-context-protocol",
+    "investigation",
+    "evidence"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.0.0-beta.5",
+    "@archetron/watson-protocol": "*",
+    "@archetron/watson-sdk": "*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.0.0-beta.5"
+  }
+}
+

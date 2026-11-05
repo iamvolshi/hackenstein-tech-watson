@@ -1,0 +1,15 @@
+export type { EvidenceProvider, EvidenceCollectionRequest, EvidenceCollectionResult, EvidenceCollectionMetadata, SourceProvenance, NormalizedEvidence, ProviderStatus, ProviderStatusValue, EvidenceFailureCategory } from './evidence-provider.js';
+export { EvidenceCollector } from './evidence-collector.js';
+export type { CollectorOptions } from './evidence-collector.js';
+export { EvidenceNormalizer } from './evidence-normalizer.js';
+export type { NormalizationInput } from './evidence-normalizer.js';
+export { EvidenceValidator } from './evidence-validator.js';
+export type { EvidenceValidationResult } from './evidence-validator.js';
+export { EvidenceProviderRegistry } from './provider-registry.js';
+export { EvidenceProviderFactory } from './provider-factory.js';
+export type { ProviderFactoryConfig } from './provider-factory.js';
+export { EvidenceProviderError } from './errors.js';
+export { FilesystemEvidenceProvider } from './providers/filesystem-provider.js';
+export type { FilesystemScope } from './providers/filesystem-provider.js';
+export { FilesystemStubProvider, GithubStubProvider, SlackStubProvider, EmailStubProvider, DatabaseStubProvider, WebhookStubProvider, RestStubProvider } from './providers/stub-providers.js';
+export type { EvidenceCollectionStartedEvent, EvidenceCollectionCompletedEvent, EvidenceCollectionFailedEvent } from './collection-event.js';

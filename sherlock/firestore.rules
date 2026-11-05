@@ -1,0 +1,518 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SHERLOCK client-writable documents:
+    // - users/{uid}: profile heartbeat fields only
+    // - users/{uid}/cases/{caseId}: canonical owner-managed case metadata
+    // - users/{uid}/cases/{caseId}/sources/{sourceId}: immutable upload intake
+    // - users/{uid}/projects/{projectId}: legacy read-only compatibility
+    // - jobs/{jobId}: immutable queued job request
+    //
+    // All reconstruction, Chronos, telemetry, investigation, synthesis, and
+    // processing documents are written only by trusted Admin SDK backends.
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUser(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        (
+          request.auth.token.keys().hasAll(['admin']) &&
+          request.auth.token.admin == true
+        ) ||
+        (
+          request.auth.token.keys().hasAll(['email', 'email_verified']) &&
+          request.auth.token.email == 'archepersona@gmail.com' &&
+          request.auth.token.email_verified == true
+        )
+      );
+    }
+
+    function shortString(value, maxSize) {
+      return value is string && value.size() > 0 && value.size() <= maxSize;
+    }
+
+    function optionalString(value, maxSize) {
+      return value == null || (value is string && value.size() <= maxSize);
+    }
+
+    function validUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'lastSeenAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'lastSeenAt', 'tier', 'workspaceReset']) &&
+        data.uid == userId &&
+        optionalString(data.displayName, 200) &&
+        optionalString(data.email, 320) &&
+        data.lastSeenAt is timestamp &&
+        (!('tier' in data) || data.tier in ['free', 'premium', 'admin']) &&
+        (!('workspaceReset' in data) || data.workspaceReset is map);
+    }
+
+    function validClientUserCreate(data, userId) {
+      return data.keys().hasOnly(['uid', 'displayName', 'email', 'lastSeenAt']) &&
+        validUserProfile(data, userId);
+    }
+
+    function validClientUserUpdate(data, userId) {
+      return validUserProfile(data, userId) &&
+        data.uid == resource.data.uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'email', 'lastSeenAt']);
+    }
+
+    function validLegacyCase(data, userId) {
+      return data.keys().hasAll(['name', 'createdAt', 'updatedAt', 'owner', 'status']) &&
+        data.keys().hasOnly(['name', 'createdAt', 'updatedAt', 'owner', 'status']) &&
+        shortString(data.name, 200) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.owner == userId &&
+        data.status in ['active', 'archived'];
+    }
+
+    function validCase(data, userId, caseId) {
+      return data.keys().hasAll([
+          'name', 'createdAt', 'updatedAt', 'owner', 'status',
+          'projectId', 'schemaVersion'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'createdAt', 'updatedAt', 'owner', 'status',
+          'projectId', 'schemaVersion'
+        ]) &&
+        shortString(data.name, 200) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.owner == userId &&
+        data.status in ['active', 'archived'] &&
+        data.projectId == caseId &&
+        data.schemaVersion == 1;
+    }
+
+    function validCanonicalCase(data, userId, caseId) {
+      return data.keys().hasAll([
+          'name', 'createdAt', 'updatedAt', 'owner', 'status',
+          'caseId', 'schemaVersion'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'createdAt', 'updatedAt', 'owner', 'status',
+          'caseId', 'schemaVersion'
+        ]) &&
+        shortString(data.name, 200) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.owner == userId &&
+        data.status in ['active', 'archived'] &&
+        data.caseId == caseId &&
+        data.schemaVersion == 2;
+    }
+
+    function validCaseUpdate(data, userId) {
+      return (
+          (resource.data.schemaVersion == 2 &&
+            validCanonicalCase(data, userId, resource.data.caseId)) ||
+          (resource.data.schemaVersion == 1 &&
+            validCase(data, userId, resource.data.projectId)) ||
+          (!('schemaVersion' in resource.data) && validLegacyCase(data, userId))
+        ) &&
+        data.owner == resource.data.owner &&
+        data.createdAt == resource.data.createdAt &&
+        (!('caseId' in resource.data) || data.caseId == resource.data.caseId) &&
+        (!('projectId' in resource.data) || data.projectId == resource.data.projectId) &&
+        (!('schemaVersion' in resource.data) || data.schemaVersion == resource.data.schemaVersion) &&
+        (
+          data.status == resource.data.status ||
+          (resource.data.status == 'active' && data.status == 'archived') ||
+          (resource.data.status == 'archived' && data.status == 'active')
+        );
+    }
+
+    function validProject(data, userId, caseId, projectId) {
+      return data.keys().hasAll([
+          'ownerId', 'caseId', 'projectId', 'createdAt', 'updatedAt',
+          'status', 'schemaVersion'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'caseId', 'projectId', 'createdAt', 'updatedAt',
+          'status', 'schemaVersion'
+        ]) &&
+        data.ownerId == userId &&
+        data.caseId == caseId &&
+        data.projectId == projectId &&
+        caseId == projectId &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.status in ['active', 'archived'] &&
+        data.schemaVersion == 1;
+    }
+
+    function projectBelongsToCase(userId, projectId, caseId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)) &&
+        get(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == userId &&
+        get(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.caseId == caseId &&
+        projectId == caseId;
+    }
+
+    function validSource(data) {
+      return data.keys().hasAll([
+          'fileName', 'storagePath', 'mimeType', 'uploadedAt',
+          'fileLastModified', 'caseId'
+        ]) &&
+        data.keys().hasOnly([
+          'fileName', 'storagePath', 'mimeType', 'uploadedAt',
+          'fileLastModified', 'caseId'
+        ]) &&
+        shortString(data.fileName, 512) &&
+        shortString(data.storagePath, 1500) &&
+        shortString(data.mimeType, 255) &&
+        data.uploadedAt is timestamp &&
+        (data.fileLastModified == null ||
+          (data.fileLastModified is number && data.fileLastModified >= 0)) &&
+        optionalString(data.caseId, 256);
+    }
+
+    function validSourcePath(data, userId, projectId, sourceId) {
+      return data.storagePath.matches(
+        '^users/' + userId + '/projects/' + projectId +
+        '/sources/' + sourceId + '/[^/]+$'
+      );
+    }
+
+    function validFileInfo(data) {
+      return data is map &&
+        data.keys().hasAll(['name', 'size', 'mimeType']) &&
+        data.keys().hasOnly(['name', 'size', 'mimeType']) &&
+        shortString(data.name, 512) &&
+        data.size is number &&
+        data.size >= 0 &&
+        data.size <= 1073741824 &&
+        shortString(data.mimeType, 255);
+    }
+
+    function validQueuedJob(data) {
+      return data.keys().hasAll([
+          'uid', 'projectId', 'sourceId', 'status', 'progressPercentage',
+          'error', 'fileInfo', 'createdAt', 'startedAt', 'updatedAt', 'completedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'projectId', 'sourceId', 'status', 'progressPercentage',
+          'error', 'fileInfo', 'createdAt', 'startedAt', 'updatedAt', 'completedAt'
+        ]) &&
+        data.uid == request.auth.uid &&
+        shortString(data.projectId, 256) &&
+        shortString(data.sourceId, 768) &&
+        data.status == 'queued' &&
+        data.progressPercentage == 0 &&
+        data.error is map &&
+        data.error.keys().hasAll(['message', 'code']) &&
+        data.error.keys().hasOnly(['message', 'code']) &&
+        data.error.message == null &&
+        data.error.code == null &&
+        validFileInfo(data.fileInfo) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.startedAt == null &&
+        data.completedAt == null;
+    }
+
+    function ownsInvestigation(investigationId) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/investigations/$(investigationId)).data.userId
+          == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, delete: if ownsUser(userId) || isAdmin();
+      allow create: if isAdmin() || (
+        ownsUser(userId) && validClientUserCreate(request.resource.data, userId)
+      );
+      allow update: if isAdmin() || (
+        ownsUser(userId) && validClientUserUpdate(request.resource.data, userId)
+      );
+
+      // Payment fulfillment and lifecycle transitions are Admin SDK-only.
+      // Owners may inspect the entitlement they purchased, but cannot create,
+      // reserve, consume, refund, revoke, or rebind it.
+      match /exportEntitlements/{entitlementId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      match /exportEntitlementCases/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      // Permanent Recovery Ticket balance, export-run history, delivery
+      // relationships, and active reservations. Admin SDK code is the only
+      // writer; owners may inspect their own durable delivery history.
+      match /exportTicketLedgers/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+
+        match /{ledgerCollection}/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+      }
+
+      match /exportCheckoutSessions/{sessionId} {
+        allow read, write: if false;
+      }
+
+      match /exportCheckoutLocks/{caseId} {
+        allow read, write: if false;
+      }
+
+      // WATSON Report premium entitlement: webhook fulfillment is the only
+      // writer. Owners may read their own entitlement, but cannot create,
+      // mutate, or transfer it from the client.
+      match /watsonReports/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      // WATSON Report generation requests: created only by the callable
+      // backend. Owners may read their own generation status, but cannot
+      // create, mutate, or mark a generation complete from the client.
+      match /watsonReportGenerations/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      // WATSON completed premium report: written only by the generation
+      // worker backend. Owners may read their own completed report.
+      match /watsonReports/{caseId}/reports/{reportId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      // WATSON export-visible record: written only by the generation worker
+      // backend. Owners may read their own completed WATSON report entry.
+      match /watsonExports/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      match /watsonCheckoutSessions/{sessionId} {
+        allow read, write: if false;
+      }
+
+      match /cases/{caseId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow delete: if isAdmin();
+        allow create: if isAdmin() || (
+          ownsUser(userId) &&
+          (
+            validCanonicalCase(request.resource.data, userId, caseId) ||
+            (
+              validCase(request.resource.data, userId, caseId) &&
+              getAfter(/databases/$(database)/documents/users/$(userId)/projects/$(caseId)).data.caseId == caseId
+            )
+          )
+        );
+        allow update: if isAdmin() || (
+          ownsUser(userId) && validCaseUpdate(request.resource.data, userId)
+        );
+
+        match /sources/{sourceId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow create: if isAdmin() || (
+            ownsUser(userId) &&
+            validSource(request.resource.data) &&
+            request.resource.data.caseId == caseId &&
+            validSourcePath(request.resource.data, userId, caseId, sourceId)
+          );
+          allow update, delete: if false;
+        }
+
+        // All remaining Case descendants are backend-derived. The owner may
+        // inspect them, but only trusted Admin SDK code can mutate them.
+        match /{caseCollection}/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+
+          match /{nestedCollection}/{nestedDocumentId} {
+            allow read: if ownsUser(userId) || isAdmin();
+            allow write: if false;
+          }
+        }
+      }
+
+      match /projects/{projectId} {
+        allow read: if ownsUser(userId) || isAdmin();
+        allow create: if isAdmin() || (
+          ownsUser(userId) &&
+          validProject(request.resource.data, userId, projectId, projectId) &&
+          getAfter(/databases/$(database)/documents/users/$(userId)/cases/$(projectId)).data.projectId == projectId
+        );
+        allow update, delete: if false;
+
+        match /sources/{sourceId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow create: if isAdmin() || (
+            ownsUser(userId) &&
+            validSource(request.resource.data) &&
+            validSourcePath(request.resource.data, userId, projectId, sourceId) &&
+            projectBelongsToCase(userId, projectId, request.resource.data.caseId)
+          );
+          allow update, delete: if false;
+        }
+
+        // Backend-derived project collections. Owners may inspect their
+        // results; only Admin SDK code may create, update, or delete them.
+        match /artifacts/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /recoveryArtifacts/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        // Reserved for a later strictly validated owner-edit overlay. It stays
+        // default-denied until the editing interface ships.
+        match /recoveryArtifactEdits/{documentId} {
+          allow read, write: if false;
+        }
+        match /recoveryJobs/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /scanResults/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /timelineEvents/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /transcripts/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /reconstructedProjects/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /narrativeEvents/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /projectArcs/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /chronology_buckets/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /candidateSessions/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /state/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        // ERIE deterministic cognition observability: backend-derived
+        // subcollections. Owners may inspect their own case's ERIE state;
+        // only trusted Admin SDK code can mutate them. Same least-privilege
+        // pattern as the other derived project collections.
+        match /erieEvents/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /erieProjections/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /erieEventDependencies/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /erieTargets/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /erieCriteria/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /erieCommitments/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /chronosJobs/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /temporalSummaries/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /sourceSignals/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /agentTelemetry/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /agentLogs/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /decisions/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+        match /recoveryBrief/{documentId} {
+          allow read: if ownsUser(userId) || isAdmin();
+          allow write: if false;
+        }
+      }
+    }
+
+    match /jobs/{jobId} {
+      allow read: if isAdmin() || (
+        signedIn() && resource.data.uid == request.auth.uid
+      );
+      allow create: if isAdmin() || (
+        signedIn() &&
+        validQueuedJob(request.resource.data) &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)/projects/$(request.resource.data.projectId)) &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)/projects/$(request.resource.data.projectId)/sources/$(request.resource.data.sourceId))
+      );
+      allow update, delete: if false;
+
+      match /events/{eventId} {
+        allow read: if isAdmin() || (
+          signedIn() &&
+          get(/databases/$(database)/documents/jobs/$(jobId)).data.uid == request.auth.uid
+        );
+        allow create: if false;
+        allow update, delete: if false;
+      }
+    }
+
+    match /investigations/{investigationId} {
+      allow read: if isAdmin() || (
+        signedIn() && resource.data.userId == request.auth.uid
+      );
+      allow write: if false;
+
+      match /{subcollection}/{documentId} {
+        allow read: if isAdmin() || ownsInvestigation(investigationId);
+        allow write: if false;
+      }
+    }
+  }
+}

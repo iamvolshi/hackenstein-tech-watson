@@ -1,0 +1,130 @@
+/* INDEXER balance pass
+ * Targets only the top stage rail and left watch/status panel after visual review.
+ */
+
+#chronos-import-overlay .chronos-import-stagebar {
+    min-height: 58px !important;
+    padding: .72rem 1.1rem .62rem !important;
+    overflow: visible !important;
+    background: rgba(255,255,250,.72) !important;
+}
+
+#chronos-import-overlay .chronos-import-stagebar span {
+    min-height: 46px !important;
+    padding: 1.68rem .25rem 0 !important;
+    overflow: visible !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    border-top: 0 !important;
+    font-size: .53rem !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    letter-spacing: .035em !important;
+    text-wrap: balance !important;
+}
+
+#chronos-import-overlay .chronos-import-stagebar span i {
+    top: .16rem !important;
+    width: 1.34rem !important;
+    height: 1.34rem !important;
+    font-size: .58rem !important;
+    z-index: 2 !important;
+}
+
+#chronos-import-overlay .chronos-watch-zone {
+    display: block !important;
+    align-items: initial !important;
+    justify-content: initial !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .indexer-current-card {
+    display: grid !important;
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    grid-auto-rows: auto !important;
+    align-content: start !important;
+    align-items: center !important;
+    gap: .55rem .65rem !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+#chronos-import-overlay .chronos-watch {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 94px !important;
+    margin: 0 !important;
+    justify-self: center !important;
+    align-self: center !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    padding: .58rem .65rem !important;
+    border: 1px solid rgba(52,64,48,.12) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,250,.62) !important;
+    text-align: left !important;
+}
+
+#chronos-import-overlay .chronos-stage-label {
+    font-size: .62rem !important;
+    line-height: 1 !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy p {
+    margin-top: .22rem !important;
+    font-size: .72rem !important;
+    line-height: 1.28 !important;
+}
+
+#chronos-import-overlay .indexer-source-meta {
+    grid-column: 1 / -1 !important;
+    margin-top: .05rem !important;
+}
+
+#chronos-import-overlay .chronos-worker-telemetry {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .38rem !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-item {
+    min-width: 0 !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-value {
+    white-space: nowrap !important;
+}
+
+@media (max-height: 760px) {
+    #chronos-import-overlay .chronos-import-stagebar {
+        min-height: 54px !important;
+        padding-top: .62rem !important;
+        padding-bottom: .52rem !important;
+    }
+
+    #chronos-import-overlay .chronos-import-stagebar span {
+        min-height: 42px !important;
+        padding-top: 1.55rem !important;
+        border-top: 0 !important;
+        font-size: .49rem !important;
+    }
+
+    #chronos-import-overlay .chronos-import-stagebar span i {
+        width: 1.24rem !important;
+        height: 1.24rem !important;
+        font-size: .54rem !important;
+    }
+
+    #chronos-import-overlay .chronos-watch {
+        width: 86px !important;
+    }
+
+    #chronos-import-overlay .indexer-current-card {
+        grid-template-columns: 96px minmax(0, 1fr) !important;
+    }
+}

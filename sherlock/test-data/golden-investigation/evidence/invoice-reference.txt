@@ -1,0 +1,33 @@
+Invoice Reference — Sprint 12 Milestone Payment
+=================================================
+
+Invoice Number: INV-2026-0510
+Contractor: Alex Chen (CodeWorks LLC)
+Date: 2026-05-10
+
+Line Items:
+1. User Authentication Module         $4,500.00
+   - OAuth 2.0 integration
+   - JWT implementation
+   - 187 unit tests
+
+2. API Documentation v2.1             $1,500.00
+   - Full endpoint reference
+   - Authentication guide
+
+3. Deployment Guide v1.0              $1,000.00
+   - Environment setup
+   - Rollback procedures
+
+4. Project Management                 $1,000.00
+   - Weekly check-ins
+   - Status reports
+
+Total:                                $8,000.00
+
+Payment Terms: Net 30
+Status: Pending Approval
+
+Notes:
+- Invoice submitted upon delivery of all Sprint 12 milestones
+- Pending Sarah Jones sign-off per contract section 4.2

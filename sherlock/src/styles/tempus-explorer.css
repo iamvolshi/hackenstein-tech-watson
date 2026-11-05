@@ -1,0 +1,260 @@
+.tempus-shell { padding: 1.25rem; }
+.tempus-mode-tabs { display:flex; gap:.35rem; margin-bottom:1rem; border-bottom:1px solid var(--border-strong); }
+.tempus-mode-tabs button { padding:.65rem 1rem; color:var(--text-muted); border:0; border-bottom:2px solid transparent; background:none; cursor:pointer; font:inherit; }
+.tempus-mode-tabs button.active { color:var(--accent-primary); border-color:var(--accent-primary); }
+.tempus-breadcrumbs { display:flex; gap:.5rem; align-items:center; padding:.75rem 1rem; margin-bottom:1rem; border:1px solid var(--border-strong); border-radius:.5rem; overflow:auto; white-space:nowrap; }
+.tempus-breadcrumbs button { color:var(--accent-primary); background:none; border:0; cursor:pointer; font:inherit; }
+.tempus-layout { display:grid; grid-template-columns:minmax(260px, 34%) 1fr; gap:1rem; min-height:560px; }
+.tempus-browser,.tempus-detail { border:1px solid var(--border-strong); border-radius:.6rem; padding:1rem; background:var(--bg-elevated); }
+.tempus-browser h2,.tempus-detail h2 { margin:0; font-size:1rem; }
+.tempus-tree,.tempus-tree-children { list-style:none; padding:0; margin:.75rem 0 0; }
+.tempus-tree-children { margin:.2rem 0 .2rem 1rem; padding-left:.7rem; border-left:1px solid var(--border-strong); }
+.tempus-tree-row { display:flex; align-items:stretch; border-radius:.35rem; }
+.tempus-tree-row.selected { background:var(--color-info-dim); outline:1px solid var(--accent-primary); }
+.tempus-toggle { width:2rem; border:0; background:none; color:var(--text-muted); cursor:pointer; }
+.tempus-toggle:disabled { opacity:.25; cursor:default; }
+.tempus-node-select { flex:1; display:flex; justify-content:space-between; gap:.5rem; padding:.55rem; border:0; background:none; color:inherit; text-align:left; cursor:pointer; font:inherit; }
+.tempus-node-label { font-weight:600; }.tempus-node-count { color:var(--text-muted); font-size:.75rem; }
+.tempus-detail-heading { display:flex; gap:.75rem; align-items:center; }
+.tempus-tier-badge { padding:.2rem .45rem; border:1px solid var(--accent-primary); color:var(--accent-primary); border-radius:.25rem; text-transform:uppercase; font-size:.7rem; }
+.tempus-narrative { line-height:1.65; padding:1rem; border-left:3px solid var(--accent-primary); background:var(--color-info-dim); }
+.tempus-meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:.6rem; margin:1rem 0; }
+.tempus-meta-item { display:flex; flex-direction:column; gap:.25rem; padding:.65rem; border:1px solid var(--border-strong); border-radius:.35rem; }
+.tempus-meta-label,.tempus-provenance { color:var(--text-muted); font-size:.75rem; }
+.tempus-section { margin-top:1.25rem; }.tempus-section h3,.tempus-evidence h3 { font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+.tempus-section li { margin:.45rem 0; line-height:1.45; }
+.tempus-evidence { margin-top:1.5rem; }.tempus-evidence-row { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:.75rem; border-top:1px solid var(--border-strong); }
+.tempus-evidence-row>div { display:flex; flex-direction:column; gap:.25rem; min-width:0; }.tempus-evidence-row code { overflow:hidden; text-overflow:ellipsis; font-size:.72rem; }
+.tempus-empty { display:flex; gap:.65rem; align-items:center; justify-content:center; padding:2rem; color:var(--text-muted); text-align:center; }
+.tempus-calendar { border:1px solid var(--border-strong); border-radius:.6rem; padding:1rem; background:var(--bg-elevated); }
+.tempus-calendar-controls { display:grid; grid-template-columns:auto 1fr auto auto; gap:.6rem; align-items:center; margin-bottom:1rem; }
+.tempus-calendar-controls h2 { margin:0; text-align:center; font-size:1.1rem; }
+.tempus-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-top:1px solid var(--border-strong); border-left:1px solid var(--border-strong); }
+.tempus-weekday { padding:.5rem; color:var(--text-muted); text-align:center; border-right:1px solid var(--border-strong); border-bottom:1px solid var(--border-strong); font-size:.72rem; text-transform:uppercase; }
+.tempus-day { min-height:118px; padding:.5rem; color:inherit; border:0; border-right:1px solid var(--border-strong); border-bottom:1px solid var(--border-strong); background:transparent; text-align:left; font:inherit; }
+button.tempus-day { cursor:pointer; }button.tempus-day:hover,button.tempus-day:focus-visible { background:var(--color-info-dim); outline:2px solid var(--accent-primary); outline-offset:-2px; }
+.tempus-day.outside { color:var(--text-muted); background:var(--bg-muted); }.tempus-day.populated .tempus-day-number { color:var(--accent-primary); font-weight:700; }
+.tempus-day-indicators { display:flex; flex-direction:column; gap:.25rem; margin-top:.5rem; color:var(--text-secondary); font-size:.68rem; line-height:1.25; }.tempus-day-indicators span::before { content:"• "; color:var(--accent-primary); }
+@media (max-width:800px) { .tempus-layout { grid-template-columns:1fr; }.tempus-browser { min-height:auto; }.tempus-evidence-row { align-items:flex-start; flex-direction:column; } }
+@media (max-width:650px) { .tempus-shell { padding:.65rem; }.tempus-calendar { overflow-x:auto; }.tempus-calendar-grid { min-width:700px; }.tempus-calendar-controls { grid-template-columns:1fr 1fr 1fr; }.tempus-calendar-controls h2 { grid-column:1/-1; grid-row:1; }.tempus-day { min-height:100px; } }
+
+/* ═══ TEMPUS LIVING EXPLORER (INGESTION landing) ═══ */
+
+.tempus-living-shell {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    min-height: 300px;
+}
+
+.tempus-living-status {
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--clean-text-2, #55615c);
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--clean-border, #dce2de);
+}
+
+.tempus-living-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    font-size: .72rem;
+    color: var(--clean-text-3, #7f8b86);
+}
+
+.tempus-living-submessage {
+    font-size: .78rem;
+    color: var(--clean-text-3, #7f8b86);
+    text-align: center;
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background: var(--clean-bg-muted, #f1f4f2);
+}
+
+.tempus-legend-item { display: inline-flex; gap: .35rem; align-items: center; }
+
+.tempus-legend-glyph { width: 1.1em; text-align: center; }
+
+.tempus-living-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.tempus-living-year {
+    border: 1px solid var(--clean-border, #dce2de);
+    border-radius: .55rem;
+    padding: .7rem .8rem;
+    background: var(--clean-surface-2, #f1f4f1);
+}
+
+.tempus-year-row,
+.tempus-month-row {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.tempus-year-icon { color: var(--clean-text-3, #7f8b86); font-size: .8rem; }
+
+.tempus-year-label {
+    font-weight: 750;
+    font-size: .95rem;
+    color: var(--clean-text, #17201d);
+}
+
+.tempus-year-count,
+.tempus-month-count {
+    margin-left: auto;
+    font-size: .72rem;
+    color: var(--clean-text-3, #7f8b86);
+    white-space: nowrap;
+}
+
+.tempus-year-status,
+.tempus-month-status {
+    font-size: .66rem;
+    letter-spacing: .08em;
+    padding: .14rem .4rem;
+    border-radius: .35rem;
+    border: 1px solid var(--clean-border-strong, #a9b6af);
+    color: var(--clean-text-2, #55615c);
+}
+
+.tempus-year-status.is-pending,
+.tempus-month-status.is-pending { border-color: var(--clean-border, #dce2de); color: var(--clean-text-3, #7f8b86); }
+.tempus-year-status.is-building,
+.tempus-month-status.is-building { border-color: var(--color-warning, #f2b84b); color: var(--color-warning, #f2b84b); }
+.tempus-year-status.is-ready,
+.tempus-month-status.is-ready { border-color: var(--color-verified, #5ee6a8); color: var(--color-verified, #5ee6a8); }
+
+.tempus-living-months {
+    list-style: none;
+    margin: .65rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: .45rem;
+}
+
+.tempus-living-month {
+    border: 1px solid var(--clean-border, #dce2de);
+    border-radius: .5rem;
+    padding: .55rem .65rem;
+    background: var(--clean-surface, #ffffff);
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.tempus-state-glyph { font-size: .85rem; line-height: 1; }
+
+/* Empty: muted gray, no glow, count 0 */
+.tempus-living-month[data-state="empty"] {
+    color: var(--clean-text-3, #7f8b86);
+    box-shadow: none;
+}
+.tempus-living-month[data-state="empty"] .tempus-state-glyph { color: var(--clean-text-3, #7f8b86); }
+
+/* Processing: restrained activity + BUILDING */
+.tempus-living-month[data-state="processing"] {
+    border-color: color-mix(in srgb, var(--color-warning, #f2b84b) 45%, var(--clean-border, #dce2de));
+}
+.tempus-living-month[data-state="processing"] .tempus-state-glyph {
+    color: var(--color-warning, #f2b84b);
+    animation: tempus-restrained-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tempus-restrained-pulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+}
+
+/* Populated: dark green, SHERLOCK green accent, visible count */
+.tempus-living-month[data-state="populated"] {
+    border-color: color-mix(in srgb, var(--color-verified, #5ee6a8) 55%, var(--clean-border, #dce2de));
+    background: color-mix(in srgb, var(--color-verified, #5ee6a8) 6%, var(--clean-surface, #ffffff));
+}
+.tempus-living-month[data-state="populated"] .tempus-state-glyph { color: var(--color-verified, #5ee6a8); }
+.tempus-living-month[data-state="populated"] .tempus-month-count { color: var(--color-verified, #5ee6a8); font-weight: 700; }
+
+/* Verified: ready indicator + READY */
+.tempus-living-month[data-state="verified"] {
+    border-color: var(--color-verified, #5ee6a8);
+    background: color-mix(in srgb, var(--color-verified, #5ee6a8) 10%, var(--clean-surface, #ffffff));
+}
+.tempus-living-month[data-state="verified"] .tempus-state-glyph { color: var(--color-verified, #5ee6a8); }
+.tempus-living-month[data-state="verified"] .tempus-month-count { color: var(--color-verified, #5ee6a8); font-weight: 700; }
+
+/* Warning: amber */
+.tempus-living-month[data-state="warning"] {
+    border-color: var(--color-warning, #f2b84b);
+}
+.tempus-living-month[data-state="warning"] .tempus-state-glyph { color: var(--color-warning, #f2b84b); }
+
+.tempus-month-label {
+    font-weight: 600;
+    color: var(--clean-text, #17201d);
+}
+
+/* Placeholder metadata chips */
+.tempus-meta {
+    margin-top: .6rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.tempus-meta-title {
+    font-size: .64rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--clean-text-3, #7f8b86);
+}
+
+.tempus-meta-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+}
+
+.tempus-meta-file {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border: 1px solid var(--clean-border, #dce2de);
+    border-radius: .35rem;
+    padding: .2rem .45rem;
+    background: var(--clean-surface-2, #f1f4f1);
+    font-size: .7rem;
+}
+
+.tempus-meta-file code { color: var(--clean-text-2, #55615c); }
+
+.tempus-meta-status {
+    font-size: .62rem;
+    letter-spacing: .06em;
+    padding: .1rem .3rem;
+    border-radius: .25rem;
+}
+.tempus-meta-status.is-pending { color: var(--clean-text-3, #7f8b86); }
+.tempus-meta-status.is-building { color: var(--color-warning, #f2b84b); }
+.tempus-meta-status.is-ready { color: var(--color-verified, #5ee6a8); }
+
+@media (prefers-reduced-motion: reduce) {
+    .tempus-living-month[data-state="processing"] .tempus-state-glyph { animation: none; }
+}
+
+@media (max-width: 900px) {
+    .tempus-living-months { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}
+
+@media (max-width: 620px) {
+    .tempus-living-months { grid-template-columns: 1fr; }
+    .tempus-year-count,
+    .tempus-month-count { margin-left: 0; width: 100%; }
+}

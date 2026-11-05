@@ -151,6 +151,38 @@ class CuratorFile:
         )
 
 
+    def file_watson_telling(self, *, when: str, summary: str,
+                            confidence: float, claims: list,
+                            citations: list, investigation_id: str,
+                            source_hash: str) -> dict:
+        """File a Watson telling as a judgment, naming the facts it read.
+
+        The telling is derived, never a fact: it is Watson's prose
+        summary of the evidence, with its claims and citations. The
+        ``hash`` binds the telling to the investigation run and the
+        evidence pool it read, so a telling is never mistaken for an
+        observation.
+        """
+        return self.append(
+            when,
+            "judgment",
+            {
+                "kind": "scribe-watson-telling",
+                "source": "scribe-watson",
+                "text": summary,
+                "prompt": "",
+                "hash": hash_text(investigation_id + "|" + source_hash),
+                "subjects": [],
+                "reads_fact_hash": source_hash,
+                "confidence": confidence,
+                "claims": claims,
+                "citations": citations,
+                "investigation_id": investigation_id,
+                "snapshotDate": today_date(),
+            },
+        )
+
+
 def file_ratter_log(log_entries: list, curator_path: str | Path,
                     derive_fn=None) -> dict:
     """File RATTER entries into a Curator K-record. Idempotent.

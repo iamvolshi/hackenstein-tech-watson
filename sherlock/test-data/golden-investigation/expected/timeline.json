@@ -1,0 +1,70 @@
+[
+  {
+    "source": "email.txt",
+    "event": "correspondence_exchange",
+    "participants": 2,
+    "category": "communication"
+  },
+  {
+    "source": "email.txt",
+    "event": "delivery_notification",
+    "category": "milestone"
+  },
+  {
+    "source": "email.txt",
+    "event": "review_acknowledgment",
+    "category": "communication"
+  },
+  {
+    "source": "invoice-reference.txt",
+    "event": "invoice_submitted",
+    "category": "financial"
+  },
+  {
+    "source": "invoice-reference.txt",
+    "event": "payment_pending_approval",
+    "category": "financial"
+  },
+  {
+    "source": "meeting-notes.txt",
+    "event": "kickoff_meeting",
+    "category": "meeting"
+  },
+  {
+    "source": "meeting-notes.txt",
+    "event": "scope_defined",
+    "category": "planning"
+  },
+  {
+    "source": "meeting-notes.txt",
+    "event": "action_items_assigned",
+    "count": 3,
+    "category": "planning"
+  },
+  {
+    "source": "notes.txt",
+    "event": "preliminary_assessment",
+    "category": "analysis"
+  },
+  {
+    "source": "notes.txt",
+    "event": "evidence_gap_identified",
+    "category": "analysis"
+  },
+  {
+    "source": "report-digest.txt",
+    "event": "completion_report_generated",
+    "category": "report"
+  },
+  {
+    "source": "report-digest.txt",
+    "event": "deliverables_verified",
+    "count": 4,
+    "category": "milestone"
+  },
+  {
+    "source": "report-digest.txt",
+    "event": "review_completed",
+    "category": "milestone"
+  }
+]

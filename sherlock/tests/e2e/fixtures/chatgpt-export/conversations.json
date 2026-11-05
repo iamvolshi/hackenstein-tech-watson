@@ -1,0 +1,99 @@
+[
+  {
+    "id": "meridian-integrity",
+    "title": "Meridian integrity review",
+    "create_time": 1780478100,
+    "update_time": 1780483338,
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["m1"], "message": null },
+      "m1": {
+        "id": "m1",
+        "parent": "root",
+        "children": ["m2"],
+        "message": {
+          "author": { "role": "user", "name": "Alice" },
+          "create_time": 1780478100,
+          "content": { "content_type": "text", "parts": ["At 2026-06-03 09:15 the Meridian release checksum failed. Compare release-manifest.json with the preserved release.zip and retain both copies."] }
+        }
+      },
+      "m2": {
+        "id": "m2",
+        "parent": "m1",
+        "children": ["m3"],
+        "message": {
+          "author": { "role": "assistant", "name": "Bob" },
+          "create_time": 1780478230,
+          "content": { "content_type": "text", "parts": ["The deployed package is 18,432 bytes larger. Its SHA-256 differs from the approved hash, and post-install.js appeared after approval."] }
+        }
+      },
+      "m3": {
+        "id": "m3",
+        "parent": "m2",
+        "children": [],
+        "message": {
+          "author": { "role": "user", "name": "Alice" },
+          "create_time": 1780483338,
+          "content": { "content_type": "text", "parts": ["Decision: quarantine the deployment, revoke the temporary credential, and preserve the audit logs."] }
+        }
+      }
+    }
+  },
+  {
+    "id": "meridian-timeline",
+    "title": "Meridian timeline reconstruction",
+    "create_time": 1780491944,
+    "update_time": 1780492600,
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["m1"], "message": null },
+      "m1": {
+        "id": "m1",
+        "parent": "root",
+        "children": ["m2"],
+        "message": {
+          "author": { "role": "user", "name": "Charlie" },
+          "create_time": 1780491944,
+          "content": { "content_type": "text", "parts": ["Reconstruct: 08:55 approval; 09:02 temporary credential; 09:07 unexpected script; 09:12 deployment; 09:15 checksum failure; 10:42 confirmation."] }
+        }
+      },
+      "m2": {
+        "id": "m2",
+        "parent": "m1",
+        "children": [],
+        "message": {
+          "author": { "role": "assistant", "name": "Watson" },
+          "create_time": 1780492600,
+          "content": { "content_type": "text", "parts": ["The credential event precedes the staging modification by five minutes. Alice, Bob, and Charlie form the primary communication group."] }
+        }
+      }
+    }
+  },
+  {
+    "id": "meridian-resolution",
+    "title": "Meridian remediation decision",
+    "create_time": 1780561800,
+    "update_time": 1780562700,
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["m1"], "message": null },
+      "m1": {
+        "id": "m1",
+        "parent": "root",
+        "children": ["m2"],
+        "message": {
+          "author": { "role": "user", "name": "Bob" },
+          "create_time": 1780561800,
+          "content": { "content_type": "text", "parts": ["A clean deployment from the preserved archive passed checksum verification on 2026-06-04 08:30."] }
+        }
+      },
+      "m2": {
+        "id": "m2",
+        "parent": "m1",
+        "children": [],
+        "message": {
+          "author": { "role": "assistant", "name": "Alice" },
+          "create_time": 1780562700,
+          "content": { "content_type": "text", "parts": ["Final remediation: rotate release credentials, require two-person approval, and monitor staging writes."] }
+        }
+      }
+    }
+  }
+]

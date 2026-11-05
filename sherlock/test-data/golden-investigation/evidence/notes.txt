@@ -1,0 +1,25 @@
+Investigator Notes — Case: Sprint 12 Delivery Dispute
+======================================================
+
+Key Questions:
+1. Did Alex complete the Sprint 12 deliverables?
+2. Was the deployment guide actually delivered?
+3. Did Sarah's review constitute acceptance?
+
+Interviews:
+- Alex claims all deliverables were complete per SOW
+- Sarah says deployment guide is missing
+- Both agree the auth module was delivered and functional
+
+Evidence to Review:
+1. Email thread (alex.chen / sarah.jones) — May 12 exchange
+2. SOW Section 3.2 requirements — defines deployment docs
+3. GitHub commit history — shows deployment guide was pushed May 11
+4. API documentation PDF — shows version 2.1
+
+Preliminary Assessment:
+The deployment guide was completed before the email exchange.
+Sarah may have missed it during her initial review.
+Need to verify the timestamp on the deployment guide submission.
+
+Status: Gathering additional evidence.
