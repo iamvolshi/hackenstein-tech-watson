@@ -1,0 +1,482 @@
+/* ============================================
+   SHERLOCK — Specialist Terminal Surface
+   OCME Modernization — July 2026
+   ============================================ */
+
+/* ─── Surface ─── */
+.terminal-shell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.terminal-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ─── Header ─── */
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    flex-shrink: 0;
+    gap: var(--space-3);
+}
+
+.terminal-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex: 1;
+    min-width: 0;
+}
+
+.terminal-spec-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--spec-color, var(--color-info-dim));
+    color: var(--spec-color, var(--color-info));
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+}
+
+.terminal-spec-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.terminal-spec-name {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--sherlock-primary);
+}
+
+.terminal-spec-role {
+    font-size: var(--text-xs);
+    color: var(--sherlock-faint);
+}
+
+.terminal-header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.terminal-inv-label {
+    font-size: var(--text-xs);
+    color: var(--sherlock-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.terminal-inv-phase {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-info-dim);
+    color: var(--color-info);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+}
+
+/* ─── Body ─── */
+.terminal-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-2) var(--space-4);
+}
+
+/* ─── Description row ─── */
+.terminal-desc-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--sherlock-border-soft);
+    margin-bottom: var(--space-3);
+}
+
+.terminal-desc {
+    font-size: var(--text-xs);
+    color: var(--sherlock-muted);
+    flex: 1;
+    margin: 0;
+}
+
+.terminal-event-count {
+    font-size: var(--text-xs);
+    color: var(--sherlock-faint);
+    white-space: nowrap;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--sherlock-border);
+    border-radius: var(--radius-sm);
+}
+
+/* ─── Section ─── */
+.terminal-section {
+    margin-bottom: var(--space-4);
+}
+
+.terminal-section-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--sherlock-secondary);
+    margin: 0 0 var(--space-2);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--sherlock-border-soft);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.terminal-section-subtitle {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--sherlock-faint);
+    margin: var(--space-2) 0 var(--space-1);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.terminal-section--sherlock {
+    border-left: 2px solid var(--color-verified-dim);
+    padding-left: var(--space-3);
+}
+
+/* ─── Assignment Row ─── */
+.terminal-assignment-row {
+    padding: var(--space-2);
+    border: 1px solid var(--sherlock-border);
+    border-left: 2px solid var(--spec-color, var(--sherlock-border));
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+    background: var(--glass-bg);
+}
+
+.terminal-assignment-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.terminal-assignment-type {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--sherlock-secondary);
+}
+
+.terminal-assignment-status {
+    font-size: var(--control-compact);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--color-info);
+    background: var(--color-info-dim);
+    margin-left: auto;
+}
+
+.terminal-assignment-time {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+/* ─── Operational Record ─── */
+.terminal-record {
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-record-row {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--sherlock-border-soft);
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.terminal-record-row:hover {
+    background: var(--sherlock-glow);
+}
+
+.terminal-record-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: 1px;
+}
+
+.terminal-record-time {
+    font-size: var(--control-compact);
+    color: var(--sherlock-faint);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+.terminal-record-badge {
+    font-size: var(--text-xs);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    white-space: nowrap;
+}
+
+.terminal-record-badge--verified { color: var(--color-verified); background: var(--color-verified-dim); }
+.terminal-record-badge--info { color: var(--color-info); background: var(--color-info-dim); }
+.terminal-record-badge--active { color: var(--color-info); background: var(--color-info-dim); }
+.terminal-record-badge--investigating { color: var(--color-investigating); background: var(--color-investigating-dim); }
+.terminal-record-badge--reasoning { color: var(--color-reasoning); background: var(--color-reasoning-dim); }
+.terminal-record-badge--warning { color: var(--color-warning); background: var(--color-warning-dim); }
+.terminal-record-badge--contradiction { color: var(--color-contradiction); background: var(--color-contradiction-dim); }
+.terminal-record-badge--historical { color: var(--color-historical); background: var(--color-historical-dim); }
+
+.terminal-record-title {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--sherlock-secondary);
+    margin-top: 1px;
+}
+
+.terminal-record-msg {
+    font-size: var(--text-xs);
+    color: var(--sherlock-muted);
+    line-height: var(--line-height-normal);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin-top: 1px;
+}
+
+.terminal-record-status {
+    font-size: var(--control-compact);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.terminal-record-status--verified { color: var(--color-verified); background: var(--color-verified-dim); }
+.terminal-record-status--info { color: var(--color-info); background: var(--color-info-dim); }
+.terminal-record-status--active { color: var(--color-info); background: var(--color-info-dim); }
+.terminal-record-status--investigating { color: var(--color-investigating); background: var(--color-investigating-dim); }
+.terminal-record-status--reasoning { color: var(--color-reasoning); background: var(--color-reasoning-dim); }
+.terminal-record-status--warning { color: var(--color-warning); background: var(--color-warning-dim); }
+.terminal-record-status--contradiction { color: var(--color-contradiction); background: var(--color-contradiction-dim); }
+.terminal-record-status--historical { color: var(--color-historical); background: var(--color-historical-dim); }
+
+/* ─── Findings ─── */
+.terminal-finding-row {
+    padding: var(--space-2);
+    border: 1px solid var(--sherlock-border);
+    border-left: 2px solid var(--spec-color, var(--sherlock-border));
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+    background: var(--glass-bg);
+}
+
+.terminal-finding-text {
+    font-size: var(--text-xs);
+    color: var(--sherlock-muted);
+    line-height: var(--line-height-normal);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* ─── Contradictions ─── */
+.terminal-contradiction-row {
+    padding: var(--space-2);
+    border: 1px solid var(--color-contradiction-dim);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+    background: var(--color-contradiction-dim);
+}
+
+/* ─── Questions ─── */
+.terminal-question-row {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--sherlock-border-soft);
+}
+
+/* ─── Decisions ─── */
+.terminal-decision-row {
+    padding: var(--space-2);
+    border: 1px solid var(--sherlock-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+    background: var(--glass-bg);
+}
+
+/* ─── Evidence Links ─── */
+.terminal-evidence-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+    flex-wrap: wrap;
+}
+
+.terminal-evidence-link {
+    font-size: var(--control-compact);
+    padding: 1px var(--space-1);
+    border: 1px solid var(--sherlock-border);
+    color: var(--sherlock-faint);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+}
+
+.terminal-evidence-link:hover {
+    border-color: var(--color-info-dim);
+    color: var(--color-info);
+}
+
+/* ─── Meta ─── */
+.terminal-meta-row {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-1);
+}
+
+.terminal-meta-item {
+    font-size: var(--control-compact);
+    color: var(--sherlock-faint);
+    font-family: var(--font-mono);
+}
+
+/* ─── Synthesis ─── */
+.terminal-synthesis-row {
+    padding: var(--space-2);
+    border: 1px solid var(--color-verified-dim);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+    background: var(--color-verified-dim);
+}
+
+/* ─── Technical Grid ─── */
+.terminal-tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    border: 1px solid var(--sherlock-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.terminal-tech-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-1) var(--space-2);
+    background: var(--glass-bg);
+    font-size: var(--control-compact);
+}
+
+.terminal-tech-label {
+    color: var(--sherlock-faint);
+    font-family: var(--font-mono);
+}
+
+.terminal-tech-value {
+    color: var(--sherlock-muted);
+    font-family: var(--font-mono);
+    text-align: right;
+}
+
+/* ─── Empty State ─── */
+.terminal-empty {
+    font-size: var(--text-xs);
+    color: var(--sherlock-faint);
+    padding: var(--space-3);
+    text-align: center;
+    border: 1px dashed var(--sherlock-border);
+    border-radius: var(--radius-sm);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    .terminal-header {
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .terminal-body {
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .terminal-tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal-inv-label {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .terminal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+        padding: var(--space-2);
+    }
+
+    .terminal-header-right {
+        width: 100%;
+    }
+
+    .terminal-inv-label {
+        display: inline;
+        max-width: none;
+    }
+
+    .terminal-body {
+        padding: var(--space-2);
+    }
+
+    .terminal-spec-name {
+        font-size: var(--text-sm);
+    }
+
+    .terminal-assignment-header {
+        flex-wrap: wrap;
+    }
+
+    .terminal-assignment-time {
+        flex-direction: column;
+        gap: 1px;
+    }
+}
+
+@media (max-width: 390px) {
+    .terminal-spec-badge {
+        width: 26px;
+        height: 26px;
+        font-size: var(--text-xs);
+    }
+
+    .terminal-inv-phase {
+        font-size: var(--control-compact);
+    }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+    .terminal-record-row,
+    .terminal-evidence-link {
+        transition: none !important;
+    }
+}

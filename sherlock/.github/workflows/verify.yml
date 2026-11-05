@@ -1,0 +1,125 @@
+name: SHERLOCK Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-verification:
+    name: Frontend Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Frontend synchronization check
+        run: node tools/sync-frontend.mjs --check
+
+      - name: Frontend syntax check
+        run: node tools/check-frontend-syntax.mjs
+
+      - name: Verification runner tests
+        run: node --test tests/verification-runner.test.mjs
+
+      - name: Root deterministic test suites
+        run: |
+          node --test tests/ingestion-progress.test.mjs
+          node --test tests/investigation-model.test.mjs
+          node --test tests/artifact-inventory-model.test.mjs
+          node --test tests/investigation-timeline.test.mjs
+          node --test tests/workspace-presentation.test.mjs
+          node --test tests/report-materialization.test.mjs
+
+  functions-verification:
+    name: Functions Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Install Functions dependencies
+        run: npm --prefix functions ci
+
+      - name: Backend Jest suite
+        run: npm --prefix functions test
+        env:
+          FIRESTORE_EMULATOR_HOST: localhost:8080
+
+      - name: Firestore rules tests
+        run: npx --yes firebase-tools emulators:exec --only firestore --project demo-sherlock "npm --prefix functions run test:rules"
+
+      - name: Golden investigation certification
+        run: npm run test:golden
+
+      - name: Replay certification
+        run: npm run test:replay
+
+  browser-verification:
+    name: Browser Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Functions dependencies
+        run: npm --prefix functions ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Playwright browser suite
+        run: npx --yes firebase-tools emulators:exec --only auth,firestore,functions,storage --project demo-sherlock "npx playwright test"
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  verification-gate:
+    name: Verification Gate
+    runs-on: ubuntu-latest
+    needs: [frontend-verification, functions-verification, browser-verification]
+    steps:
+      - name: All checks passed
+        run: |
+          echo "SHERLOCK VERIFICATION PASSED"
+          echo "All required verification jobs completed successfully."

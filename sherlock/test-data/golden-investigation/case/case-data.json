@@ -1,0 +1,10 @@
+{
+  "caseId": "golden-001",
+  "title": "Golden Investigation — Project Delivery Verification",
+  "description": "Canonical test case: verify whether a contractor completed a software milestone delivery. Exercises the complete evidence pipeline from ingestion through conclusion.",
+  "createdAt": "2026-06-01T00:00:00.000Z",
+  "ownerId": "golden-test-user",
+  "projectId": "golden-test-project",
+  "status": "active",
+  "tags": ["golden", "certification", "canonical"]
+}

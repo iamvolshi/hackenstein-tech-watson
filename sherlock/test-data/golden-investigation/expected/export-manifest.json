@@ -1,0 +1,46 @@
+{
+  "exportedAt": "GOLDEN-REFERENCE",
+  "caseId": "golden-001",
+  "artifactCount": 6,
+  "totalSizeBytes": 5130,
+  "artifacts": [
+    {
+      "fileName": "email.txt",
+      "sizeBytes": 998,
+      "classification": "correspondence"
+    },
+    {
+      "fileName": "invoice-reference.txt",
+      "sizeBytes": 833,
+      "classification": "record"
+    },
+    {
+      "fileName": "meeting-notes.txt",
+      "sizeBytes": 1042,
+      "classification": "record"
+    },
+    {
+      "fileName": "notes.txt",
+      "sizeBytes": 938,
+      "classification": "record"
+    },
+    {
+      "fileName": "photo.png",
+      "sizeBytes": 70,
+      "classification": "image"
+    },
+    {
+      "fileName": "report-digest.txt",
+      "sizeBytes": 1249,
+      "classification": "report"
+    }
+  ],
+  "sections": [
+    "artifact_inventory",
+    "timeline",
+    "evidence_graph",
+    "claims",
+    "citations",
+    "synthesis_report"
+  ]
+}

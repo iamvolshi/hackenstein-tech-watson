@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHERLOCK — Search and Recover Your AI Conversation History</title>
+    <meta name="description" content="Import your AI conversation history and recover what you said, decided, built, and changed over time with source-backed evidence." />
+    <link rel="icon" type="image/png" href="images/faviconweb.png" />
+    <meta property="og:title" content="SHERLOCK — Search and Recover Your AI Conversation History" />
+    <meta property="og:description" content="Import your AI conversation history and recover what you said, decided, built, and changed over time with source-backed evidence." />
+    <meta property="og:image" content="https://sherlock-xprize.web.app/images/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHERLOCK — Search and Recover Your AI Conversation History" />
+    <meta name="twitter:description" content="Import your AI conversation history and recover what you said, decided, built, and changed over time with source-backed evidence." />
+    <meta name="twitter:image" content="https://sherlock-xprize.web.app/images/social-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Audiowide&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #070d16;
+            --panel: #0d1724;
+            --panel-soft: #111e2d;
+            --border: #1e2d3d;
+            --border-soft: rgba(148, 163, 184, 0.12);
+            --primary: #e8eef7;
+            --secondary: #c4d0df;
+            --muted: #9aabbf;
+            --faint: #7a8a9e;
+            --accent: #d8b85a;
+            --accent-dim: rgba(216, 184, 90, 0.1);
+            --accent-border: rgba(216, 184, 90, 0.2);
+            --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+            --font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+            --font-brand: "Audiowide", sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body {
+            background: var(--bg);
+            color: var(--primary);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(216, 184, 90, 0.025) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 80%, rgba(148, 163, 184, 0.015) 0%, transparent 50%);
+        }
+        a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+        a:hover { opacity: 0.8; }
+        img { display: block; }
+        button { font-family: var(--font-sans); cursor: pointer; }
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            max-width: none;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 2.25rem;
+            background: linear-gradient(180deg, #e2c66a 0%, #cfae47 100%);
+            color: #07101a;
+            border: 1px solid rgba(255, 231, 151, 0.55);
+            box-shadow:
+                0 10px 28px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+            box-shadow:
+                0 14px 34px rgba(0, 0, 0, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        /* ─── Hero Image ─── */
+        .hero-image-section {
+            padding-top: 0;
+            padding-bottom: 1.5rem;
+            background: var(--bg);
+            overflow: hidden;
+        }
+        .hero-image-section img {
+            display: block;
+            width: min(92vw, 1500px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* ─── Final CTA ─── */
+        .final-cta {
+            text-align: center;
+            padding: 4rem 0 4.5rem;
+        }
+        .final-cta h2 {
+            font-size: 2rem; font-weight: 800;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+        .final-cta p {
+            color: var(--muted); font-size: 1rem;
+            max-width: 480px; margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        /* ─── Investigation Flow ─── */
+        .investigation-flow {
+            padding: 0;
+            background: var(--bg);
+            overflow: hidden;
+        }
+        .investigation-flow img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* ─── Footer ─── */
+        footer {
+            border-top: 1px solid var(--border-soft);
+            padding: 2.5rem 0;
+        }
+        .footer-inner {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .footer-brand {
+            font-family: var(--font-brand);
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            color: var(--secondary);
+        }
+        .footer-product {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            color: var(--faint);
+            font-weight: 400;
+            margin-top: 0.15rem;
+        }
+        .footer-legal {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--faint);
+            font-size: 0.76rem;
+        }
+        .footer-legal a {
+            color: var(--muted);
+        }
+        .footer-legal a:hover { color: var(--secondary); }
+
+        /* ─── Mobile ─── */
+        @media (max-width: 768px) {
+            .container {
+                width: min(100% - 32px, 680px);
+            }
+
+            .final-cta { padding: 3.5rem 0 4rem; }
+
+            .hero-image-section,
+            .investigation-flow {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .hero-image-section img,
+            .investigation-flow img {
+                width: 900px;
+                max-width: none;
+            }
+            .final-cta h2 { font-size: 1.6rem; }
+
+            .footer-inner,
+            .footer-legal {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-legal {
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: min(100% - 24px, 440px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Hero -->
+        <section class="hero-image-section" id="hero">
+            <img
+                src="/images/Hero.png"
+                alt="SHERLOCK transforms scattered AI conversation history into a Chronos timeline and a grounded answer backed by inspectable sources."
+            />
+        </section>
+
+        <!-- Inside a SHERLOCK Investigation -->
+        <section class="investigation-flow" id="investigation">
+            <img
+                src="/images/Agents.png"
+                alt="Inside a SHERLOCK investigation: Agent Smith checks evidence integrity, Agent 47 organizes evidence structure, Dr. Watson reconstructs history, and SHERLOCK returns a grounded conclusion."
+            />
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <div class="container">
+                <h2>Your past work should still work for you.</h2>
+                <p>Bring your AI archive back under your control and recover the work, decisions, and context buried inside it.</p>
+                <a href="/app" class="btn-primary">Open SHERLOCK</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-brand">SHERLOCK</div>
+                <div class="footer-product">An ArchePersona product</div>
+            </div>
+
+            <div class="footer-legal">
+                <span>© 2026 ArchePersona. All rights reserved.</span>
+                <a href="/app">Open SHERLOCK</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

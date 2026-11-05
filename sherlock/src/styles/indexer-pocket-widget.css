@@ -1,0 +1,370 @@
+﻿/* INDEXER left status panel — recovery pass
+ * Plain, quiet, submission-safe operational panel.
+ * Loaded last in the indexer cascade so these rules define the final look.
+ */
+
+/* --- Panel container (both overlay and workspace-embedded roots) --- */
+#chronos-import-overlay .chronos-watch-zone.indexer-compact,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-watch-zone.indexer-compact {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: .45rem !important;
+    padding: .45rem .55rem .4rem !important;
+    overflow: hidden !important;
+    background: #e8dfcf !important;
+    border: 1px solid #cdbb9d !important;
+    border-right: 1px solid #cdbb9d !important;
+    border-radius: 14px !important;
+}
+
+#chronos-import-overlay .chronos-watch-zone.indexer-compact::before,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-watch-zone.indexer-compact::before {
+    content: none !important;
+}
+
+#chronos-import-overlay .indexer-current-card,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-current-card {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: .28rem !important;
+    width: 100% !important;
+}
+
+/* --- Watch field: fills the blank middle space, watch centered --- */
+#chronos-import-overlay .indexer-watch-field,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-field {
+    flex: 1 1 auto !important;
+    min-height: 90px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* --- Compact Chronos watch mark (calm, fills the field) --- */
+#chronos-import-overlay .indexer-watch,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 96px !important;
+    height: 96px !important;
+}
+
+#chronos-import-overlay .indexer-watch-case,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-case {
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #e8c98a, #c9a55a 40%, #8a6a2e 100%) !important;
+    border: 2px solid #a67c3a !important;
+    box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.3),
+        0 2px 6px rgba(26,24,20,.18) !important;
+}
+
+#chronos-import-overlay .indexer-watch-dial,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-dial {
+    position: absolute !important;
+    inset: 4px !important;
+    border-radius: 50% !important;
+    background: #fff8e8 !important;
+    box-shadow: inset 0 0 5px rgba(138,106,46,.18) !important;
+}
+
+#chronos-import-overlay .indexer-watch-marks,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-marks {
+    position: absolute !important;
+    inset: 2px !important;
+    border-radius: 50% !important;
+    background: repeating-conic-gradient(from 0deg, rgba(26,24,20,.4) 0 .65deg, transparent .65deg 6deg) !important;
+    -webkit-mask: radial-gradient(transparent 0 78%, #000 79%) !important;
+    mask: radial-gradient(transparent 0 78%, #000 79%) !important;
+}
+
+#chronos-import-overlay .indexer-watch-hand,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-hand {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 50% !important;
+    width: 1.5px !important;
+    height: 36% !important;
+    border-radius: 999px !important;
+    transform-origin: 50% 100% !important;
+    transform: rotate(0deg) !important;
+    background: #1a1814 !important;
+    animation: indexer-watch-sweep 24s linear infinite !important;
+}
+
+#chronos-import-overlay .indexer-watch-dial b,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-dial b {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 4px !important;
+    height: 4px !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 50% !important;
+    background: #1f8d9c !important;
+    box-shadow: 0 0 4px rgba(31,141,156,.5) !important;
+}
+
+@keyframes indexer-watch-sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Bottom metrics dock --- */
+#chronos-import-overlay .indexer-bottom-dock,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-bottom-dock {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    margin-top: .2rem !important;
+    padding-top: .2rem !important;
+    border-top: 1px solid #d4c4a8 !important;
+}
+
+#chronos-import-overlay .indexer-bottom-dock .chronos-status-cards-grid,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-bottom-dock .chronos-status-cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1px 8px !important;
+}
+
+#chronos-import-overlay .indexer-bottom-dock .indexer-metric-card,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-bottom-dock .indexer-metric-card {
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 1px 1px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+#chronos-import-overlay .indexer-bottom-dock .indexer-metric-card span,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-bottom-dock .indexer-metric-card span {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    color: #7a6a54 !important;
+    font-size: .42rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+#chronos-import-overlay .indexer-bottom-dock .indexer-metric-card strong,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-bottom-dock .indexer-metric-card strong {
+    flex: 0 0 auto !important;
+    color: #2e2922 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: .62rem !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #chronos-import-overlay .indexer-watch-hand,
+    body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-watch-hand {
+        animation: none !important;
+    }
+}
+
+/* --- Panel head: INDEXER + status chip --- */
+#chronos-import-overlay .indexer-ready-head,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .6rem !important;
+    padding: 0 2px 4px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d4c4a8 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+#chronos-import-overlay .indexer-instrument-identity strong,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-instrument-identity strong {
+    color: #2e2922 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .18em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+}
+
+#chronos-import-overlay .indexer-status-chip,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-status-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: .28rem !important;
+    padding: .2rem .55rem !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(52,64,48,.12) !important;
+    background: rgba(255,255,255,.55) !important;
+}
+
+#chronos-import-overlay .indexer-status-chip b,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-status-chip b {
+    color: #4a4236 !important;
+    font-size: .56rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+}
+
+#chronos-import-overlay .indexer-ready-head .indexer-ready-dot,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-head .indexer-ready-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #8a8f86 !important;
+}
+
+#chronos-import-overlay .indexer-ready-dot.is-ready,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-dot.is-ready {
+    background: #17683c !important;
+}
+
+#chronos-import-overlay .indexer-ready-dot.is-active,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-dot.is-active {
+    background: #1f8d9c !important;
+}
+
+#chronos-import-overlay .indexer-ready-dot.is-complete,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-dot.is-complete {
+    background: #0f6b52 !important;
+}
+
+#chronos-import-overlay .indexer-ready-dot.is-attention,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-ready-dot.is-attention {
+    background: #9b2a2a !important;
+}
+
+/* --- Stage line --- */
+#chronos-import-overlay .chronos-stage-copy,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-stage-copy {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    border: 0 !important;
+    text-align: left !important;
+}
+
+#chronos-import-overlay .chronos-stage-label,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-stage-label {
+    display: block !important;
+    color: #0f6b52 !important;
+    font-size: .62rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .1em !important;
+    text-transform: uppercase !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy p,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-stage-copy p {
+    margin: .12rem 0 0 !important;
+    color: #7a6a54 !important;
+    font-size: .66rem !important;
+    line-height: 1.4 !important;
+}
+
+/* --- Status rows --- */
+#chronos-import-overlay .chronos-worker-telemetry,
+body:not(.sherlock-landing-active) #chronos-persistent-root .chronos-worker-telemetry {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+#chronos-import-overlay .indexer-status-row,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-status-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: .16rem 2px !important;
+    border: 0 !important;
+    border-top: 1px solid #d4c4a8 !important;
+    background: transparent !important;
+}
+
+#chronos-import-overlay .indexer-status-row span,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-status-row span {
+    flex: 0 0 auto !important;
+    color: #7a6a54 !important;
+    font-size: .48rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    line-height: 1.3 !important;
+}
+
+#chronos-import-overlay .indexer-status-row strong,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-status-row strong {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    color: #2e2922 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: .68rem !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+}
+
+/* --- Note row --- */
+#chronos-import-overlay .indexer-instrument-note,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-instrument-note {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: .4rem !important;
+    padding: .22rem 2px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #d4c4a8 !important;
+    background: transparent !important;
+}
+
+#chronos-import-overlay .indexer-instrument-note-label,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-instrument-note-label {
+    flex: 0 0 auto !important;
+    color: #7a6a54 !important;
+    font-size: .5rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    line-height: 1.3 !important;
+}
+
+#chronos-import-overlay .indexer-instrument-note p,
+body:not(.sherlock-landing-active) #chronos-persistent-root .indexer-instrument-note p {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #7a6a54 !important;
+    font-size: .64rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+}

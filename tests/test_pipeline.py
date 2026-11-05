@@ -1,6 +1,7 @@
 """End to end: one observation through the whole loop, locally.
 
-PEEP sees -> RATTER records -> engines run -> Curator files.
+PEEP sees -> RATTER records -> engines run -> SHERLOCK investigates
+-> WATSON tells it -> Curator files.
 Then: restart the pipeline on the same data dir and the record is
 still there; re-file from RATTER and nothing is appended twice.
 """
@@ -28,11 +29,18 @@ def test_full_loop(tmp_path):
     assert result["ratter_seq"] == 1
     assert result["filed"] is True
     assert result["judgments"] == 1  # the appointment reading
+    assert result["sherlock_evidence"] == 1  # the case bundle grew
+    assert result["watson_telling"] is not None
+    assert "meet tuesday at 3" in result["watson_telling"].lower()
+    assert result["watson_confidence"] == 0.6  # one claim -> 0.6
     check = pipe.verify_all()
     assert check["peep_events"] == 1
     assert check["ratter_ok"] is True
     assert check["katie_ok"] is True
-    assert check["curator_entries"] == 2  # 1 fact + 1 derived judgment
+    assert check["sherlock_evidence"] == 1
+    assert check["watson_ok"] is True
+    # 1 fact + 1 derive judgment + 1 Watson telling (derived)
+    assert check["curator_entries"] == 3
     pipe.shutdown()
 
 
@@ -94,7 +102,10 @@ def test_bridge_round_trip(tmp_path):
         assert body["accepted"] is True
         assert pipe.peep.count() == 1
         assert len(pipe.ratter.read_all()) == 1
-        assert len(pipe.curator.read_all()) == 1
+        # 1 fact + 1 Watson telling (derived); no derive kinds here
+        assert len(pipe.curator.read_all()) == 2
+        kinds = [e["what"]["kind"] for e in pipe.curator.read_all()]
+        assert "scribe-watson-telling" in kinds
     finally:
         server.shutdown()
         pipe.shutdown()

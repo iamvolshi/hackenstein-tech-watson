@@ -1,0 +1,80 @@
+[
+  {
+    "fileName": "email.txt",
+    "extension": ".txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 998,
+    "checksum": "76bb6ffd8e2d4ef799391a94d800695a4fd16506cb97d5e4101d08587dd36eec",
+    "classification": {
+      "type": "text",
+      "mimeType": "text/plain",
+      "extension": "txt",
+      "supportedPreview": true
+    }
+  },
+  {
+    "fileName": "invoice-reference.txt",
+    "extension": ".txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 833,
+    "checksum": "25b150b72490a041012281ce4a25c008962899b94161daf9ab039c41454595d7",
+    "classification": {
+      "type": "text",
+      "mimeType": "text/plain",
+      "extension": "txt",
+      "supportedPreview": true
+    }
+  },
+  {
+    "fileName": "meeting-notes.txt",
+    "extension": ".txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 1042,
+    "checksum": "e2f9f8a26c87cd2af0a9659f5faa83dd85f569425597fd5b11077db4b8e5c6d1",
+    "classification": {
+      "type": "text",
+      "mimeType": "text/plain",
+      "extension": "txt",
+      "supportedPreview": true
+    }
+  },
+  {
+    "fileName": "notes.txt",
+    "extension": ".txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 938,
+    "checksum": "2ab3e5ebb40039d0f7a07ea0d1f4526152a78cf630116fdf72260ebeeefc2c2c",
+    "classification": {
+      "type": "text",
+      "mimeType": "text/plain",
+      "extension": "txt",
+      "supportedPreview": true
+    }
+  },
+  {
+    "fileName": "photo.png",
+    "extension": ".png",
+    "mimeType": "image/png",
+    "sizeBytes": 70,
+    "checksum": "6b7fa434f92a8b80aab02d9bf1a12e49ffcae424e4013a1c4f68b67e3d2bbcd0",
+    "classification": {
+      "type": "image",
+      "mimeType": "image/png",
+      "extension": "png",
+      "supportedPreview": true
+    }
+  },
+  {
+    "fileName": "report-digest.txt",
+    "extension": ".txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 1249,
+    "checksum": "4eb8cacc9d226263cac431206bd63a3592f52f09ffae0954de12792d65cb0f6c",
+    "classification": {
+      "type": "text",
+      "mimeType": "text/plain",
+      "extension": "txt",
+      "supportedPreview": true
+    }
+  }
+]

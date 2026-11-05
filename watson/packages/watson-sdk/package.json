@@ -1,0 +1,57 @@
+{
+  "name": "@archetron/watson-sdk",
+  "version": "1.1.0",
+  "description": "Watson SDK — public client library implementing the Native SHERLOCK–Watson Protocol",
+  "license": "MIT",
+  "author": "ARCHETRON (https://github.com/archetron)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArchePersona/watson.git",
+    "directory": "packages/watson-sdk"
+  },
+  "homepage": "https://github.com/ArchePersona/watson/tree/main/packages/watson-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/ArchePersona/watson/issues"
+  },
+  "keywords": [
+    "watson",
+    "sherlock",
+    "sdk",
+    "investigation",
+    "evidence",
+    "archestra"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@archetron/watson-protocol": "*",
+    "@archetron/watson-investigations": "*",
+    "@archetron/watson-commands": "*",
+    "@archetron/watson-events": "*",
+    "@archetron/watson-persistence": "*",
+    "@archetron/watson-replay": "*",
+    "@archetron/watson-logging": "*",
+    "@archetron/watson-scheduler": "*",
+    "@archetron/watson-health": "*"
+  }
+}
+

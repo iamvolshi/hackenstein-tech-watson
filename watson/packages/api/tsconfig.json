@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../foundation" },
+    { "path": "../runtime" },
+    { "path": "../events" },
+    { "path": "../persistence" },
+    { "path": "../gateway" },
+    { "path": "../verifier" }
+  ]
+}

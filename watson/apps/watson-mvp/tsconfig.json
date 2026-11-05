@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../../packages/runtime" },
+    { "path": "../../packages/commands" },
+    { "path": "../../packages/events" },
+    { "path": "../../packages/persistence" },
+    { "path": "../../packages/replay" },
+    { "path": "../../packages/projections" },
+    { "path": "../../packages/investigations" },
+    { "path": "../../packages/health" },
+    { "path": "../../packages/configuration" },
+    { "path": "../../packages/logging" },
+    { "path": "../../packages/scheduler" }
+  ]
+}

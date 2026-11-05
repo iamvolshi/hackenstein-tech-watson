@@ -1,4 +1,5 @@
-"""The Scribe pipeline — PEEP sees, RATTER records, Curator files.
+"""The Scribe pipeline — PEEP sees, RATTER records, SHERLOCK investigates,
+WATSON tells it, Curator files it.
 
 One observed chat event travels one way through the whole stack,
 locally, in this order:
@@ -14,10 +15,27 @@ locally, in this order:
    TEMPE stamps it, ERIE retrieves from the durable record,
    KATIE registers the turn under the kernel KID, ELLE derives
    lessons). The engines never touch the RATTER log.
-4. Curator files it (``scribe.curator_file`` — Curator-format
+4. SHERLOCK investigates it (``scribe.sherlock_adapter.SherlockCase``
+   — the observation joins the Sherlock case bundle for its chat,
+   as canonical evidence, with the derived judgments and the open
+   questions (known unknowns) the record leaves). Sherlock's running
+   system is a Firebase web app and does not run inside Scribe; the
+   case bundle is what it ingests when the case is taken there.
+5. WATSON tells it (``scribe.watson_adapter`` — the vendored Watson
+   SDK runs one investigation over the channel's filed evidence and
+   returns a conclusion: prose summary, confidence, claims with
+   citations). The telling is deterministic — no model, no API key.
+6. Curator files it (``scribe.curator_file`` — Curator-format
    JSONL: the fact verbatim, plus a ``judgment`` entry when the
    deterministic derive step finds an appointment, invitation or
-   commitment — labelled derived, never filed as a fact).
+   commitment, plus a ``judgment`` entry carrying Watson's telling —
+   both labelled derived, never filed as a fact).
+
+Steps 4–6 only run for newly filed evidence: an observation already
+in the record (Curator dedupe) adds no new case evidence and no new
+telling. The telling reads the whole channel pool, so it grows
+with the conversation; the case bundle and the telling are filed
+under the same data dir.
 
 Snapshots (a file the user hands in) enter at step 1 with
 ``observer="snapshot"`` — same pipeline, same record, the
@@ -25,8 +43,9 @@ provenance always visible.
 
 Everything lands under one data dir (default ``data/``):
 ``peep.sqlite3``, ``ratter.jsonl``, ``k-record.jsonl``,
-``katie.jsonl`` / ``katie-state.json`` / ``tempe-state.json`` /
-``elle-lessons.jsonl`` (the engine loop's own files).
+``sherlock-case.json``, ``katie.jsonl`` / ``katie-state.json`` /
+``tempe-state.json`` / ``elle-lessons.jsonl`` (the engine loop's
+own files).
 """
 from __future__ import annotations
 
@@ -39,7 +58,9 @@ from scribe.ratter_adapter import RatterLog
 from . import arche_boot
 from .curator_file import CuratorFile, file_ratter_log, hash_text
 from .derive import derive
+from .sherlock_adapter import SherlockCase
 from .snapshot import parse_linkedin_export, parse_whatsapp_export
+from . import watson_adapter
 
 
 def channel_id_for(endpoint: str) -> int:
@@ -61,6 +82,7 @@ class ScribePipeline:
         self.peep = PeepStore(self.data_dir / "peep.sqlite3")
         self.ratter = RatterLog(self.data_dir / "ratter.jsonl")
         self.curator = CuratorFile(self.data_dir / "k-record.jsonl")
+        self.sherlock = SherlockCase(self.data_dir / "sherlock-case.json")
         self.loop, self.resume = arche_boot.boot(self.data_dir / "engines")
         self.bridge = Bridge(on_event=self.observe)
         # The bridge serves on its own threads; one observation at a
@@ -92,6 +114,8 @@ class ScribePipeline:
             ratter_seq=ratter_entry.seq,
         )
         judgments = 0
+        telling = None
+        confidence = None
         if filed is not None:
             reading = derive(event.text)
             if reading["kinds"]:
@@ -102,6 +126,20 @@ class ScribePipeline:
                     source_hash=hash_text(event.text),
                 )
                 judgments = 1
+            # SHERLOCK investigates: the observation joins the case
+            # bundle for its chat, with the derived kinds attached,
+            # and the case's open questions are recomputed.
+            self.sherlock.append(
+                when=event.when,
+                source=event.source,
+                endpoint=event.endpoint,
+                sender=event.sender,
+                text=event.text,
+                ratter_seq=ratter_entry.seq,
+                event_id=event.event_id,
+                kinds=reading["kinds"],
+            )
+            self.sherlock.open_questions(event.endpoint)
         # ELLE derives lessons from the pool. Scribe never replies —
         # a reply in the chat is itself an observed event, filed as
         # its own turn — so derive runs here, over the recorded pool,
@@ -121,11 +159,38 @@ class ScribePipeline:
             day=ctx.stamp.absolute_day,
             tick=ctx.stamp.tick,
         )
+        if filed is not None and pool:
+            # WATSON tells it: one deterministic investigation over
+            # the channel's filed evidence. The telling is filed as
+            # a derived judgment, never as a fact.
+            evidence = [
+                {
+                    "source": f"{event.endpoint} / {t['author_name']}",
+                    "content": t["content"],
+                }
+                for t in pool
+            ]
+            conclusion = watson_adapter.tell(evidence)
+            pool_hash = hash_text("|".join(t["content"] for t in pool))
+            self.curator.file_watson_telling(
+                when=event.when,
+                summary=conclusion["summary"],
+                confidence=conclusion["confidence"],
+                claims=conclusion["claims"],
+                citations=conclusion["citations"],
+                investigation_id=conclusion["investigation_id"],
+                source_hash=pool_hash,
+            )
+            telling = conclusion["summary"]
+            confidence = conclusion["confidence"]
         return {
             "event_id": event.event_id,
             "ratter_seq": ratter_entry.seq,
             "filed": filed is not None,
             "judgments": judgments,
+            "sherlock_evidence": self.sherlock.count(event.endpoint),
+            "watson_telling": telling,
+            "watson_confidence": confidence,
         }
 
     def observe_dict(self, payload: dict) -> dict:
@@ -180,12 +245,21 @@ class ScribePipeline:
         """Verify every layer. Nothing here repairs anything — it reports."""
         ratter_ok, ratter_detail = self.ratter.verify()
         katie_ok, katie_detail = self.loop.katie.verify_chain()
+        try:
+            watson = watson_adapter.health()
+            watson_ok = bool(watson.get("ok"))
+            watson_detail = "watson sdk ok"
+        except Exception as exc:  # noqa: BLE001 - verification reports
+            watson_ok, watson_detail = False, f"watson health failed: {exc}"
         return {
             "peep_events": self.peep.count(),
             "ratter_ok": ratter_ok,
             "ratter_detail": ratter_detail,
             "katie_ok": katie_ok,
             "katie_detail": katie_detail,
+            "sherlock_evidence": self.sherlock.count(),
+            "watson_ok": watson_ok,
+            "watson_detail": watson_detail,
             "curator_entries": len(self.curator.read_all()),
         }
 

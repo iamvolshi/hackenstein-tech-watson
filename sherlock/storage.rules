@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUser(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/cases/{caseId}/sources/{sourceId}/{fileName} {
+      allow read, write: if ownsUser(userId);
+    }
+
+    // Historical archives remain owner-readable during migration. New client
+    // writes are restricted to the canonical Case hierarchy above.
+    match /users/{userId}/projects/{projectId}/sources/{sourceId}/{fileName} {
+      allow read, write: if ownsUser(userId);
+    }
+
+    // Recovered artifacts are written only by the trusted ingestion worker.
+    // Owners may read the materialized files directly; client writes remain denied.
+    match /users/{userId}/projects/{projectId}/sources/{sourceId}/recovered/{artifactId}/{fileName} {
+      allow read: if ownsUser(userId);
+    }
+  }
+}

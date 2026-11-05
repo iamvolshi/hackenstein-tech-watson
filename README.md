@@ -40,11 +40,27 @@ from the durable record, KATIE registers it under the kernel KID,
 ELLE derives lessons. (scribe/engines/)
         │
         ▼
+SHERLOCK investigates — the observation joins the Sherlock case
+bundle for its chat, as canonical evidence, with the derived
+judgments and the open questions (known unknowns) the record
+leaves. Sherlock's running system is a Firebase web app and does
+not run inside Scribe; the case bundle is what it ingests when
+the case is taken there. (sherlock/ + scribe/sherlock_adapter.py)
+        │
+        ▼
+WATSON tells it — the vendored Watson SDK runs one investigation
+over the channel's filed evidence (Native SHERLOCK–Watson
+Protocol v1.1) and returns a conclusion: a prose summary,
+confidence, claims with citations. Deterministic — no model, no
+API key. (watson/ + scribe/watson_adapter.py + scribe/watson_bridge.ts)
+        │
+        ▼
 Curator files it — the observation lands in a K-record file in
 Curator's format: append-only, hash deduped, never rewritten.
 The fact is filed verbatim; anything derived (an appointment, an
-invitation, a commitment) is filed as a judgment, labelled derived,
-never as a fact. (scribe/curator_file.py + curator/)
+invitation, a commitment — and Watson's telling) is filed as a
+judgment, labelled derived, never as a fact.
+(scribe/curator_file.py + curator/)
 ```
 
 ## What Scribe can see — and what it cannot
@@ -124,7 +140,9 @@ acts as you.
 | --- | --- | --- |
 | `peep/` | PEEP — execution observation engine | **Verbatim copy of `CenturionOversight/peep` @ `6232ee4`** (Aug 30, 2026) + `scribe/peep_adapter.py` mapping chat observations onto real `PeepEvent`s |
 | `ratter/` | RATTER — independent telemetry record | **Verbatim copy of `CenturionOversight/ratter` @ `88329d0`** (Aug 26, 2026) + `scribe/ratter_adapter.py` recording real v1.0.0 envelopes, verified by RATTER's own code |
-| `scribe/` | The loop: pipeline, ARCHE boot, derive, snapshot parsers, Curator filing | **Built in Scribe** |
+| `sherlock/` | SHERLOCK — the internal investigator | **Verbatim copy of `CenturionOversight/sherlock` @ `365ed23`** (Aug 30, 2026) + `scribe/sherlock_adapter.py` building the case bundle. One deviation: the live Firebase `apiKey` is redacted in 5 files (see `sherlock/PROVENANCE.md`) — Scribe carries no tokens |
+| `watson/` | WATSON — the certified investigation engine + SDK | **Verbatim copy of `CenturionOversight/watson` @ `b2f4107`** (Jul 30, 2026, branch `master`) + `scribe/watson_adapter.py` / `scribe/watson_bridge.ts` driving the Native SHERLOCK–Watson Protocol v1.1 with the deterministic analyzer |
+| `scribe/` | The loop: pipeline, ARCHE boot, derive, snapshot parsers, Curator filing, Sherlock case, Watson telling | **Built in Scribe** |
 | `scribe/engines/` | TEMPE, KATIE (+KID), ERIE, ELLE, ARCHE loop | Copied verbatim from `iamvolshi/bots` (`~/workspace/bots/bot/engines/`) |
 | `curator/` | Curator — the K-record app | Copy of `iamvolshi/curator` @ `aadbc67` (code only; no `demo/`, no live `records/`) |
 | `vendor/devsnitcher/` | DEVSnitcher — the proven MV3 extension pattern | Copy of `ArchePersona/devsnitcher` @ `9b12f57` (reference only) |
@@ -167,14 +185,33 @@ because neither original has a chat concept of its own.
   chain + exit-append), ERIE (minimal port, deterministic retrieval
   + cannot-answer), ELLE (minimal port, `derive()` implemented),
   ARCHE boot (`EngineLoop.boot` + resume + exit-append);
-  the extension's observation mechanism, proven on the demo page.
+  the extension's observation mechanism, proven on the demo page;
+  SHERLOCK case bundle (canonical evidence + derived judgments +
+  open questions, one JSON file per data dir — the bundle
+  SHERLOCK ingests when the case is taken there); WATSON telling
+  (the vendored SDK's deterministic investigation over the
+  channel's filed evidence, filed as a derived judgment with its
+  claims and citations).
   PEEP's own suite: 4,014 passed, 3 skipped, 2 failed (both
   pre-existing/non-code — a Windows-only native-host test on
   Linux, and a git-status test that reads the enclosing repo
   when vendored). RATTER's own suite: 24 passed, 0 failed.
+  WATSON's own suite: 780 passed, 0 failed (115 suites — the
+  README claims 109/680; measured is better). SHERLOCK's own
+  model suite: 756 passed, 118 failed — the failures are
+  pre-existing upstream (verified identical in the pristine
+  source clone: case-management panel, versioned Archive CSS,
+  tabpanels — tests written against a newer frontend than this
+  commit). SHERLOCK's Functions suite: 1,488 passed, 1 failed
+  (94 suites; the one failure is a frontend-routing label check,
+  same family as the model-suite failures). Its Playwright e2e
+  needs browsers and a running app, and is not run here.
 - Socket: ELLE's CognitiveProvider judgment step (no model
   wired — deterministic rules only, no Rule ever forms from a
-  model judgment); the Rust engines (KATIE Rust, TEMPE/N-10T,
+  model judgment); WATSON's `LlmAnalyzer` (model-backed analysis
+  with an OpenAI provider — Scribe has no provider and no API
+  key, so the deterministic analyzer runs and the LLM path stays
+  a socket); the Rust engines (KATIE Rust, TEMPE/N-10T,
   chronos — surveyed, not ported; Python now, Rust later);
   RATTER's HTTP ingest route, dashboard, live stream, approvals
   and alerting (not wired to Scribe — the route's closed event
@@ -190,9 +227,26 @@ because neither original has a chat concept of its own.
 
 ## How Darren runs it
 
-Prerequisites: Python 3.12+ and Chrome (or any Chromium browser).
-No dependencies to install beyond `pytest` for the tests
+Prerequisites: Python 3.12+, Bun (`https://bun.sh` — the RATTER
+and WATSON bridges run vendored TypeScript under Bun, no build
+step), Node 22+ and Chrome (or any Chromium browser). No
+dependencies to install beyond `pytest` for the tests
 (`pip install pytest`).
+
+Watson's SDK needs its workspace packages built once (the SDK's
+imports resolve to each package's `dist/` entry point):
+
+```bash
+cd watson && npm install && npm run build && cd ..
+```
+
+Two pre-existing upstream defects in the Watson tree, both
+documented in `watson/PROVENANCE.md`: `examples/reference-consumer`
+pins `@archetron/watson-protocol: 1.0.0` while the workspace
+package is 1.1.0 (move that directory aside for the install,
+then move it back), and the source ships committed
+`tsconfig.tsbuildinfo` files that make `tsc` skip emitting
+(delete them — they are build state, gitignored — then rebuild).
 
 ```bash
 git clone https://github.com/iamvolshi/scribe.git
@@ -223,30 +277,39 @@ p.shutdown()"
 ```
 
 Data lands under `data/` (gitignored, never committed):
-`peep.sqlite3`, `ratter.jsonl`, `k-record.jsonl`, plus the engine
-loop's own files under `data/engines/`.
+`peep.sqlite3`, `ratter.jsonl`, `k-record.jsonl`,
+`sherlock-case.json`, plus the engine loop's own files under
+`data/engines/`.
 
 ## Tests
 
 ```bash
-python3 -m pytest            # 47 passed
+python3 -m pytest            # 54 passed
 cd curator && node --test    # 293 passed, 2 failed (see below)
+cd watson && npm test        # 780 passed, 0 failed (115 suites)
+cd sherlock && node --test tests/*.test.mjs  # 756 passed, 118 failed (pre-existing, see below)
 ```
 
-- Python suite (47 tests): PEEP stores observations verbatim with
+- Python suite (54 tests): PEEP stores observations verbatim with
   no interpretation (now on the real PEEP engine, via the
   adapter); control payloads refused; RATTER tamper-evident
   (edit/delete a line → verification fails) and survives restarts
   (now real v1.0.0 envelopes, verified by RATTER's own code);
   Curator filing dedupes and never rewrites; snapshot parsers on
-  fictional fixtures; derive is deterministic; the full loop end to
+  fictional fixtures; derive is deterministic; SHERLOCK case
+  bundle appends canonical evidence, dedupes, and lists known
+  unknowns; WATSON telling is deterministic prose with claims and
+  citations, filed as a derived judgment; the full loop end to
   end, including a real HTTP round-trip through the bridge and a
   restart-and-resume round-trip; the extension gates (manifest
   has no chat-host permissions, gated hosts quoted, content
   script read-only, popup needs explicit acknowledgment).
   PEEP's own suite (run inside the vendored copy): 4,014 passed,
   3 skipped, 2 failed — both failures pre-existing/non-code (see
-  above). RATTER's own suite: 24 passed, 0 failed.
+  above). RATTER's own suite: 24 passed, 0 failed. WATSON's own
+  suite: 780 passed, 0 failed (115 suites). SHERLOCK's own model
+  suite: 756 passed, 118 failed — pre-existing upstream,
+  verified identical in the pristine source clone.
 - Curator copy suite (293 passed, 2 failed): the 2 failures are
   `test/stored-links.test.js` checks that read the live record at
   `curator/records/k-record.jsonl` — live data Scribe deliberately

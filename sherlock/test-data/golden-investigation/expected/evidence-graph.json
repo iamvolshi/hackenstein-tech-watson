@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "label": "email.txt",
+      "type": "correspondence"
+    },
+    {
+      "label": "invoice-reference.txt",
+      "type": "record"
+    },
+    {
+      "label": "meeting-notes.txt",
+      "type": "record"
+    },
+    {
+      "label": "notes.txt",
+      "type": "record"
+    },
+    {
+      "label": "photo.png",
+      "type": "image"
+    },
+    {
+      "label": "report-digest.txt",
+      "type": "report"
+    }
+  ],
+  "edges": [
+    {
+      "source": "email.txt",
+      "target": "report-digest.txt",
+      "relationship": "references"
+    },
+    {
+      "source": "email.txt",
+      "target": "meeting-notes.txt",
+      "relationship": "follows_up"
+    },
+    {
+      "source": "report-digest.txt",
+      "target": "invoice-reference.txt",
+      "relationship": "supports"
+    },
+    {
+      "source": "notes.txt",
+      "target": "email.txt",
+      "relationship": "analyzes"
+    },
+    {
+      "source": "notes.txt",
+      "target": "report-digest.txt",
+      "relationship": "references"
+    },
+    {
+      "source": "meeting-notes.txt",
+      "target": "report-digest.txt",
+      "relationship": "scope_for"
+    }
+  ]
+}

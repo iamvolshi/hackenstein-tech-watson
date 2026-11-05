@@ -1,0 +1,29 @@
+Meeting Notes — Sprint 12 Kickoff
+==================================
+
+Date: 2026-04-28
+Attendees: Alex Chen, Sarah Jones, Project Team
+
+Agenda:
+1. Review Sprint 12 scope and deliverables
+2. Confirm timeline and milestones
+3. Discuss delivery requirements
+
+Discussion Points:
+
+- Alex reviewed the SOW section 3 requirements for the authentication module
+- Sarah confirmed the scope includes: auth module, API docs, deployment guide
+- Timeline agreed: code complete by May 5, documentation by May 10
+- Weekly check-ins scheduled for every Monday at 10:00 AM
+
+Decision Log:
+- DEC-001: Auth module will support OAuth 2.0 with Google and GitHub
+- DEC-002: Documentation will use the standard template format
+- DEC-003: Deployment guide to include environment setup and rollback steps
+
+Action Items:
+- AI-001: Alex to provide API keys for testing (due May 1)
+- AI-002: Sarah to share documentation template (due April 30)
+- AI-003: Alex to complete draft deployment guide for review (due May 8)
+
+Next Meeting: 2026-05-05 — Check-in on progress

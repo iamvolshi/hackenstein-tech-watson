@@ -1,0 +1,92 @@
+[
+  {
+    "claimId": "claim_284c6b730bd7db65",
+    "statement": "All deliverables verified against SOW requirements",
+    "confidence": 0.92,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "email.txt",
+      "report-digest.txt",
+      "meeting-notes.txt"
+    ]
+  },
+  {
+    "claimId": "claim_a8d405f2fac8d7dd",
+    "statement": "Deployment guide timestamp confirms delivery before review",
+    "confidence": 0.95,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "report-digest.txt"
+    ]
+  },
+  {
+    "claimId": "claim_d307e8bd097228ff",
+    "statement": "Evidence integrity confirmed, no corruption detected",
+    "confidence": 0.88,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "email.txt",
+      "invoice-reference.txt",
+      "meeting-notes.txt",
+      "notes.txt",
+      "photo.png",
+      "report-digest.txt"
+    ]
+  },
+  {
+    "claimId": "claim_72f2ffb918fb4d70",
+    "statement": "Email thread establishes communication chain between contractor and reviewer",
+    "confidence": 0.9,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "email.txt"
+    ]
+  },
+  {
+    "claimId": "claim_c7cb4e9b9ebaf934",
+    "statement": "Meeting notes document agreed scope and timeline for Sprint 12",
+    "confidence": 0.93,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "meeting-notes.txt"
+    ]
+  },
+  {
+    "claimId": "claim_02d30295837ab6cc",
+    "statement": "Invoice and completion report align on milestone delivery date",
+    "confidence": 0.87,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "invoice-reference.txt",
+      "report-digest.txt"
+    ]
+  },
+  {
+    "claimId": "claim_54a8834595241728",
+    "statement": "Timeline reconstruction shows delivery was completed before review date",
+    "confidence": 0.89,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "report-digest.txt",
+      "email.txt"
+    ]
+  },
+  {
+    "claimId": "claim_bfa1ca5b5cf47905",
+    "statement": "SOW requirements were fully addressed in deliverables",
+    "confidence": 0.91,
+    "status": "confirmed",
+    "domain": "overall",
+    "evidenceIds": [
+      "meeting-notes.txt",
+      "report-digest.txt"
+    ]
+  }
+]

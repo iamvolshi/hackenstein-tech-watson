@@ -1,0 +1,218 @@
+/* ============================================
+   SHERLOCK — Notification Styles
+   OCME Modernization — July 2026
+   ============================================ */
+
+/* ─── Viewport ─── */
+.sherlock-notification-viewport {
+    position: fixed;
+    top: calc(var(--shell-header-height) + var(--space-2));
+    right: var(--space-4);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    pointer-events: none;
+    max-width: 380px;
+    width: auto;
+}
+
+.sherlock-notification-viewport > * {
+    pointer-events: auto;
+}
+
+/* ─── Notification Card ─── */
+.sherlock-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid;
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-mono);
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+    max-width: 100%;
+    word-break: break-word;
+}
+
+.sherlock-notification--visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sherlock-notification[data-dismissing="true"] {
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+/* ─── Type variants ─── */
+.sherlock-notification--success {
+    background: var(--color-verified-dim);
+    border-color: var(--color-verified);
+    color: var(--color-verified);
+}
+
+.sherlock-notification--info {
+    background: var(--color-info-dim);
+    border-color: var(--color-info);
+    color: var(--color-info);
+}
+
+.sherlock-notification--warning {
+    background: var(--color-warning-dim);
+    border-color: var(--color-warning);
+    color: var(--color-warning);
+}
+
+.sherlock-notification--error {
+    background: var(--color-contradiction-dim);
+    border-color: var(--color-contradiction);
+    color: var(--color-contradiction);
+}
+
+/* ─── Icon ─── */
+.sherlock-notification-icon {
+    flex-shrink: 0;
+    font-size: var(--text-base);
+    margin-top: 1px;
+}
+
+/* ─── Body ─── */
+.sherlock-notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.sherlock-notification-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: inherit;
+}
+
+.sherlock-notification-message {
+    font-size: var(--text-xs);
+    color: inherit;
+    opacity: 0.85;
+    line-height: var(--line-height-normal);
+    margin-top: var(--space-1);
+}
+
+/* ─── Actions ─── */
+.sherlock-notification-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+.sherlock-notification-action-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-mono);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+}
+
+.sherlock-notification-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sherlock-notification-action-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.sherlock-notification-dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: var(--text-base);
+    line-height: 1;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+    font-family: var(--font-mono);
+    padding: 0;
+}
+
+.sherlock-notification-dismiss:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.sherlock-notification-dismiss:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .sherlock-notification-viewport {
+        right: var(--space-2);
+        left: var(--space-2);
+        max-width: none;
+        top: calc(var(--shell-header-height) + var(--space-1));
+    }
+
+    .sherlock-notification {
+        padding: var(--space-2);
+    }
+
+    .sherlock-notification-action-btn {
+        padding: var(--space-1) var(--space-2);
+        min-height: 32px;
+        min-width: 44px;
+    }
+
+    .sherlock-notification-dismiss {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 390px) {
+    .sherlock-notification-viewport {
+        right: var(--space-1);
+        left: var(--space-1);
+        top: calc(var(--shell-header-height) + var(--space-1));
+    }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+    .sherlock-notification,
+    .sherlock-notification[data-dismissing="true"] {
+        transition: none;
+    }
+
+    .sherlock-notification--visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .sherlock-notification[data-dismissing="true"] {
+        opacity: 0;
+        transform: none;
+    }
+}

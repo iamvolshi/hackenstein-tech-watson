@@ -1,0 +1,25 @@
+{
+  "name": "@archetron/watson-replay",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic replay infrastructure",
+
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@archetron/watson-foundation": "*",
+    "@archetron/watson-events": "*",
+    "@archetron/watson-persistence": "*"
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">SHERLOCK — Evidence Operating System</title>
+  <desc id="desc">Backup social preview for SHERLOCK, an evidence operating system that reconstructs fragmented information into provenance-preserving investigations.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03080d"/>
+      <stop offset="0.55" stop-color="#07131d"/>
+      <stop offset="1" stop-color="#0a1822"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="38%" r="58%">
+      <stop offset="0" stop-color="#55d6e8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#55d6e8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8fc6d2" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <path d="M70 85H1130" stroke="#d8b85a" stroke-opacity="0.42"/>
+  <path d="M70 545H1130" stroke="#55d6e8" stroke-opacity="0.28"/>
+
+  <g transform="translate(72 126)">
+    <text x="0" y="0" fill="#d8b85a" font-family="Inter,Arial,sans-serif" font-size="20" letter-spacing="7">ARCHESTRA</text>
+    <text x="0" y="118" fill="#edf6fa" font-family="Inter,Arial,sans-serif" font-size="112" font-weight="650" letter-spacing="3">SHERLOCK</text>
+    <text x="4" y="176" fill="#9db2bd" font-family="Inter,Arial,sans-serif" font-size="31" letter-spacing="1.4">EVIDENCE OPERATING SYSTEM</text>
+    <text x="4" y="246" fill="#cad8df" font-family="Inter,Arial,sans-serif" font-size="25">Recover fragmented information.</text>
+    <text x="4" y="284" fill="#cad8df" font-family="Inter,Arial,sans-serif" font-size="25">Preserve provenance. Explain every conclusion.</text>
+  </g>
+
+  <g transform="translate(852 182)" filter="url(#softGlow)">
+    <circle cx="125" cy="125" r="117" fill="#07131d" stroke="#d8b85a" stroke-width="3"/>
+    <circle cx="125" cy="125" r="91" fill="none" stroke="#55d6e8" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="125" cy="125" r="55" fill="none" stroke="#d8b85a" stroke-opacity="0.5"/>
+    <path d="M125 34V216M34 125H216" stroke="#55d6e8" stroke-opacity="0.22"/>
+    <path d="M125 125L125 61M125 125L177 151" stroke="#edf6fa" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="125" cy="125" r="8" fill="#55d6e8"/>
+  </g>
+
+  <g transform="translate(74 495)" font-family="ui-monospace,Consolas,monospace" font-size="17">
+    <text fill="#55d6e8">NO CONCLUSION WITHOUT EVIDENCE</text>
+    <text x="386" fill="#8fa3ad">•</text>
+    <text x="416" fill="#d8b85a">NO EVIDENCE WITHOUT PROVENANCE</text>
+  </g>
+</svg>

@@ -1,0 +1,352 @@
+/* Compact INDEXER fit overrides
+ * Keeps the INDEXER reconstruction page inside the visible workspace.
+ * This intentionally overrides the injected presentation stylesheet with higher specificity and !important flags.
+ */
+
+#workspace-ingestion,
+#workspace-ingestion #chronos-import-overlay,
+#workspace-ingestion #chronos-persistent-root {
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .chronos-import-chamber {
+    height: calc(100dvh - 190px) !important;
+    min-height: 540px !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .chronos-import-header {
+    align-items: center !important;
+    padding: .55rem 1rem .45rem !important;
+    gap: .75rem !important;
+}
+
+#chronos-import-overlay .indexer-title-lockup h1 {
+    font-size: clamp(1.35rem, 2.2vw, 2rem) !important;
+    line-height: .95 !important;
+    letter-spacing: -.035em !important;
+}
+
+#chronos-import-overlay .indexer-title-lockup p {
+    margin-top: .15rem !important;
+    font-size: .72rem !important;
+    line-height: 1.1 !important;
+}
+
+#chronos-import-overlay .indexer-header-status {
+    gap: .45rem !important;
+    font-size: .68rem !important;
+}
+
+#chronos-import-overlay .indexer-live-pill {
+    padding: .18rem .5rem !important;
+}
+
+#chronos-import-overlay .indexer-case-label {
+    padding-left: .45rem !important;
+}
+
+#chronos-import-overlay .chronos-operation-list {
+    padding: .2rem .8rem !important;
+}
+
+#chronos-import-overlay .chronos-operation-list button {
+    min-width: 140px !important;
+    padding: .28rem .5rem !important;
+}
+
+#chronos-import-overlay .chronos-import-stagebar {
+    align-items: stretch !important;
+    padding: .52rem 1.05rem .45rem !important;
+    background: rgba(255,255,250,.66) !important;
+}
+
+#chronos-import-overlay .chronos-import-stagebar span {
+    min-height: 42px !important;
+    padding: 1.42rem .2rem 0 !important;
+    border-top: 1px solid rgba(52,64,48,.22) !important;
+    font-size: .5rem !important;
+    line-height: 1.05 !important;
+    letter-spacing: .035em !important;
+    white-space: normal !important;
+}
+
+#chronos-import-overlay .chronos-import-stagebar span i {
+    top: .1rem !important;
+    width: 1.18rem !important;
+    height: 1.18rem !important;
+    font-size: .52rem !important;
+}
+
+#chronos-import-overlay .chronos-import-body {
+    min-height: 0 !important;
+    grid-template-columns: minmax(210px, .78fr) minmax(330px, 1.18fr) minmax(340px, 1.08fr) !important;
+    gap: .55rem !important;
+    padding: .55rem .85rem !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .chronos-watch-zone,
+#chronos-import-overlay .chronos-tree-zone,
+#chronos-import-overlay .chronos-events-zone {
+    min-height: 0 !important;
+    padding: .6rem !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .chronos-watch-zone {
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+}
+
+#chronos-import-overlay .indexer-current-card {
+    display: grid !important;
+    grid-template-columns: 84px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: .48rem .55rem !important;
+    min-height: 0 !important;
+}
+
+#chronos-import-overlay .chronos-watch {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 78px !important;
+    margin: 0 !important;
+    justify-self: center !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+}
+
+#chronos-import-overlay .chronos-stage-copy p {
+    margin-top: .18rem !important;
+    font-size: .68rem !important;
+    line-height: 1.25 !important;
+    max-width: none !important;
+}
+
+#chronos-import-overlay .chronos-stage-label {
+    font-size: .58rem !important;
+    letter-spacing: .08em !important;
+}
+
+#chronos-import-overlay .indexer-source-meta,
+#chronos-import-overlay .chronos-worker-telemetry {
+    grid-column: 1 / -1 !important;
+}
+
+#chronos-import-overlay .indexer-source-meta {
+    padding: .46rem .55rem !important;
+    border-radius: 8px !important;
+}
+
+#chronos-import-overlay .indexer-source-meta span,
+#chronos-import-overlay .chronos-telemetry-label {
+    font-size: .48rem !important;
+}
+
+#chronos-import-overlay .indexer-source-meta strong {
+    margin-top: .12rem !important;
+    font-size: .72rem !important;
+}
+
+#chronos-import-overlay .indexer-source-meta small {
+    margin-top: .1rem !important;
+    font-size: .56rem !important;
+}
+
+#chronos-import-overlay .chronos-worker-telemetry {
+    gap: .35rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-item {
+    padding: .42rem .5rem !important;
+    border-radius: 8px !important;
+}
+
+#chronos-import-overlay .chronos-telemetry-value {
+    font-size: .72rem !important;
+    line-height: 1.15 !important;
+}
+
+#chronos-import-overlay .chronos-zone-heading {
+    padding-bottom: .38rem !important;
+    margin-bottom: .48rem !important;
+    font-size: .5rem !important;
+    line-height: 1 !important;
+}
+
+#chronos-import-overlay .chronos-tree-zone {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#chronos-import-overlay .chronos-tree {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    gap: .32rem !important;
+    overflow-y: auto !important;
+    padding-right: .15rem !important;
+}
+
+#chronos-import-overlay .chronos-tree-row {
+    grid-template-columns: .9rem minmax(0, 1fr) auto !important;
+    gap: .45rem !important;
+    padding: .42rem .55rem !important;
+    border-radius: 8px !important;
+}
+
+#chronos-import-overlay .chronos-tree-row-label {
+    font-size: .64rem !important;
+    line-height: 1.1 !important;
+}
+
+#chronos-import-overlay .chronos-tree-row-subtitle {
+    margin-top: .08rem !important;
+    font-size: .52rem !important;
+    line-height: 1.15 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 1 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .indexer-pipeline-status {
+    font-size: .52rem !important;
+}
+
+#chronos-import-overlay .chronos-status-cards {
+    flex: 0 0 auto !important;
+    margin-top: .45rem !important;
+}
+
+#chronos-import-overlay .chronos-status-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: .32rem !important;
+}
+
+#chronos-import-overlay .indexer-metric-card {
+    padding: .42rem .5rem !important;
+    border-radius: 8px !important;
+}
+
+#chronos-import-overlay .indexer-metric-card span {
+    font-size: .44rem !important;
+    letter-spacing: .07em !important;
+}
+
+#chronos-import-overlay .indexer-metric-card strong {
+    margin-top: .14rem !important;
+    font-size: .72rem !important;
+}
+
+#chronos-import-overlay .indexer-status-summary {
+    padding: .42rem .55rem !important;
+    border-radius: 8px !important;
+    font-size: .62rem !important;
+    line-height: 1.2 !important;
+}
+
+#chronos-import-overlay .chronos-events-zone {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#chronos-import-overlay .chronos-events {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+}
+
+#chronos-import-overlay .ingestion-terminal-root,
+#chronos-import-overlay .ingestion-terminal,
+#chronos-import-overlay .terminal-feed {
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+}
+
+#chronos-import-overlay .ingestion-terminal-root {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#chronos-import-overlay .ingestion-terminal__viewport {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: 100% !important;
+}
+
+#chronos-import-overlay .chronos-events .ingestion-terminal-entry,
+#chronos-import-overlay .chronos-events .terminal-entry,
+#chronos-import-overlay .chronos-events .chronos-event {
+    padding-top: .38rem !important;
+    padding-bottom: .38rem !important;
+}
+
+#chronos-import-overlay .chronos-import-footer {
+    min-height: 38px !important;
+    padding: .4rem .85rem !important;
+    gap: .55rem !important;
+}
+
+#chronos-import-overlay .chronos-import-summary {
+    font-size: .62rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+#chronos-import-overlay .chronos-operation-timer,
+#chronos-import-overlay .chronos-import-actions button {
+    font-size: .5rem !important;
+}
+
+#chronos-import-overlay .chronos-import-actions {
+    gap: .35rem !important;
+    flex: 0 0 auto !important;
+}
+
+#chronos-import-overlay .chronos-import-actions button {
+    padding: .32rem .5rem !important;
+}
+
+@media (max-height: 760px) {
+    #chronos-import-overlay .chronos-import-chamber {
+        height: calc(100dvh - 185px) !important;
+        min-height: 500px !important;
+        max-height: none !important;
+    }
+    #chronos-import-overlay .chronos-import-header {
+        padding-top: .42rem !important;
+        padding-bottom: .34rem !important;
+    }
+    #chronos-import-overlay .indexer-title-lockup p {
+        display: none !important;
+    }
+    #chronos-import-overlay .chronos-import-stagebar span {
+        min-height: 38px !important;
+        font-size: .46rem !important;
+    }
+    #chronos-import-overlay .chronos-watch {
+        width: 72px !important;
+    }
+}
+
+@media (max-width: 1150px) {
+    #chronos-import-overlay .chronos-import-body {
+        grid-template-columns: minmax(195px, .72fr) minmax(300px, 1fr) minmax(300px, 1fr) !important;
+    }
+}

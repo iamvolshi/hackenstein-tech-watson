@@ -1,0 +1,25 @@
+{
+  "name": "@archetron/watson-commands",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic command infrastructure — immutable commands, dispatch, middleware, handlers, validation",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@archetron/watson-container": "*",
+    "@archetron/watson-runtime": "*",
+    "@archetron/watson-logging": "*",
+    "@archetron/watson-configuration": "*"
+  }
+}

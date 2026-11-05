@@ -1,0 +1,29 @@
+{
+  "name": "@archetron/watson-llm-analyzer",
+  "version": "1.1.0",
+  "description": "LLM-powered evidence analyzer for Watson — connects Watson to OpenAI-compatible APIs for deterministic, replayable AI analysis",
+  "private": true,
+  "license": "MIT",
+  "author": "ARCHETRON",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "tsc --build --clean"
+  },
+  "dependencies": {
+    "@archetron/watson-investigations": "*"
+  }
+}
+

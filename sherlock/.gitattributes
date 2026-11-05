@@ -1,0 +1,2 @@
+# Ensure deterministic LF line endings for golden investigation evidence
+test-data/golden-investigation/evidence/*.txt text eol=lf
