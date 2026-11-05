@@ -1,0 +1,5 @@
+{
+  "cmd": "Write-Output 'alive'",
+  "cwd": null,
+  "timeout": 120
+}

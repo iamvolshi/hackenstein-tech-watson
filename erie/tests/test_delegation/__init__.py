@@ -1,0 +1,1 @@
+"""Delegation-domain tests."""

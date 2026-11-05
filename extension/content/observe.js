@@ -1,8 +1,16 @@
 // Scribe Observer — content script. Runs in the chat page, reads only.
 //
 // What it does: watches the message list of the chat the user has
-// open, and when a new message appears, sends exactly what is on
+// open, and when a new message appears, sends what is on
 // screen — sender, text, time — to the Scribe bridge on localhost.
+// One deliberate exception to verbatim: the text passes through
+// DEVSnitcher's real redaction code first (devsnitcher/redaction/,
+// bundled as content/devsnitcher-redaction.js and injected before
+// this script by the background worker). Tokens (Bearer, api_key: ...)
+// and credential-bearing URL query values become [REDACTED] before
+// the text leaves the page — an append-only record must never
+// become a secret store. Everything else is verbatim, and the
+// redaction is mechanical (same patterns, same replacements).
 // What it never does: click, type, send, scroll, or change the page
 // in any way. It writes nothing to the DOM (not even a badge — the
 // badge lives on the extension icon). It reads no cookies, no
@@ -21,6 +29,26 @@
   "use strict";
 
   var BRIDGE_URL = "http://127.0.0.1:8765";
+
+  // Secrets redaction, live from DEVSnitcher (devsnitcher/redaction/):
+  // the background worker injects content/devsnitcher-redaction.js
+  // before this script, so DevsnitcherRedaction.redactText is
+  // available here. If the bundle is absent or throws, the message
+  // is still sent and the failure is warned in the console —
+  // observation must not silently vanish — but that path means the
+  // bundle file is missing or broken, which the test suite catches.
+  function redactObserved(text) {
+    if (typeof DevsnitcherRedaction === "undefined" || !DevsnitcherRedaction.redactText) {
+      console.warn("[scribe] redaction bundle missing, sending unredacted");
+      return text;
+    }
+    try {
+      return DevsnitcherRedaction.redactText(text);
+    } catch (e) {
+      console.warn("[scribe] redaction failed, sending unredacted", e);
+      return text;
+    }
+  }
 
   // --- adapters: how to read messages out of each chat host --------
   // Selectors are best-effort: platforms change their DOM without
@@ -152,14 +180,15 @@
       return;
     }
     if (!read.text) return;
-    var key = read.sender + "\n" + read.text;
+    var text = redactObserved(read.text);
+    var key = read.sender + "\n" + text;
     if (seen.has(key)) return;
     seen.add(key);
     send({
       source: sourceFor(),
       endpoint: endpointFor(),
       sender: read.sender,
-      text: read.text,
+      text: text,
       when: read.when || new Date().toISOString(),
       kind: read.reply ? "reply" : "message",
       observer: "extension",

@@ -1,0 +1,8 @@
+{
+  "exit": 0,
+  "stdout": "alive\n",
+  "stderr": "",
+  "finished_at": "2026-10-21T21:12:10.294173+00:00",
+  "cmd": "Write-Output 'alive'",
+  "uuid": "00d8e99f-b84e-49a9-957d-7d139f412221"
+}

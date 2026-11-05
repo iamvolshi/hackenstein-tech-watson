@@ -1,0 +1,59 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0e14;
+  --surface: #14151e;
+  --surface-hover: #1c1e2a;
+  --border: #2a2c3a;
+  --text: #a0a3b5;
+  --text-dim: #5c5f73;
+  --text-bright: #e8eaf0;
+  --accent: #7c6ff0;
+  --accent-dim: #5a4ec0;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: var(--font);
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}

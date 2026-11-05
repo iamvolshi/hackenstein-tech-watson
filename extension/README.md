@@ -57,8 +57,14 @@ change, that file is where the gate changes.
   to the bridge as they arrive, while you are present in the tab.
 - **SNITCH:** click "SNITCH — capture this chat now" to capture
   what is on screen right now. This is the DEVSnitcher pattern
-  (user-triggered, user-present) — see `vendor/devsnitcher/`,
-  the proven extension this observer is built on.
+  (user-triggered, user-present) — see `devsnitcher/`, the proven
+  extension this observer is built on. Since v0.4 DEVSnitcher is
+  live, not just a pattern: its real `redaction/` code runs in the
+  observer (bundled by `build-redaction.sh` into
+  `content/devsnitcher-redaction.js`), so tokens and
+  credential-bearing URLs become `[REDACTED]` before the text
+  leaves the page. An append-only record must never become a
+  secret store.
 
 ## If the bridge is down
 

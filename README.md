@@ -68,10 +68,15 @@ judgment, labelled derived, never as a fact.
 **It can see, live:** any chat you have open in your browser, once
 you turn observation on for that site. The mechanism is the Scribe
 Observer extension (`extension/`): a user-installed Chrome MV3
-extension, in the DEVSnitcher pattern (see `vendor/devsnitcher/`) —
+extension, in the DEVSnitcher pattern (see `devsnitcher/`) —
 it reads what is on screen in the tab you are looking at, sends it
 to the Scribe bridge on `http://127.0.0.1:8765`, and never clicks,
-types, sends, or changes the page. You can pause or stop it any
+types, sends, or changes the page. One deliberate exception to
+verbatim: the text passes through DEVSnitcher's real redaction code
+first (bundled from `devsnitcher/redaction/` — see
+`extension/build-redaction.sh`), so tokens and credential-bearing
+URLs become `[REDACTED]` before leaving the page. An append-only
+record must never become a secret store. You can pause or stop it any
 time from the popup. The loop is proven end-to-end on the bundled
 demo chat page (`demo/chat.html`, fictional) with zero platform
 risk.
@@ -143,10 +148,15 @@ acts as you.
 | `sherlock/` | SHERLOCK — the internal investigator | **Verbatim copy of `CenturionOversight/sherlock` @ `365ed23`** (Aug 30, 2026) + `scribe/sherlock_adapter.py` building the case bundle. One deviation: the live Firebase `apiKey` is redacted in 5 files (see `sherlock/PROVENANCE.md`) — Scribe carries no tokens |
 | `watson/` | WATSON — the certified investigation engine + SDK | **Verbatim copy of `CenturionOversight/watson` @ `b2f4107`** (Jul 30, 2026, branch `master`) + `scribe/watson_adapter.py` / `scribe/watson_bridge.ts` driving the Native SHERLOCK–Watson Protocol v1.1 with the deterministic analyzer |
 | `scribe/` | The loop: pipeline, ARCHE boot, derive, snapshot parsers, Curator filing, Sherlock case, Watson telling | **Built in Scribe** |
-| `scribe/engines/` | TEMPE, KATIE (+KID), ERIE, ELLE, ARCHE loop | Copied verbatim from `iamvolshi/bots` (`~/workspace/bots/bot/engines/`) |
+| `scribe/engines/` | TEMPE, KATIE (+KID), ERIE, ELLE, ARCHE loop | Copied verbatim from `iamvolshi/bots` (`~/workspace/bots/bot/engines/`) — except `erie.py` / `elle.py`, which are now adapters over the real engines below |
 | `curator/` | Curator — the K-record app | Copy of `iamvolshi/curator` @ `aadbc67` (code only; no `demo/`, no live `records/`) |
-| `vendor/devsnitcher/` | DEVSnitcher — the proven MV3 extension pattern | Copy of `ArchePersona/devsnitcher` @ `9b12f57` (reference only) |
-| `extension/` | Scribe Observer — MV3 extension, gates, adapters | **Built in Scribe**, on DEVSnitcher's pattern |
+| `erie/` | ERIE — the real engine | **Verbatim copy of `volshi-ai/ERIE` @ `801a9c3`** (Oct 4, 2026) + `scribe/engines/erie.py` implementing its `RetrievalAdapter` over the K-record pool |
+| `elle/` | ELLE — the real engine | **Verbatim copy of `volshi-ai/ELLE` @ `792b2de`** (Oct 19, 2026) + `scribe/engines/elle.py` driving its `SlowPathCoordinator` |
+| `rosie/` | ROSIE — local execution runtime | **Verbatim copy of `CenturionOversight/ROSIE` @ `ed9e75f`** (Sep 14, 2026) + `scribe/rosie_adapter.py` (queue protocol + runtime tools behind the approval policy) |
+| `rosie-queue/` | ROSIE's command-queue transport | Protocol copy of `ArchePersona/rosie-queue` @ `87fdbb2` (Oct 22, 2026) — README + structure + one `alive` sample pair; the live command history is deliberately NOT copied |
+| `archee/` | ARCHEE — the full ARCHE engine | **Verbatim copy of `volshi-ai/ARCHEE` @ `be7c7f4`** (Aug 18, 2026) + `scribe/archee_adapter.py` booting it (MockProvider, headless). Sits alongside `scribe/arche_boot.py` — see `archee/PROVENANCE.md` for which boot the pipeline uses |
+| `devsnitcher/` | DEVSnitcher — the proven MV3 extension | **Verbatim copy of `ArchePersona/devsnitcher` @ `9b12f57`** (Sep 18, 2026), moved from `vendor/` to top level in v0.4 — **live**: its real `redaction/` code runs in the observer (bundled by `extension/build-redaction.sh`) |
+| `extension/` | Scribe Observer — MV3 extension, gates, adapters | **Built in Scribe**, running DEVSnitcher's real redaction code |
 | `demo/chat.html` | Fictional demo chat | **Built in Scribe** |
 | `fixtures/` | Fictional WhatsApp `.txt` + LinkedIn `.csv` exports | **Built in Scribe** |
 
@@ -170,6 +180,40 @@ on this path — and the only place Scribe's chat shape
 (`chat.message` / `chat.reply`, `scribe.chat.observed`) lives,
 because neither original has a chat concept of its own.
 
+**v0.4 — the rest of the family:** the same correction applied to
+the engines. v0.1–v0.3 ran *minimal ports* of ERIE and ELLE in
+`scribe/engines/`; v0.4 deletes both ports and vendors the real
+engines verbatim (`erie/` from `volshi-ai/ERIE` @ `801a9c3`,
+`elle/` from `volshi-ai/ELLE` @ `792b2de`), with thin adapters at
+the same module paths keeping the same contracts (`ErieRetriever`,
+`ElleEngine`, same call shapes, same JSONL log format). The loop
+runs unchanged and the suite still passes — now on the real
+sufficiency gate and the real coordinator. The rest of the family
+comes in the same release: ROSIE (`rosie/` runtime +
+`rosie-queue/` transport, live history deliberately excluded —
+see `rosie-queue/PROVENANCE.md`), ARCHEE (`archee/`, the full
+engine, booted headless on the MockProvider — it sits *alongside*
+`scribe/arche_boot.py`, it does not replace it; the pipeline
+still runs on the loop's boot), and DEVSnitcher promoted from
+reference to live (`devsnitcher/`, top level now — its real
+redaction code runs in the observer). The one thing that does not
+run here: ROSIE's agent path needs Strands + litellm + AWS (15
+of its 36 test files cannot even collect without them), and
+ARCHEE's CHIMERA web app needs fastapi/uvicorn/httpx (not
+installed either). Both are vendored verbatim and reported, not
+faked. Measured vendored suites: ERIE 5,869 passed, 28 skipped
+(identical to the pristine source — the 12 subprocess tests fail
+only when run without PYTHONPATH, an invocation artifact, not a
+vendoring defect); ELLE 94 passed; ARCHEE 894 passed, 2 failed
+(pre-existing in the pristine source: two public-boot tests
+expect the `chimera` persona to be in-dev, the engine reports it
+available); DEVSnitcher 88 passed; ROSIE 212 passed, 8 failed on
+the runnable subset (the 8 fail identically in the pristine
+source: 7 PEEP-visibility tests + 1 Windows-only `cmd /c`
+test). ROSIE's read-only tools were smoke-tested in a venv with
+pydantic installed (`list_directory`, `inspect_file` work; the
+`ask` policy auto-approves nothing).
+
 **What is real vs socket vs blocked:**
 
 - Real: PEEP observation (the complete CenturionOversight engine:
@@ -182,9 +226,14 @@ because neither original has a chat concept of its own.
   the durable log is the JSONL file, since RATTER's own stores
   are in-memory); Curator-format filing + dedupe; snapshot
   parsers; TEMPE (Python port), KATIE (Python port, KID + hash
-  chain + exit-append), ERIE (minimal port, deterministic retrieval
-  + cannot-answer), ELLE (minimal port, `derive()` implemented),
-  ARCHE boot (`EngineLoop.boot` + resume + exit-append);
+  chain + exit-append), ERIE (the real engine: planner, binder,
+  sufficiency gate, readiness packet, explicit cannot-answer —
+  adapter over the K-record pool), ELLE (the real engine:
+  `SlowPathCoordinator`, gossip, deterministic maturity signals),
+  ARCHE boot (`EngineLoop.boot` + resume + exit-append) and
+  ARCHEE boot (the full engine, MockProvider, headless); ROSIE
+  command queue (issue/poll protocol over `commands/pending/` +
+  `commands/done/`); DEVSnitcher redaction live in the observer;
   the extension's observation mechanism, proven on the demo page;
   SHERLOCK case bundle (canonical evidence + derived judgments +
   open questions, one JSON file per data dir — the bundle
@@ -284,19 +333,25 @@ Data lands under `data/` (gitignored, never committed):
 ## Tests
 
 ```bash
-python3 -m pytest            # 54 passed
+python3 -m pytest            # 65 passed
 cd curator && node --test    # 293 passed, 2 failed (see below)
 cd watson && npm test        # 780 passed, 0 failed (115 suites)
 cd sherlock && node --test tests/*.test.mjs  # 756 passed, 118 failed (pre-existing, see below)
 ```
 
-- Python suite (54 tests): PEEP stores observations verbatim with
+- Python suite (65 tests): PEEP stores observations verbatim with
   no interpretation (now on the real PEEP engine, via the
   adapter); control payloads refused; RATTER tamper-evident
   (edit/delete a line → verification fails) and survives restarts
   (now real v1.0.0 envelopes, verified by RATTER's own code);
   Curator filing dedupes and never rewrites; snapshot parsers on
-  fictional fixtures; derive is deterministic; SHERLOCK case
+  fictional fixtures; ERIE retrieves or cannot-answers through
+  the real engine and ELLE derives through the real coordinator
+  (preference on first sight, repetition on the third turn);
+  ROSIE queue round-trips and ARCHEE boots and turns on the
+  MockProvider; DEVSnitcher redaction redacts tokens and
+  credential-bearing URLs and the observer calls it before
+  sending; SHERLOCK case
   bundle appends canonical evidence, dedupes, and lists known
   unknowns; WATSON telling is deterministic prose with claims and
   citations, filed as a derived judgment; the full loop end to
@@ -333,5 +388,5 @@ risk is his.
 ## License
 
 GNU Affero General Public License v3 (see `LICENSE`) — Curator's
-license, applied to Scribe. `vendor/devsnitcher/` stays MIT, as
+license, applied to Scribe. `devsnitcher/` stays MIT, as
 its own `LICENSE` says.

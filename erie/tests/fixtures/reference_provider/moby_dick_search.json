@@ -1,0 +1,156 @@
+{
+  "captured_endpoint": "https://en.wikipedia.org/w/api.php",
+  "captured_query": "wrote novel moby-dick",
+  "captured_at": "2026-09-28T12:00:00+00:00",
+  "payload": {
+    "batchcomplete": true,
+    "continue": {
+      "gsroffset": 20,
+      "continue": "gsroffset||"
+    },
+    "query": {
+      "pages": [
+        {
+          "pageid": 13623,
+          "ns": 0,
+          "title": "Herman Melville",
+          "index": 17,
+          "extract": "Herman Melville (born Melvill; August 1, 1819 – September 28, 1891) was an American writer of the American Renaissance period. Among his best-known works are Moby-Dick (1851), Typee (1846), a romanticized account of his experiences in Polynesia, and Billy Budd, Sailor, a posthumously published novella. At the time of his death, Melville was not well known to the public, but 1919, the centennial of his birth, was the starting point of a Melville revival. Moby-Dick would eventually be considered one of the Great American Novels.\nMelville was born in New York City, the third child of a prosperous merchant whose death in 1832 left the family in dire financial straits. He took to the sea in 1839 as a common sailor on the merchant ship St. Lawrence and then in 1841, on the whaler Acushnet. However, he jumped ship in the Marquesas Islands. Typee, his first book, and its sequel, Omoo (1847), were travel adventures based on his encounters with the peoples of the islands. Their success gave him the financial security to marry Elizabeth Shaw, the daughter of Boston jurist Lemuel Shaw. Mardi (1849), a romance adventure and his first book not based on his own experience, was not well received. Redburn (1849) and White-Jacket (1850), both tales based on his experience as a well-born young man at sea, were given respectable reviews, but did not sell well enough to support his expanding family.\nMelville's growing literary ambition showed in Moby-Dick (1851), which took nearly a year and a half to write, but it did not find an audience, and critics scorned his psychological novel Pierre: or, The Ambiguities (1852). From 1853 to 1856, Melville published short fiction in magazines, including \"Benito Cereno\" and \"Bartleby, the Scrivener\". In 1857, he traveled to England, toured the Near East, and published his last work of prose, The Confidence-Man (1857). He moved to New York City in 1863, eventually taking a position as a United States customs inspector.\nFrom that point, Melville focused his creative powers on poetry. Battle-Pieces and Aspects of the War (1866) was his poetic reflection on the moral questions of the American Civil War. In 1867, his eldest child Malcolm died at home from a self-inflicted gunshot. Melville's metaphysical epic Clarel: A Poem and Pilgrimage in the Holy Land was published in 1876. In 1886, his other son Stanwix died of apparent tuberculosis, and Melville retired. During his last years, he privately published two volumes of poetry, and left one volume unpublished. The novella Billy Budd was left unfinished at the time of his death, but was published posthumously in 1924. Melville died from cardiovascular disease in 1891."
+        },
+        {
+          "pageid": 19859,
+          "ns": 0,
+          "title": "Moby-Dick",
+          "index": 2,
+          "extract": "Moby-Dick; or, The Whale is an 1851 epic novel by American writer Herman Melville. The book centers on the sailor Ishmael's narrative of the maniacal quest of Ahab, captain of the whaling ship Pequod, for vengeance against Moby Dick, the giant white sperm whale that bit off his leg on the ship's previous voyage. A contribution to the literature of the American Renaissance, Moby-Dick was published to mixed reviews, was a commercial failure, and was out of print at the time of the author's death in 1891. Its reputation as a Great American Novel was established only in the 20th century, after the 1919 centennial of its author's birth. William Faulkner said he wished he had written the book himself, and D. H. Lawrence called it \"one of the strangest and most wonderful books in the world\" and \"the greatest book of the sea ever written\". Its opening sentence, \"Call me Ishmael\", is among world literature's most famous.\nMelville began writing Moby-Dick in February 1850 and finished 18 months later, a year after he had anticipated. Melville drew on his experience as a common sailor from 1841 to 1844, including on whalers, and on wide reading in whaling literature. The white whale is modeled on a notoriously hard-to-catch albino whale Mocha Dick, and the book's ending is based on the sinking of the whaleship Essex in 1820. The detailed and realistic descriptions of sailing, whale hunting and of extracting whale oil, as well as life aboard ship among a culturally diverse crew, are mixed with exploration of class and social status, good and evil, and the existence of God. \nThe book's literary influences include Shakespeare, Thomas Carlyle, Sir Thomas Browne and the Bible. In addition to narrative prose, Melville uses styles and literary devices ranging from songs, poetry, and catalogs to Shakespearean stage directions, soliloquies, and asides. In August 1850, with the manuscript perhaps half finished, he met Nathaniel Hawthorne and was deeply impressed by his Mosses from an Old Manse, which he compared to Shakespeare in its cosmic ambitions. This encounter may have inspired him to revise and deepen Moby-Dick, which is dedicated to Hawthorne, \"in token of my admiration for his genius\".\nThe book was first published (in three volumes) as The Whale in London in October 1851, and under its definitive title, Moby-Dick; or, The Whale, in a single-volume edition in New York in November. The London publisher, Richard Bentley, censored or changed sensitive passages; Melville made revisions as well, including a last-minute change of the title for the New York edition. The whale, however, appears in the text of both editions as \"Moby Dick\", without the hyphen. Reviewers in Britain were largely favorable, though some objected that the tale seemed to be told by a narrator who perished with the ship, as the British edition lacked the epilogue recounting Ishmael's survival. American reviewers were more hostile."
+        },
+        {
+          "pageid": 914931,
+          "ns": 0,
+          "title": "Essex (whaleship)",
+          "index": 19,
+          "extract": "Essex was an American whaling ship from Nantucket, Massachusetts, which was launched in 1799. On November 20, 1820, while at sea in the southern Pacific Ocean under the command of Captain George Pollard Jr., the ship was attacked and sunk by a sperm whale. About 2,000 nautical miles (3,700 km) from the coast of South America, the 20-man crew was forced to make for land in three whaleboats with what food and water they could salvage from the wreck.\nAfter a month at sea, the crew landed on the uninhabited Henderson Island. Three men elected to stay on the island, from which they were rescued in April 1821, while the remaining seventeen set off again for the coast of South America. The men suffered severe dehydration, starvation and exposure on the open ocean, and the survivors eventually resorted to cannibalism. By the time they were rescued in February 1821, three months after the sinking of Essex, only five of the seventeen were alive.\nFirst mate Owen Chase and cabin boy Thomas Nickerson later wrote accounts of the ordeal. The tragedy attracted international attention, and inspired Herman Melville to write his 1851 novel, Moby-Dick."
+        },
+        {
+          "pageid": 964618,
+          "ns": 0,
+          "title": "Great American Novel",
+          "index": 9,
+          "extract": "The \"Great American Novel\" (sometimes abbreviated as GAN) is the term for a canonical novel that generally embodies and examines the essence and character of the United States. The term was coined by John William De Forest in an 1868 essay and later shortened to GAN. De Forest noted that the Great American Novel had most likely not been written yet.\nPractically, the term refers to a small number of books that have historically been the nexus of discussion, including Moby-Dick (1851), Adventures of Huckleberry Finn (1884),  The Great Gatsby (1925), and several others. Exactly what novel or novels warrant the title is without consensus and an assortment have been contended as the idea has evolved and continued into the modern age, with fluctuations in popular and critical regard. William Carlos Williams, Clyde Brion Davis and Philip Roth have all written novels about the Great American Novel—titled as such—with Roth's in the 1970s, a time of great interest in the concept.\nEquivalents to and interpretations of the Great American Novel have arisen. Writers and academics have commented upon the term's pragmatics, the different types of novels befitting of title and the idea's relation to race and gender."
+        },
+        {
+          "pageid": 1839961,
+          "ns": 0,
+          "title": "Leviathan (Mastodon album)",
+          "index": 16,
+          "extract": "Leviathan is the second album by American heavy metal band Mastodon, released in 2004 on Relapse Records. It is Mastodon's first concept album, with lyrics based on the 1851 novel Moby-Dick by Herman Melville. The songs \"Iron Tusk\", \"Naked Burn\", and \"Blood and Thunder\" were released as promotional singles, and music videos were created for \"Iron Tusk\", \"Blood and Thunder\", and \"Seabeast\". Three magazines awarded the album Album of the Year in 2004: Revolver, Kerrang! and Terrorizer. In 2009 and 2015, MetalSucks named Leviathan the best metal album of the 21st century.\nLeviathan was also released with an audio DVD in a limited edition set with a black and gold slipcase. The album brought Mastodon widespread critical acclaim and, together with the ensuing tour, greatly extended their fan base. It sold 106,000 copies by September 2006. Guitarist Bill Kelliher considers this album a representation of the water element, in keeping with the elemental tetralogy of the band's first four albums.\nIn 2021, Eli Enis of Revolver included the song \"Blood and Thunder\" in his list of the \"15 Greatest Album-Opening Songs in Metal\"."
+        },
+        {
+          "pageid": 1858920,
+          "ns": 0,
+          "title": "Mocha Dick",
+          "index": 3,
+          "extract": "Mocha Dick (; died 1838) was an albino (or possibly leucistic) male sperm whale (Physeter macrocephalus) that lived in the southeastern Pacific Ocean in the early 19th century, usually encountered in the waters near Mocha Island, off the central coast of Chile. American explorer and author J. N. Reynolds published an account of the whale in Mocha Dick, or The White Whale of the Pacific: A Leaf from a Manuscript Journal, printed in The Knickerbocker in 1839. Mocha Dick was part of the inspiration behind Herman Melville's novel, Moby-Dick (1851)."
+        },
+        {
+          "pageid": 2121071,
+          "ns": 0,
+          "title": "Seamen's Bethel",
+          "index": 14,
+          "extract": "The Seamen's Bethel (or Seaman's Bethel) is a chapel in New Bedford, Massachusetts, United States, located at 15 Johnny Cake Hill. It most often served as a chapel that the many sailors visiting New Bedford would attend before they ventured off to sea.\n\n"
+        },
+        {
+          "pageid": 2122881,
+          "ns": 0,
+          "title": "Moby Dick (1956 film)",
+          "index": 5,
+          "extract": "Moby Dick is a 1956 adventure film directed and produced by John Huston, adapted by Huston and Ray Bradbury from Herman Melville's 1851 novel Moby-Dick. It stars Gregory Peck as Captain Ahab, Richard Basehart as Ishmael, and Leo Genn as Starbuck, with supporting performances by James Robertson Justice, Harry Andrews, Bernard Miles, Noel Purcell and Orson Welles as Father Mapple.\nA co-production of the United Kingdom and the United States, the film was distributed by Warner Bros. on June 27, 1956. It received positive reviews from critics and audiences and was a commercial success. The National Board of Review ranked the film in its Top 10 Films at their 1956 awards, with Huston winning Best Director and Basehart winning for Best Supporting Actor. Huston was nominated for a Directors Guild of America Award for Outstanding Directing – Feature Film at the 9th Directors Guild of America Awards."
+        },
+        {
+          "pageid": 2562413,
+          "ns": 0,
+          "title": "Green Shadows, White Whale",
+          "index": 11,
+          "extract": "Green Shadows, White Whale is a 1992 novel by Ray Bradbury. It gives a fictionalized account of his journey to Ireland in 1953-1954 to write a screen adaptation of the novel Moby-Dick with director John Huston. Bradbury has said he wrote it after reading actress Katharine Hepburn's account of filming The African Queen with Huston in Africa. The title itself is a play on Peter Viertel's novel White Hunter, Black Heart, which is also about Huston.\nBradbury considers Green Shadows to be the culmination of thirty-five years of short stories, poems, and plays that were inspired by his stay in Ireland.  As with most of his previous short-story collections, including The Illustrated Man and The Martian Chronicles, many of the short stories were originally published elsewhere and modified slightly for publication in the novel."
+        },
+        {
+          "pageid": 4239155,
+          "ns": 0,
+          "title": "Moby Dick—Rehearsed",
+          "index": 10,
+          "extract": "Moby Dick (sometimes referred to as Moby Dick — Rehearsed) is a two-act drama written by Orson Welles. The play was staged June 16–July 9, 1955, at the Duke of York's Theatre in London, in a production directed by Welles. The original cast included Welles, Christopher Lee, Kenneth Williams, Joan Plowright, Patrick McGoohan, Gordon Jackson, Peter Sallis, and Wensley Pithey. The play was published by Samuel French in 1965.\nWelles used minimal stage design. The stage was bare, the actors appeared in contemporary street clothes, and the props were minimal. For example, brooms were used for oars, and a stick was used for a telescope. The actors provided the action, and the audience's imagination provided the ocean, costumes, and the whale.\nWelles filmed approximately 75 minutes of the production, with the original cast, at the Hackney Empire and Scala Theatres in London. He hoped to sell the film to Omnibus, the United States television series which had presented his live performance of King Lear in 1953; but Welles stopped shooting when he was disappointed in the results. The film is lost."
+        },
+        {
+          "pageid": 8643355,
+          "ns": 0,
+          "title": "Adaptations of Moby-Dick",
+          "index": 1,
+          "extract": "Moby-Dick is an 1851 novel by Herman Melville that describes the voyage of the whaleship Pequod, led by Captain Ahab, who leads his crew on a hunt for the whale Moby Dick. There have been a number of adaptations of Moby-Dick in various media."
+        },
+        {
+          "pageid": 25099645,
+          "ns": 0,
+          "title": "Moby-Dick (opera)",
+          "index": 6,
+          "extract": "Moby-Dick is an American opera in two acts, with music by Jake Heggie and libretto by Gene Scheer, adapted from Herman Melville's 1851 novel Moby-Dick.  The opera received its premiere at Dallas Opera in Dallas, Texas, on 30 April 2010.  Heggie dedicated the opera to Stephen Sondheim."
+        },
+        {
+          "pageid": 28368738,
+          "ns": 0,
+          "title": "Moby Dick (2010 film)",
+          "index": 4,
+          "extract": "Moby Dick (alternatively titled 2010: Moby Dick or Moby Dick: 2010) is a 2010 American thriller film that is an adaptation of Herman Melville's 1851 novel Moby-Dick. The film is an Asylum production, and stars Barry Bostwick as Captain Ahab. It also stars Renee O'Connor, Michael B. Teh, and Adam Grimes and is directed by Trey Stokes."
+        },
+        {
+          "pageid": 32593469,
+          "ns": 0,
+          "title": "Moby Dick (2011 miniseries)",
+          "index": 7,
+          "extract": "Moby Dick is a Canadian-German television miniseries based on Herman Melville's 1851 novel of the same name, produced by Tele München Gruppe, with Gate Film, In association with RTH/ORF. Starring William Hurt as Captain Ahab, it was directed by Mike Barker with a screenplay by Nigel Williams. The cast also includes Ethan Hawke as Starbuck, Charlie Cox as Ishmael, Eddie Marsan as Stubb,  Gillian Anderson as Ahab's wife, Elizabeth and Donald Sutherland as Father Mapple."
+        },
+        {
+          "pageid": 35847617,
+          "ns": 0,
+          "title": "Railsea",
+          "index": 12,
+          "extract": "Railsea is a young adult novel written and illustrated by English writer China Miéville, and published in May 2012. Miéville described the novel as \"weird fiction\", io9 labelled its mix of fantasy and steampunk elements as \"salvagepunk\" and the story has been seen as an \"affectionate parody\" of Herman Melville's classic 1851 novel Moby-Dick, also drawing on Robert Louis Stevenson's adventure novels Treasure Island and Kidnapped."
+        },
+        {
+          "pageid": 60366232,
+          "ns": 0,
+          "title": "Walter E. Bezanson",
+          "index": 15,
+          "extract": "Walter E. Bezanson (June 19, 1911, in Needham, Massachusetts – February 5, 2011, in Saint Paul, Minnesota) was a scholar and critic of American literature best known for his studies of Herman Melville and contributions to the Melville revival that restored the writer to prominence in the 1940s and 1950s. Bezanson's research and editorial work rescued from neglect Melville's unappreciated epic poem, Clarel, and he published essays on Moby-Dick that were widely cited and reprinted.\nHe joined the English Department of Rutgers University and taught there for 35 years. He was a founding member and three-time president of the Melville Society, which established the Walter Bezanson Memorial prize in his honor. He was awarded a Fulbright professorship in Belgium and  Ford Foundation Faculty Fellowship 1952–1953."
+        },
+        {
+          "pageid": 62671756,
+          "ns": 0,
+          "title": "Moby-Dick (2019 musical)",
+          "index": 8,
+          "extract": "Moby-Dick is a musical in four parts with lyrics, music and book by Dave Malloy. An adaptation of the classic 1851 novel by Herman Melville, the musical made its world premiere in December 2019 at the American Repertory Theater in Cambridge, Massachusetts, directed by Rachel Chavkin."
+        },
+        {
+          "pageid": 64611523,
+          "ns": 0,
+          "title": "Pip (Moby-Dick character)",
+          "index": 13,
+          "extract": "Pip, short for Pippin,  is the African-American cabin-boy  on the whaling-ship Pequod in Herman Melville's 1851 novel, Moby-Dick. When Pip falls overboard he is left stranded in the sea, and rescued only by chance and becomes \"mad\". The book's narrator, Ishmael, however, thinks that this \"madness\" gives Pip the power to see the world as it is. Pip is first described as \"insignificant\", but is the only member of the crew to awaken feelings of humanity in Ahab, the ship's monomaniacal captain.\nCritics say that Pip shows Melville's use of irony and contradiction to explore race relations and human rights in the 19th-century United States.\nPip Cliffs is a site in the Antarctic Peninsula, one of a group named after characters in Moby-Dick."
+        },
+        {
+          "pageid": 65998320,
+          "ns": 0,
+          "title": "Fast-Fish and Loose-Fish",
+          "index": 18,
+          "extract": "\"Fast-Fish and Loose-Fish\" is chapter 89 of Herman Melville's 1851 novel Moby-Dick, in which Ishmael, the book's narrator, explains the concept of \"Fast-Fish\" and \"Loose-Fish.\" If a whale, whether dead or not, is marked by a ship's crew with anything to claim it, such as a harpoon or rope, it is a \"fast-fish\", that is, it must be left alone by other whalers; if it is not so marked, it is a \"loose-fish\", which can be claimed and taken by any ship that finds it. \nThe clarity of this doctrine, Ishmael says, prevents disputes from escalating into violence. He describes court cases dealing with disputes between crews of whaling ships, and then extends the concept to society and politics, questioning the concept of ownership and the right to possession.\nLegal scholars use Ishmael's arguments to illustrate that the literal text of a law can be difficult to interpret and that the morality of a law's implications is unclear. Instructors teaching Moby-Dick use the chapter to illustrate one of the book's main themes, the slippery nature of moral principles."
+        },
+        {
+          "pageid": 78623615,
+          "ns": 0,
+          "title": "Far Tortuga",
+          "index": 20,
+          "extract": "Far Tortuga is a novel by American author Peter Matthiessen, first published in 1975 by Random House and republished in 1976 by Bantam. Known for its unique typography and poetic prose, the novel follows the story of a group of Caribbean turtle fishermen as they sail the waters of the Cayman Islands aboard the schooner Lillias Eden."
+        }
+      ]
+    }
+  }
+}

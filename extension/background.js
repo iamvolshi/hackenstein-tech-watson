@@ -36,7 +36,9 @@ async function injectInto(tabId, host) {
   if (!observing) return false;
   await chrome.scripting.executeScript({
     target: { tabId },
-    files: ["content/observe.js"],
+    // The redaction bundle goes in first, in the same isolated
+    // world, so observe.js can call DevsnitcherRedaction.redactText.
+    files: ["content/devsnitcher-redaction.js", "content/observe.js"],
   });
   return true;
 }

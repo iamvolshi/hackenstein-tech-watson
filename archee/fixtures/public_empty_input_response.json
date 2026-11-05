@@ -1,0 +1,7 @@
+{
+  "mode": "neutral_engine",
+  "active_cartridge": null,
+  "persona_behavior": false,
+  "protected_refusal": false,
+  "output": "No persona cartridge is currently loaded. Choose a persona to begin."
+}

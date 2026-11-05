@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: archeengine
+    runtime: python
+    repo: https://github.com/ArchePersona/ARCHEngine
+    branch: main
+    buildCommand: pip install -r requirements.txt && cd frontend && npm install && npm run build
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: CHIMERA_ENV
+        value: "production"
+      - key: CHIMERA_IDENTITY_SECRET
+        sync: false
