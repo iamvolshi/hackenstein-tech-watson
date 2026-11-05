@@ -3,11 +3,13 @@
 One observed chat event travels one way through the whole stack,
 locally, in this order:
 
-1. PEEP observes it (``peep.PeepStore`` — SQLite, append-only).
+1. PEEP observes it (``scribe.peep_adapter.PeepStore`` — real PEEP's
+   ``EventStore``, SQLite, append-only, chat events as ``PeepEvent``).
    Observation adds no interpretation: what is stored is exactly
    what arrived.
-2. RATTER records it independently (``ratter.RatterLog`` — its own
-   hash-chained JSONL file, its own chain, readable without PEEP).
+2. RATTER records it independently (``scribe.ratter_adapter.RatterLog``
+   — real RATTER v1.0.0 telemetry envelopes, hash-chained, its own
+   chain, readable without PEEP).
 3. The engines run (``scribe.engines.EngineLoop`` — ARCHE directing:
    TEMPE stamps it, ERIE retrieves from the durable record,
    KATIE registers the turn under the kernel KID, ELLE derives
@@ -32,10 +34,8 @@ import threading
 import zlib
 from pathlib import Path
 
-from peep import ChatEvent, PeepStore
-from peep.bridge import Bridge
-from peep.events import utcnow_iso
-from ratter import RatterLog
+from scribe.peep_adapter import Bridge, ChatEvent, PeepStore, utcnow_iso
+from scribe.ratter_adapter import RatterLog
 from . import arche_boot
 from .curator_file import CuratorFile, file_ratter_log, hash_text
 from .derive import derive

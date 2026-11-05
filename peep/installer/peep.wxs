@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?define ProductVersion = "0.1.0" ?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="PEEP"
+           Language="1033"
+           Version="$(var.ProductVersion)"
+           Manufacturer="ArchePersona"
+           UpgradeCode="EA3203FF-9783-4DC8-A991-EB511D6846AF">
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             InstallPrivileges="elevated"
+             Description="PEEP Windows Installer"
+             Manufacturer="ArchePersona"
+             Comments="PEEP Windows Installer"
+             Platform="x64" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <Media Id="1" Cabinet="peep.cab" EmbedCab="yes" />
+
+    <Property Id="INSTALLEXTENSION" Value="1" />
+
+    <Icon Id="PEEPIcon" SourceFile="$(var.AssetsDir)\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="PEEPIcon" />
+
+    <Binary Id="banner.bmp" SourceFile="$(var.AssetsDir)\banner.bmp" />
+    <Binary Id="dialog.bmp" SourceFile="$(var.AssetsDir)\dialog.bmp" />
+
+    <CustomAction Id="LaunchChromeWebStore"
+                  Property="SystemFolder"
+                  ExeCommand="cmd.exe /c start https://chromewebstore.google.com/"
+                  Execute="immediate"
+                  Return="ignore" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="PEEP" Name="PEEP">
+          <Component Id="PeepExe" Guid="A040F0BD-5672-4547-A8EB-15178E20184E">
+            <File Id="PeepExeFile" Source="$(var.BundleDir)\peep.exe" KeyPath="yes" />
+          </Component>
+          <Component Id="NativeHostExe" Guid="A2E2B5DF-C5D5-46BD-97B6-A11F2CE22227">
+            <File Id="NativeHostExeFile" Source="$(var.BundleDir)\peep-native-host.exe" KeyPath="yes" />
+          </Component>
+          <Component Id="NativeHostManifest" Guid="803383C9-44A2-4709-85F2-27562948C4BF">
+            <File Id="NativeHostManifestFile" Source="$(var.BundleDir)\com.archetron.peep.json" KeyPath="yes" />
+            <RegistryKey Root="HKCU"
+                         Key="Software\Google\Chrome\NativeMessagingHosts\com.archetron.peep"
+                         ForceCreateOnInstall="yes"
+                         ForceDeleteOnUninstall="yes">
+              <RegistryValue Type="string"
+                             Value="C:\Program Files\PEEP\com.archetron.peep.json"
+                             KeyPath="yes" />
+            </RegistryKey>
+          </Component>
+          <Directory Id="PeepInternal" Name="peep-internal">
+            <ComponentGroupRef Id="PeepInternalFiles" />
+          </Directory>
+          <Directory Id="NativeHostInternal" Name="peep-native-host-internal">
+            <ComponentGroupRef Id="NativeHostInternalFiles" />
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="PEEPMenu" Name="PEEP">
+          <Component Id="StartMenuShortcuts" Guid="1B7E183F-D998-4703-BC0E-45B7446432D2">
+            <Shortcut Id="PeepShortcut"
+                      Name="PEEP"
+                      Description="Launch PEEP"
+                      Target="[#PeepExeFile]"
+                      WorkingDirectory="PEEP" />
+            <Shortcut Id="UninstallShortcut"
+                      Name="Uninstall PEEP"
+                      Description="Uninstall PEEP"
+                      Target="[SystemFolder]msiexec.exe"
+                      Arguments="/x [ProductCode]" />
+            <RemoveFolder Id="PEEPMenuRemove" On="uninstall" />
+            <RegistryValue Root="HKCU"
+                           Key="Software\ArchePersona\PEEP"
+                           Name="StartMenu"
+                           Type="string"
+                           Value="1"
+                           KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="ProductFeature" Title="PEEP" Level="1">
+      <ComponentRef Id="PeepExe" />
+      <ComponentRef Id="NativeHostExe" />
+      <ComponentRef Id="NativeHostManifest" />
+      <ComponentRef Id="StartMenuShortcuts" />
+      <ComponentGroupRef Id="PeepInternalFiles" />
+      <ComponentGroupRef Id="NativeHostInternalFiles" />
+    </Feature>
+
+    <UI Id="PEEPUI">
+      <TextStyle Id="PEEPFont_Title" FaceName="Tahoma" Size="13" Bold="yes" />
+      <Dialog Id="ExitDialog" Width="370" Height="270" Title="[ProductName] Setup">
+        <Control Id="DialogBackground" Type="Bitmap" X="0" Y="44" Width="370" Height="190" TabSkip="no" Text="dialog.bmp" />
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="banner.bmp" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="340" Height="15" Transparent="yes" NoPrefix="yes" Text="{\PEEPFont_Title}Installation Complete" />
+        <Control Id="DialogText" Type="Text" X="25" Y="60" Width="320" Height="45" NoPrefix="yes" Text="PEEP has been installed successfully." />
+        <Control Id="ExtensionCheckBox" Type="CheckBox" X="25" Y="110" Width="320" Height="17" Property="INSTALLEXTENSION" CheckBoxValue="1" Text="Install the PEEP Browser Extension" />
+        <Control Id="Cancel" Type="PushButton" X="180" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Return">1</Publish>
+        </Control>
+        <Control Id="Finish" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="Finish">
+          <Publish Event="DoAction" Value="LaunchChromeWebStore">INSTALLEXTENSION = "1"</Publish>
+          <Publish Event="EndDialog" Value="Return">1</Publish>
+        </Control>
+      </Dialog>
+      <Dialog Id="ErrorDialog" Width="270" Height="110" Title="[ProductName] Setup" ErrorDialog="yes">
+        <Control Id="ErrorText" Type="Text" X="50" Y="15" Width="205" Height="60" TabSkip="no" Text="[ErrorDlgText]" />
+        <Control Id="ErrorOk" Type="PushButton" X="102" Y="80" Width="66" Height="17" Default="yes" Text="OK">
+          <Publish Event="EndDialog" Value="ErrorOk">1</Publish>
+        </Control>
+        <Control Id="ErrorCancel" Type="PushButton" X="170" Y="80" Width="66" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="ErrorCancel">1</Publish>
+        </Control>
+      </Dialog>
+      <InstallUISequence>
+        <Show Dialog="ExitDialog" OnExit="success" />
+      </InstallUISequence>
+    </UI>
+  </Product>
+</Wix>

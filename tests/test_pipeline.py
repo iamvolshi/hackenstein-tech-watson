@@ -4,7 +4,7 @@ PEEP sees -> RATTER records -> engines run -> Curator files.
 Then: restart the pipeline on the same data dir and the record is
 still there; re-file from RATTER and nothing is appended twice.
 """
-from peep import ChatEvent
+from scribe.peep_adapter import ChatEvent
 from scribe.pipeline import ScribePipeline
 
 

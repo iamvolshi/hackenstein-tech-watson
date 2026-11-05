@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PEEP Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>PEEP</h1>
+      <p class="subtitle">Bring Your Own Builder</p>
+      <label for="builder">Builder</label>
+      <select id="builder">
+        <option value="opencode">OpenCode</option>
+        <option value="codex">Codex</option>
+        <option value="claude">Claude Code</option>
+        <option value="gemini">Gemini CLI</option>
+        <option value="cursor">Cursor</option>
+        <option value="aider">Aider</option>
+        <option value="amp">Amp</option>
+      </select>
+      <button id="save" type="button">Save</button>
+      <p id="status"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

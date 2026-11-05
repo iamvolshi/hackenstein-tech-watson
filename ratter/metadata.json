@@ -1,0 +1,6 @@
+{
+  "name": "RATTER",
+  "description": "External Observability, Audit, and Operator Control Console for External Runtimes",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

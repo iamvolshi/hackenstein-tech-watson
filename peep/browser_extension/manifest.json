@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "PEEP — Bring Your Own Builder",
+  "version": "0.1.0",
+  "description": "Send a selected build contract to a local PEEP builder.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Activate PEEP"
+  },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

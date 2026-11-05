@@ -122,8 +122,8 @@ acts as you.
 
 | Path | What it is | Status |
 | --- | --- | --- |
-| `peep/` | PEEP — observation engine: `ChatEvent`, SQLite append-only EventStore, localhost bridge | **Built in Scribe** (no original exists to copy — see below) |
-| `ratter/` | RATTER — independent record: hash-chained append-only JSONL, verify, survives restarts | **Built in Scribe** (no original exists to copy) |
+| `peep/` | PEEP — execution observation engine | **Verbatim copy of `CenturionOversight/peep` @ `6232ee4`** (Aug 30, 2026) + `scribe/peep_adapter.py` mapping chat observations onto real `PeepEvent`s |
+| `ratter/` | RATTER — independent telemetry record | **Verbatim copy of `CenturionOversight/ratter` @ `88329d0`** (Aug 26, 2026) + `scribe/ratter_adapter.py` recording real v1.0.0 envelopes, verified by RATTER's own code |
 | `scribe/` | The loop: pipeline, ARCHE boot, derive, snapshot parsers, Curator filing | **Built in Scribe** |
 | `scribe/engines/` | TEMPE, KATIE (+KID), ERIE, ELLE, ARCHE loop | Copied verbatim from `iamvolshi/bots` (`~/workspace/bots/bot/engines/`) |
 | `curator/` | Curator — the K-record app | Copy of `iamvolshi/curator` @ `aadbc67` (code only; no `demo/`, no live `records/`) |
@@ -132,33 +132,58 @@ acts as you.
 | `demo/chat.html` | Fictional demo chat | **Built in Scribe** |
 | `fixtures/` | Fictional WhatsApp `.txt` + LinkedIn `.csv` exports | **Built in Scribe** |
 
-**A correction to the survey, stated plainly:** the survey said
-real PEEP code lives in `ArchePersona/peep` (62 files, 4,015
-tests) and real RATTER in `ArchePersona/ratter` (TypeScript,
-in-memory store). Neither repo exists — checked 2026-11-05 via
-the GitHub API, as both `ArchePersona` and `iamvolshi`. What
-exists: `iamvolshi/PEEP`, `iamvolshi/RATTER` and
-`iamvolshi/DEVSnitcher` are all empty shells (zero commits),
-and `ArchePersona/devsnitcher` is the only real code of the
-three (88/88 tests). So PEEP and RATTER in Scribe are first
-real implementations, built here, in the shape the project
-always described. RATTER is durable from the start — the
-in-memory store the survey described would not have been a
-record at all.
+**A correction to the v0.1 survey, stated plainly:** v0.1 claimed
+real PEEP/RATTER code did not exist anywhere, because the builder
+checked `ArchePersona` and `iamvolshi` and found only empty shells
+there. That was the wrong place to look. The real, complete
+PEEP and RATTER live in **`CenturionOversight`** —
+`CenturionOversight/peep` (80,495 lines of Python, execution
+observation, 36 tool adapters) and `CenturionOversight/ratter`
+(10,497 lines of TypeScript, telemetry server + dashboard). Darren
+was right and the builder was wrong: they were complete, and the
+minimal versions Scribe v0.1 built in a few minutes were not them.
+v0.2 removes those minimal versions and vendors the complete
+originals verbatim (see `peep/PROVENANCE.md` and
+`ratter/PROVENANCE.md`), with thin adapters
+(`scribe/peep_adapter.py`, `scribe/ratter_adapter.py`) mapping
+Scribe's chat observations onto them. Nothing in the vendored
+code is edited. The adapters are the only new Scribe-owned code
+on this path — and the only place Scribe's chat shape
+(`chat.message` / `chat.reply`, `scribe.chat.observed`) lives,
+because neither original has a chat concept of its own.
 
 **What is real vs socket vs blocked:**
 
-- Real: PEEP observation + store + bridge; RATTER hash-chained
-  log + verify; Curator-format filing + dedupe; snapshot parsers;
-  TEMPE (Python port), KATIE (Python port, KID + hash chain +
-  exit-append), ERIE (minimal port, deterministic retrieval +
-  cannot-answer), ELLE (minimal port, `derive()` implemented),
+- Real: PEEP observation (the complete CenturionOversight engine:
+  `PeepEvent` envelope, `EventStore`, 36 tool adapters, browser
+  extension, installer — chat observations map onto it as
+  `chat.message` / `chat.reply` via the adapter, one conversation
+  per session); RATTER record (the complete CenturionOversight
+  engine: v1.0.0 telemetry envelopes, hash chain, idempotency, and
+  verification all computed by RATTER's own code, run under Bun —
+  the durable log is the JSONL file, since RATTER's own stores
+  are in-memory); Curator-format filing + dedupe; snapshot
+  parsers; TEMPE (Python port), KATIE (Python port, KID + hash
+  chain + exit-append), ERIE (minimal port, deterministic retrieval
+  + cannot-answer), ELLE (minimal port, `derive()` implemented),
   ARCHE boot (`EngineLoop.boot` + resume + exit-append);
   the extension's observation mechanism, proven on the demo page.
+  PEEP's own suite: 4,014 passed, 3 skipped, 2 failed (both
+  pre-existing/non-code — a Windows-only native-host test on
+  Linux, and a git-status test that reads the enclosing repo
+  when vendored). RATTER's own suite: 24 passed, 0 failed.
 - Socket: ELLE's CognitiveProvider judgment step (no model
   wired — deterministic rules only, no Rule ever forms from a
   model judgment); the Rust engines (KATIE Rust, TEMPE/N-10T,
-  chronos — surveyed, not ported; Python now, Rust later).
+  chronos — surveyed, not ported; Python now, Rust later);
+  RATTER's HTTP ingest route, dashboard, live stream, approvals
+  and alerting (not wired to Scribe — the route's closed event
+  whitelist rejects chat observations, and its store is
+  in-memory, so Scribe records through the file format and
+  RATTER's verify code instead); RATTER's chain is per-session
+  natively, per-log-file in Scribe; the envelope signature is
+  HMAC with RATTER's own demo secret — a tamper seal, not an
+  identity.
 - Blocked: live LinkedIn / WhatsApp observation by default
   (platform terms, quoted above — gated, user opt-in only);
   live observation of any feed/post (out of scope — chats only).
@@ -204,24 +229,33 @@ loop's own files under `data/engines/`.
 ## Tests
 
 ```bash
-python3 -m pytest            # 39 passed
+python3 -m pytest            # 47 passed
 cd curator && node --test    # 293 passed, 2 failed (see below)
 ```
 
-- Python suite (39 tests): PEEP stores observations verbatim with
-  no interpretation; control payloads refused; RATTER tamper-evident
-  (edit/delete a line → verification fails) and survives restarts;
+- Python suite (47 tests): PEEP stores observations verbatim with
+  no interpretation (now on the real PEEP engine, via the
+  adapter); control payloads refused; RATTER tamper-evident
+  (edit/delete a line → verification fails) and survives restarts
+  (now real v1.0.0 envelopes, verified by RATTER's own code);
   Curator filing dedupes and never rewrites; snapshot parsers on
   fictional fixtures; derive is deterministic; the full loop end to
-  end, including a real HTTP round-trip through the bridge; the
-  extension gates (manifest has no chat-host permissions, gated
-  hosts quoted, content script read-only, popup needs explicit
-  acknowledgment).
+  end, including a real HTTP round-trip through the bridge and a
+  restart-and-resume round-trip; the extension gates (manifest
+  has no chat-host permissions, gated hosts quoted, content
+  script read-only, popup needs explicit acknowledgment).
+  PEEP's own suite (run inside the vendored copy): 4,014 passed,
+  3 skipped, 2 failed — both failures pre-existing/non-code (see
+  above). RATTER's own suite: 24 passed, 0 failed.
 - Curator copy suite (293 passed, 2 failed): the 2 failures are
   `test/stored-links.test.js` checks that read the live record at
   `curator/records/k-record.jsonl` — live data Scribe deliberately
   does not copy. The pristine clone passes 295/295 with its live
   record present. See `curator/PROVENANCE.md`.
+
+**If you ran Scribe v0.1:** start with a fresh data dir. The old
+minimal PEEP wrote a different `peep.sqlite3` table shape, and the
+adapter does not migrate it; a new data dir is unaffected.
 
 ## The ONE thing Darren needs to do himself
 
