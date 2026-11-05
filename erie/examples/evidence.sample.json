@@ -1,0 +1,5 @@
+[
+  {"source_id": "acme-interview", "location": "transcript/42", "content": "Acme signed the contract on June 4.", "acquired_at": "2026-01-01T12:00:00", "asserts": "Acme signed the contract on June 4."},
+  {"source_id": "acme-interview", "location": "transcript/43", "content": "The witness confirmed the signature page was initialed by Acme.", "acquired_at": "2026-01-02T09:00:00"},
+  {"source_id": "news-archive", "location": "clipping/17", "content": "Unrelated note about weather patterns.", "acquired_at": "2026-01-03T09:00:00"}
+]

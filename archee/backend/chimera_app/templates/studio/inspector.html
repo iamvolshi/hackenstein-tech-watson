@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Cartridge Inspector — CHIMERA Studio{% endblock %}
+
+{% block content %}
+<section class="inspector-section" aria-labelledby="inspector-title">
+  <div class="studio-header-banner">
+    <div>
+      <h1 id="inspector-title" class="banner-title">Cartridge Inspector</h1>
+      <p class="banner-subtitle">
+        Cartridge ID: <code style="font-family: var(--font-mono); color: var(--gold);">{{ cartridge_id }}</code>
+      </p>
+    </div>
+    <div class="banner-actions">
+      <a href="{{ base_path }}/cartridges" class="btn btn-secondary">&larr; Back to Dashboard</a>
+    </div>
+  </div>
+
+  <div class="studio-card">
+    <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+      <span class="badge badge-active">Active Cartridge</span>
+      <span class="badge badge-spec">Specification v1.0.0</span>
+    </div>
+
+    <div class="empty-state" style="border: none; padding: 2rem 0; margin: 0;">
+      <h2 style="font-size: 1.25rem; color: var(--white); margin-bottom: 0.5rem;">Cartridge Inspector Frame</h2>
+      <p style="color: #94a3b8; max-width: 500px; margin: 0 auto 1.5rem auto;">
+        Read-only inspection frame for forged cartridge {{ cartridge_id }}.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

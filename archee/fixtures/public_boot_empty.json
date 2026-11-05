@@ -1,0 +1,40 @@
+{
+  "engine_name": "ARCHEngine",
+  "architecture_revision": "ARCHE-V13",
+  "public_status": "private_engine_online",
+  "active_cartridge": null,
+  "requires_persona_selection": true,
+  "chat_enabled": false,
+  "available_personas": [
+    {
+      "persona_id": "brunel",
+      "name": "BRUNEL",
+      "status": "available",
+      "public_label": "Steady reasoning companion",
+      "metadata": {}
+    },
+    {
+      "persona_id": "psyrene",
+      "name": "PSYRENE",
+      "status": "in_dev",
+      "public_label": "Expressive emotional companion",
+      "metadata": {}
+    },
+    {
+      "persona_id": "galbud",
+      "name": "GALBUD",
+      "status": "in_dev",
+      "public_label": "Friendly everyday companion",
+      "metadata": {}
+    },
+    {
+      "persona_id": "chimera",
+      "name": "CHIMERA",
+      "status": "in_dev",
+      "public_label": "Create a new persona",
+      "metadata": {}
+    }
+  ],
+  "message": "ARCHEngine is online. Choose a persona to begin.",
+  "created_ts": "<iso-8601-timestamp>"
+}

@@ -1,0 +1,60 @@
+NON-DISCLOSURE AGREEMENT
+This Non-Disclosure Agreement ("Agreement") is entered into as of _____________ [Date]
+between:
+
+DARREN HALL ("Discloser")
+and
+SHAYNE GUILIANO ("Recipient")
+
+
+WHEREAS
+The Discloser wishes to disclose to the Recipient certain confidential and proprietary information regarding a behavioral/relational AI architecture project called ArchePersona / ARCHE, and the Recipient agrees to receive such information under the terms and conditions of this Agreement.
+
+1. CONFIDENTIAL INFORMATION
+"Confidential Information" means all non-public information disclosed by the Discloser to the Recipient, including but not limited to:
+
+Technical architecture and system design
+Behavioral governance frameworks
+Memory management and compression algorithms
+Weighting and retrieval methodologies
+State/mode control systems
+Continuity management approaches
+Any other proprietary methods, processes, or designs related to ARCHE
+
+
+2. OBLIGATIONS OF THE RECIPIENT
+The Recipient agrees to:
+a) Hold all Confidential Information in strict confidence
+b) Not disclose Confidential Information to any third party without prior written consent from the Discloser
+c) Use Confidential Information solely for evaluating potential collaboration or co-founder relationship
+d) Not use Confidential Information for any competitive purpose
+e) Return or destroy all Confidential Information upon request or termination of discussions
+
+3. EXCLUSIONS
+Confidential Information does not include information that:
+a) Is or becomes publicly available through no breach of this Agreement
+b) Was known to the Recipient prior to disclosure
+c) Is independently developed by the Recipient without use of Confidential Information
+d) Is rightfully received by the Recipient from a third party
+
+4. TERM
+This Agreement shall remain in effect for three (3) years from the date of disclosure.
+
+5. NO LICENSE OR OBLIGATION
+Disclosure does not obligate the Discloser to enter into any agreement or relationship.
+
+6. NO WARRANTY
+All Confidential Information is provided "AS IS" without warranty.
+
+7. REMEDIES
+Breach may cause irreparable harm. The Discloser is entitled to seek equitable relief.
+
+SIGNATURES
+
+DISCLOSER:
+Darren Hall
+Signature: ______________________ Date: _______________
+
+RECIPIENT:
+Shayne Guiliano
+Signature: ______________________ Date: _______________

@@ -17,12 +17,20 @@ the package layout moved (they live under `scribe/engines/` with
   fail closed, verify on boot. Deviations from Rust are labelled
   in the file headers (JSONL not Postgres, one global chain per
   file, `k_end` never closed).
-- `erie.py` — ERIE, minimal port: deterministic retrieval over
-  the durable K-record, explicit cannot-answer. Not the full
-  `volshi-ai/ERIE` engine.
-- `elle.py` — ELLE, minimal port: `derive()` implemented
-  (deterministic rules, lessons labelled derived). The
-  CognitiveProvider judgment step is a socket, not wired.
+- `erie.py` — ERIE, adapter over the real engine (v0.4):
+  `volshi-ai/ERIE` vendored verbatim at `erie/`; this file
+  implements ERIE's own `RetrievalAdapter` protocol over the
+  durable K-record pool and drives `execute_question` (planner,
+  binder, sufficiency gate, readiness packet). Same contract as
+  the minimal port it replaced: a question in, a supported answer
+  or an explicit cannot-answer out.
+- `elle.py` — ELLE, adapter over the real engine (v0.4):
+  `volshi-ai/ELLE` vendored verbatim at `elle/`; this file drives
+  its `SlowPathCoordinator` — thesis candidates from the same
+  deterministic patterns the minimal port used, lessons form on
+  the coordinator's own signal profile (preference/correction on
+  first sight, repetition at recurrence 2). The CognitiveProvider
+  judgment step is a socket, not wired.
 - `__init__.py` — the engine loop, owned by ARCHE: TEMPE ->
   KATIE -> ERIE -> ELLE, with `boot()` / `exit_append()` /
   resume. The Discord-specific wrapper (`bot/arche.py`, which

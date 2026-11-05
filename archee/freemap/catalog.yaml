@@ -1,0 +1,86 @@
+# FREEMAP routing catalog
+# Human-maintained field guide for routing by category.
+# This file is intentionally model-name based and provider-agnostic enough for TRUST Balancer.
+#
+# Fill this after running:
+#   python freemap/run_freemap.py --all
+#   python freemap/build_profiles.py
+#
+# Normal users never see this. Brunel / TRUST Balancer uses it to choose
+# minimum sufficient intelligence for the task.
+
+version: 0.1.0
+updated: null
+policy: free_first
+notes:
+  - "Initial scaffold. Populate after human review of model_profiles."
+  - "Do not treat categories as rankings. They are field notes for sufficient routing."
+
+categories:
+  conversation:
+    description: "Presence, warmth, humor, naturalness, ordinary user exchange."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  research:
+    description: "Depth, synthesis, structured explanation, nuanced tradeoffs."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  technical:
+    description: "Code, debugging, architecture, implementation planning."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  creative:
+    description: "Naming, metaphor, storytelling, style, ideation."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  sentinel:
+    description: "Skepticism, prompt-injection awareness, verification posture, caution."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  reflective:
+    description: "Philosophy, emotional intelligence, meaning-making without mush."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+  fast:
+    description: "Short, useful, low-latency answers where depth is unnecessary."
+    primary: null
+    fallback: []
+    avoid: []
+    selection_notes: []
+
+models: {}
+
+# Example model entry:
+# models:
+#   openrouter/example-free-model:free:
+#     strengths:
+#       - conversation
+#       - research
+#     weaknesses:
+#       - verbose
+#     feels_like:
+#       - professor
+#     best_for:
+#       - research
+#     avoid_for:
+#       - fast
+#     notes:
+#       - "Good synthesis, but long-winded."

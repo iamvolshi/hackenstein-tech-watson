@@ -1,0 +1,426 @@
+{
+  "executions": {
+    "rans_d21393bcd6409685": {
+      "answer": {
+        "answer_id": "rans_d21393bcd6409685",
+        "cannot_answer_reason_ids": [],
+        "draft_id": "sadft_444a0ee26ce51f9c",
+        "fragment_ids": [
+          "safrg_38eb5b9df3e454f4",
+          "safrg_3937f22d5d6f2b4d"
+        ],
+        "packet_id": "arpkt_0148fd6e6eab49f4",
+        "reason": "",
+        "retrieval_seed_id": "rseed_747294adfba0152c",
+        "source_refs": [
+          "acme-interview"
+        ],
+        "state": "answered",
+        "target_id": "target_adee1fe46b1d0159",
+        "text": "Sufficient\nSufficient",
+        "trace_refs": [
+          "criterion_b3a849afd7610621",
+          "criterion_c46b8cfd5259751e",
+          "rplan_13147e52c4600378",
+          "rrun_1259a4b11ab8a994",
+          "rsuff_2095af8d63127833",
+          "rsuff_6b837178fc91874c",
+          "runder_68986757272508da",
+          "target_adee1fe46b1d0159"
+        ],
+        "understanding_report_id": "runder_68986757272508da"
+      },
+      "docket": {
+        "derived_output_ids": [
+          "rans_d21393bcd6409685"
+        ],
+        "docket_id": "docket_a6fa04b5cb14e9e6",
+        "member_evidence_ids": [
+          "acme-interview|transcript/42|2026-01-01T12:00:00"
+        ],
+        "parent_docket_id": null,
+        "retrieval_context_id": "rrun_1259a4b11ab8a994",
+        "revision": 1,
+        "source_ids": [
+          "acme-interview"
+        ],
+        "target": "who signed the contract?",
+        "unresolved": []
+      },
+      "readiness": {
+        "answer_ingredients": [
+          {
+            "binding_ids": [
+              "rbind_380b721ae866c9b9"
+            ],
+            "criterion_description": "Who authored the memo?",
+            "criterion_id": "criterion_b3a849afd7610621",
+            "criterion_kind": "unspecified",
+            "evidence_candidate_ids": [
+              "rcand_722e51535c31e3c4"
+            ],
+            "ingredient_id": "aring_0bfe099ab0a5e5e4",
+            "required": true,
+            "source_references": [
+              "acme-interview"
+            ],
+            "sufficiency_state": "sufficient",
+            "summary": "Sufficient",
+            "trace_references": [
+              "criterion_b3a849afd7610621",
+              "rplan_13147e52c4600378",
+              "rrun_1259a4b11ab8a994",
+              "rsuff_6b837178fc91874c",
+              "runder_68986757272508da",
+              "target_adee1fe46b1d0159"
+            ]
+          },
+          {
+            "binding_ids": [
+              "rbind_08da4a2be167fe65"
+            ],
+            "criterion_description": "Who signed the contract?",
+            "criterion_id": "criterion_c46b8cfd5259751e",
+            "criterion_kind": "unspecified",
+            "evidence_candidate_ids": [
+              "rcand_b9b8789778d3da3b"
+            ],
+            "ingredient_id": "aring_1864af4950067d8e",
+            "required": true,
+            "source_references": [
+              "acme-interview"
+            ],
+            "sufficiency_state": "sufficient",
+            "summary": "Sufficient",
+            "trace_references": [
+              "criterion_c46b8cfd5259751e",
+              "rplan_13147e52c4600378",
+              "rrun_1259a4b11ab8a994",
+              "rsuff_2095af8d63127833",
+              "runder_68986757272508da",
+              "target_adee1fe46b1d0159"
+            ]
+          }
+        ],
+        "blockers": [],
+        "next_action": "answer_ready",
+        "packet_id": "arpkt_0148fd6e6eab49f4",
+        "readiness_state": "ready",
+        "reason": "All required criteria are satisfied; evidence is sufficient.",
+        "required_source_references": [
+          "acme-interview"
+        ],
+        "required_trace_ids": [
+          "criterion_b3a849afd7610621",
+          "criterion_c46b8cfd5259751e",
+          "rcand_722e51535c31e3c4",
+          "rcand_b9b8789778d3da3b",
+          "rplan_13147e52c4600378",
+          "rrun_1259a4b11ab8a994",
+          "rstep_39c1a21331155aea",
+          "rstep_61238ed04128207b",
+          "rsuff_2095af8d63127833",
+          "rsuff_6b837178fc91874c",
+          "runder_68986757272508da",
+          "target_adee1fe46b1d0159"
+        ],
+        "satisfied_criterion_ids": [
+          "criterion_b3a849afd7610621",
+          "criterion_c46b8cfd5259751e"
+        ],
+        "seed_id": "rseed_747294adfba0152c",
+        "target_id": "target_adee1fe46b1d0159",
+        "target_objective": "Who signed the contract?",
+        "understanding_report_id": "runder_68986757272508da",
+        "unresolved_criterion_ids": []
+      },
+      "run": {
+        "empty_count": 0,
+        "failed_count": 0,
+        "plan_id": "rplan_13147e52c4600378",
+        "run_id": "rrun_1259a4b11ab8a994",
+        "state": "complete",
+        "step_results": [
+          {
+            "candidates": [
+              {
+                "candidate_id": "rcand_b9b8789778d3da3b",
+                "content_reference": "acme-interview|transcript/42|2026-01-01T12:00:00",
+                "evidence_kind": "evidence",
+                "excerpt": "Acme signed the contract on June 4.",
+                "matched_terms": [
+                  "Who",
+                  "signed",
+                  "the"
+                ],
+                "metadata": {
+                  "evidence": {
+                    "__erie_evidence__": {
+                      "content": "Acme signed the contract on June 4.",
+                      "metadata": {},
+                      "reference": {
+                        "acquired_at": "2026-01-01T12:00:00",
+                        "location": "transcript/42",
+                        "source_id": "acme-interview"
+                      }
+                    }
+                  }
+                },
+                "plan_id": "rplan_13147e52c4600378",
+                "provenance": "fixture_adapter",
+                "retrieval_mode": "semantic",
+                "source_reference": "acme-interview",
+                "step_id": "rstep_39c1a21331155aea",
+                "target_id": "target_adee1fe46b1d0159"
+              }
+            ],
+            "empty_reason": "",
+            "error_message": "",
+            "state": "complete",
+            "step_id": "rstep_39c1a21331155aea"
+          },
+          {
+            "candidates": [
+              {
+                "candidate_id": "rcand_722e51535c31e3c4",
+                "content_reference": "acme-interview|transcript/42|2026-01-01T12:00:00",
+                "evidence_kind": "evidence",
+                "excerpt": "The memo was authored by B. Creed on May 30.",
+                "matched_terms": [
+                  "Who",
+                  "authored",
+                  "the"
+                ],
+                "metadata": {
+                  "evidence": {
+                    "__erie_evidence__": {
+                      "content": "The memo was authored by B. Creed on May 30.",
+                      "metadata": {},
+                      "reference": {
+                        "acquired_at": "2026-01-01T12:00:00",
+                        "location": "transcript/42",
+                        "source_id": "acme-interview"
+                      }
+                    }
+                  }
+                },
+                "plan_id": "rplan_13147e52c4600378",
+                "provenance": "fixture_adapter",
+                "retrieval_mode": "semantic",
+                "source_reference": "acme-interview",
+                "step_id": "rstep_61238ed04128207b",
+                "target_id": "target_adee1fe46b1d0159"
+              }
+            ],
+            "empty_reason": "",
+            "error_message": "",
+            "state": "complete",
+            "step_id": "rstep_61238ed04128207b"
+          }
+        ],
+        "target_id": "target_adee1fe46b1d0159",
+        "total_candidates": 2
+      },
+      "target_input": {
+        "question": "",
+        "target": {
+          "criteria": [
+            {
+              "alternative_group": "",
+              "blocking": false,
+              "criterion_id": "criterion_c46b8cfd5259751e",
+              "derived_from": "",
+              "description": "Who signed the contract?",
+              "evaluation_method": "unspecified",
+              "kind": "unspecified",
+              "provenance": "user",
+              "provenance_reference": "",
+              "required": true,
+              "schema_version": 1,
+              "target_id": "target_adee1fe46b1d0159",
+              "weight": 0
+            },
+            {
+              "alternative_group": "",
+              "blocking": false,
+              "criterion_id": "criterion_b3a849afd7610621",
+              "derived_from": "",
+              "description": "Who authored the memo?",
+              "evaluation_method": "unspecified",
+              "kind": "unspecified",
+              "provenance": "user",
+              "provenance_reference": "",
+              "required": true,
+              "schema_version": 1,
+              "target_id": "target_adee1fe46b1d0159",
+              "weight": 0
+            }
+          ],
+          "evaluations": [],
+          "intent": {
+            "description": "Who signed the contract?",
+            "intent_id": "intent_f97f706b74c1fad5",
+            "kind": "investigate",
+            "schema_version": 1
+          },
+          "lifecycle": "active",
+          "metadata": {},
+          "missing_evidence": [],
+          "next_action": "ask",
+          "pressure": 9,
+          "schema_version": 1,
+          "scratch_pad": {
+            "entries": [],
+            "pad_id": "pad_13147e52c4600378",
+            "schema_version": 1,
+            "target_id": "target_adee1fe46b1d0159"
+          },
+          "state": "unknown",
+          "target_id": "target_adee1fe46b1d0159",
+          "was_resolved": false
+        }
+      },
+      "trace": {
+        "answer_id": "rans_d21393bcd6409685",
+        "cannot_answer_reason_ids": [],
+        "draft_id": "sadft_444a0ee26ce51f9c",
+        "export_id": "atexp_212f8621a9252b7a",
+        "fragment_ids": [
+          "safrg_38eb5b9df3e454f4",
+          "safrg_3937f22d5d6f2b4d"
+        ],
+        "packet_id": "arpkt_0148fd6e6eab49f4",
+        "reason": "",
+        "retrieval_seed_id": "rseed_747294adfba0152c",
+        "source_refs": [
+          "acme-interview"
+        ],
+        "state": "answered",
+        "target_id": "target_adee1fe46b1d0159",
+        "text": "Sufficient\nSufficient",
+        "trace_refs": [
+          "criterion_b3a849afd7610621",
+          "criterion_c46b8cfd5259751e",
+          "rplan_13147e52c4600378",
+          "rrun_1259a4b11ab8a994",
+          "rsuff_2095af8d63127833",
+          "rsuff_6b837178fc91874c",
+          "runder_68986757272508da",
+          "target_adee1fe46b1d0159"
+        ],
+        "understanding_report_id": "runder_68986757272508da"
+      },
+      "understanding": {
+        "ambiguities": [],
+        "contradictions": [],
+        "criterion_summaries": [
+          {
+            "alternative_group": "",
+            "binding_ids": [
+              "rbind_08da4a2be167fe65"
+            ],
+            "blocking": false,
+            "candidate_ids": [
+              "rcand_b9b8789778d3da3b"
+            ],
+            "contradicting_candidate_ids": [],
+            "criterion_description": "Who signed the contract?",
+            "criterion_id": "criterion_c46b8cfd5259751e",
+            "criterion_kind": "unspecified",
+            "missing_evidence": [],
+            "required": true,
+            "stale_candidate_ids": [],
+            "sufficiency_state": "sufficient",
+            "summary": "Sufficient",
+            "supporting_candidate_ids": [
+              "rcand_b9b8789778d3da3b"
+            ],
+            "unresolved_reason": ""
+          },
+          {
+            "alternative_group": "",
+            "binding_ids": [
+              "rbind_380b721ae866c9b9"
+            ],
+            "blocking": false,
+            "candidate_ids": [
+              "rcand_722e51535c31e3c4"
+            ],
+            "contradicting_candidate_ids": [],
+            "criterion_description": "Who authored the memo?",
+            "criterion_id": "criterion_b3a849afd7610621",
+            "criterion_kind": "unspecified",
+            "missing_evidence": [],
+            "required": true,
+            "stale_candidate_ids": [],
+            "sufficiency_state": "sufficient",
+            "summary": "Sufficient",
+            "supporting_candidate_ids": [
+              "rcand_722e51535c31e3c4"
+            ],
+            "unresolved_reason": ""
+          }
+        ],
+        "evidence_summaries": [
+          {
+            "candidate_id": "rcand_722e51535c31e3c4",
+            "criterion_ids": [
+              "criterion_b3a849afd7610621"
+            ],
+            "evidence_kind": "evidence",
+            "retrieval_mode": "semantic",
+            "source_reference": "acme-interview",
+            "step_id": "rstep_61238ed04128207b",
+            "sufficiency_role": "supporting",
+            "summary": "evidence_kind=evidence mode=semantic source=acme-interview"
+          },
+          {
+            "candidate_id": "rcand_b9b8789778d3da3b",
+            "criterion_ids": [
+              "criterion_c46b8cfd5259751e"
+            ],
+            "evidence_kind": "evidence",
+            "retrieval_mode": "semantic",
+            "source_reference": "acme-interview",
+            "step_id": "rstep_39c1a21331155aea",
+            "sufficiency_role": "supporting",
+            "summary": "evidence_kind=evidence mode=semantic source=acme-interview"
+          }
+        ],
+        "metadata": {
+          "overall_state": "complete",
+          "schema_version": 1
+        },
+        "missing_discriminators": [],
+        "next_action": "answer_ready",
+        "plan_id": "rplan_13147e52c4600378",
+        "reason": "All required criteria are satisfied; evidence is sufficient.",
+        "report_id": "runder_68986757272508da",
+        "retrieval_summary": {
+          "binding_count": 2,
+          "candidate_count": 2,
+          "empty_step_count": 0,
+          "empty_step_ids": [],
+          "executed_step_count": 2,
+          "failed_step_count": 0,
+          "failed_step_ids": [],
+          "modes_used": [
+            "semantic"
+          ],
+          "plan_id": "rplan_13147e52c4600378",
+          "planned_step_count": 2,
+          "run_id": "rrun_1259a4b11ab8a994"
+        },
+        "run_id": "rrun_1259a4b11ab8a994",
+        "stale_evidence": [],
+        "sufficiency_report_id": "rsrpt_8cd3f5135b6b451e",
+        "target_description": "Who signed the contract?",
+        "target_id": "target_adee1fe46b1d0159",
+        "target_state": "unknown",
+        "unresolved_gaps": []
+      }
+    }
+  },
+  "format": "erie.execution.store",
+  "schema_version": 2
+}
