@@ -1,0 +1,10 @@
+# Scribe runtime data — local only, never committed.
+data/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# Node (Curator copy)
+node_modules/
+# Secrets — Scribe needs none, but never commit one by accident.
+.env
