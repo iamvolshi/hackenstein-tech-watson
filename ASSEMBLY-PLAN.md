@@ -75,14 +75,20 @@ Exit: one full case — observation → bundle → telling → filed.
 
 ### Phase 5 — Director: ARCHEE
 
-**Gate first:** Darren settles the two boots — the loop's boot
-(`scribe/arche_boot.py`) or ARCHEE's boot. Do not merge them, do not
-pick one for him.
+**Gate resolved 2026-11-05 — Darren's ruling:** ARCHEE's boot is the
+one boot. The Archie engine boots up KATIE, ELLE, and ERIE — those
+engines weren't around when he built Archie; Archie was the first
+build. TEMPE rides along because KATIE's birth takes its tick.
+One boot path, through ARCHEE. The vendored `archee/` tree is never
+edited — the wiring lives in Scribe glue (`scribe/archee_adapter.py`
+and friends). The loop's boot (`scribe/arche_boot.py`) is retired or
+becomes a thin delegate to ARCHEE's boot — one path, never two.
 
 Then wire the loop's engine context into ARCHEE's request assembly.
 
 Exit: a session boots on a cartridge and runs a turn through ARCHEE
-with the loop's context.
+with the loop's context — KATIE, ELLE, ERIE, and TEMPE all up under
+ARCHEE's boot.
 
 ### Phase 6 — Hands: ROSIE
 
