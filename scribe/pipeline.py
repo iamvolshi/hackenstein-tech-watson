@@ -55,7 +55,7 @@ from pathlib import Path
 
 from scribe.peep_adapter import Bridge, ChatEvent, PeepStore, utcnow_iso
 from scribe.ratter_adapter import RatterLog
-from . import arche_boot
+from .archee_adapter import ArcheeEngine
 from .curator_file import CuratorFile, file_ratter_log, hash_text
 from .derive import derive
 from .sherlock_adapter import SherlockCase
@@ -83,7 +83,11 @@ class ScribePipeline:
         self.ratter = RatterLog(self.data_dir / "ratter.jsonl")
         self.curator = CuratorFile(self.data_dir / "k-record.jsonl")
         self.sherlock = SherlockCase(self.data_dir / "sherlock-case.json")
-        self.loop, self.resume = arche_boot.boot(self.data_dir / "engines")
+        # The ONE boot: ARCHEE boots the engine loop under itself
+        # (Darren's ruling 2026-11-05 — one boot path, never two).
+        self.archee = ArcheeEngine(self.data_dir / "engines")
+        self.loop = self.archee.loop
+        self.resume = self.archee.resume
         self.bridge = Bridge(on_event=self.observe)
         # The bridge serves on its own threads; one observation at a
         # time through the whole loop keeps the three records in step.
@@ -265,5 +269,5 @@ class ScribePipeline:
 
     def shutdown(self, reason: str = "clean shutdown") -> None:
         """Exit-append, then close the PEEP store."""
-        arche_boot.shutdown(self.loop, reason=reason)
+        self.archee.shutdown(reason=reason)
         self.peep.close()
