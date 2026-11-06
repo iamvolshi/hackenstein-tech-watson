@@ -197,8 +197,14 @@ one merged thing. Each seam is a visible boundary, not a hidden one:
 
 ## Open decisions for Darren
 
-Listed as questions. Not answered here. A build must not start past
-any of these without his ruling:
+Listed as questions. Ruled by Darren on 2026-11-06, one by one —
+see "Decisions ruled" below. A build must not start past any of
+these without his ruling. Two sub-parts were NOT settled in his
+answers and stay open: (1) whether the new page replaces, sits
+beside, or retires `demo/chat.html`; (6) exactly what the ROSIE
+approval screen must display (exact command, working directory,
+timeout, etc.) — his ruling on 6 was about ROSIE's scope instead,
+recorded below.
 
 1. Where does the interface live — a local page in the browser, a
    desktop window, or something else? And does it replace
@@ -234,6 +240,86 @@ any of these without his ruling:
 11. Does the interface need to show more than today — earlier days,
     search across days, or a whole life file — or is today plus one
     click into the record enough for the first build?
+
+## Decisions ruled — 2026-11-06
+
+Darren ruled all 11, one by one, in his own words. These are the
+rulings the build must follow. Nothing here is the assistant's
+choice.
+
+1. **Local browser page. Desktop is for Rust only.** All the
+   Python stuff has gotta be browser. Scribe Phase 8 is a local
+   browser page. No desktop window for Scribe — that is N-10T's
+   shape later, not this one. (Sub-part still open: replace, sit
+   beside, or retire `demo/chat.html`.)
+2. **One conversation, with the machine.** Adjust the machine in
+   one chat. Scribe watches LinkedIn and WhatsApp, it does not
+   embed in them, it does not become the place to reply in them.
+   People keep using what they are used to using. All they add
+   is Scribe; you put up Scribe and it just pays attention to
+   your day.
+3. **ARCHE cartridge persona, show which one.** The reply comes
+   as an ARCHE cartridge persona, and the interface shows which
+   cartridge is running. Start with a default Scribe persona.
+   Let people try out Brunel, Caveman, and Psyrene (Darren said
+   "Cyrene" — Psyrene, P-S-Y-R-E-N-E, expressive emotional
+   companion, still in development / not built out as of Oct 20),
+   and eventually let them build their own version. The same
+   record underneath, the user's info carries across personas —
+   knowledge belongs to the user's record, never to the persona.
+4. **No pop-ups. Observing moves into the Scribe page,
+   demure.** Pop-ups are fucking annoying, the last thing we want
+   is to put something else on the screen. The on/off switch
+   lives quietly in the page itself, where you are already
+   talking. No popup jumping up.
+5. **You do NOT wait on Sherlock.** You requisition a task for
+   Sherlock, then go about your business, you don't know when
+   Sherlock's going to get back to you. That's Sherlock's entire
+   character. He brings the story when it is ready, Watson tells
+   it.
+6. **ROSIE is single-user, fenced in, PowerShell is the point.**
+   NOT enterprise — built for whoever's using the computer at
+   the time. ROSIE is the bridge between the browser and the
+   local machine. When setting ROSIE up you define her work
+   environment: she has to have a dedicated folder to work out
+   of, she can only write to that particular folder/directory,
+   NOT the entire computer. And she needs to be able to run
+   PowerShell — you want her running PowerShell commands from
+   the local machine.
+7. **Keep them as sockets, pick the model later.** ELLE's
+   CognitiveProvider / WATSON's LlmAnalyzer stay wired sockets
+   in the first build. No model provider picked before the
+   build. Plug a model in later, when Darren is ready to choose
+   one.
+8. **Rebind Sherlock to KIDs BEFORE the build.** Proper seam,
+   KIDs resolved dynamically at runtime, never hard-coded.
+   Darren: "You know goddamn well I don't hard code in shit
+   like that." First build is already on KIDs, correct from the
+   start.
+9. **Build alongside, Chrome run when ready.** The literal
+   Chrome run in Darren's own browser is NOT a gate for the
+   Phase 8 build. The build does not wait on it; he does the
+   Chrome run when he is ready.
+10. **Close the day both ways — button and command.**
+    `close_day()` gets a button in the interface AND a typed
+    command. Either way closes it.
+11. **More than today — scroll back through what you did.**
+    Earlier days and search in the interface.
+
+### Later ideas — NOT for this build
+
+Parked by Darren, Nov 6. Do not build these in Phase 8.
+
+- **Animated folders, Apple-dock style.** Windows left side is
+  all static. Roll the mouse down and a folder enlarges a
+  little, move past it and it shrinks back, hover the next one
+  and it pops up, and so on — give it some animation.
+- **The Big Wheel for dates.** Navigate with the scroll wheel,
+  vertical, scrolling through the dates, rotating like the Bob
+  Barker / Price Is Right Big Wheel — the giant thing they pull
+  and it spins and lands on numbers, closest to a dollar wins.
+  Then you highlight the day you want, you click it, and boom
+  — that folder view pops up on screen.
 
 ## What a build would need to prove, as gates
 
