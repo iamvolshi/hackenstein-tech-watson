@@ -34,12 +34,14 @@ Honest status (2026-11-05):
   chain per store.rs, append-only JSONL, fail closed, verify on
   boot. Not the Rust kernel (no Postgres, one global chain per
   file, k_end never closed) — the deviations are labelled there.
-- ERIE: REAL MINIMAL PORT (see erie.py) — deterministic retrieval
-  over the durable K-record, with provenance, explicit
-  cannot-answer. Not the full volshi-ai/ERIE engine.
-- ELLE: REAL MINIMAL PORT (see elle.py) — derive() implemented
-  with deterministic rules; lessons appended, labelled derived.
-  The CognitiveProvider judgment step is a socket, not wired.
+- ERIE: REAL ENGINE via adapter (see erie.py) — deterministic
+  retrieval over the durable K-record, with provenance, explicit
+  cannot-answer. The adapter implements the real volshi-ai/ERIE
+  engine's RetrievalAdapter (vendored in erie/ since v0.4).
+- ELLE: REAL ENGINE via adapter (see elle.py) — derive() drives
+  the real volshi-ai/ELLE SlowPathCoordinator; lessons appended,
+  labelled derived. The CognitiveProvider judgment step is a
+  socket, not wired.
 - The model call itself is still a model (Meta Spark Contributor).
   The engines direct, stamp, register, retrieve and record around
   it — they are not the model, and the model is not them.
