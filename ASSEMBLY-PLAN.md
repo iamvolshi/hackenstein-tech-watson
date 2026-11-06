@@ -1,7 +1,53 @@
-# Scribe Assembly Plan — v1.0
+# Scribe Assembly Plan — v1.1
 
-**Ordered by Darren, 2026-11-05. Status: in progress.**
+**Ordered by Darren, 2026-11-05. Revised 2026-11-06, in the "Plan a serious project" thread.**
+**Status: Phases 1–7 green on main (`021ca73`). Phase 8 design initiated 2026-11-06.**
 **Rule above all: keep it all modular.**
+
+## Revision v1.1 — what changed, and what this plan is NOT
+
+- **Scribe is the Python assembly.** We are in Scribe, assembling all of Darren's
+  working Python engines. That is this project, in this thread, in this folder.
+- **N-10T / "entity" is NOT this project.** N-10T is a separate project, a
+  separate repo (`iamvolshi/n-10t`), where the Rust machinery is being built —
+  TEMPE first, then KATIE, ERIE, and the rest, one by one. Side chats about
+  N-10T / entity are side chats; they do not move Scribe's plan, and Scribe
+  does not wait on Rust. The Python engines are used now, while Rust is
+  built out; Rust versions swap in later as a module swap, not a redesign.
+- **Goal, in Darren's words, plainly (Nov 4–6):** assemble all of the things
+  built over the last nine months and snap them together — not just the
+  engines, but the apps too: Sherlock, Watson, Curator, TEMPE, PEEP, RATR,
+  everything. The shape is a cognitive OS: for the PC, just a layer;
+  eventually, a full boot OS for embodied (actual androids, not Android
+  phones). Product name on the box is N-10T, spoken "entity" — that name
+  belongs to the N-10T project, not to Scribe.
+- **Different jobs, different engines (Darren, Nov 6).** Nothing blurred,
+  nothing merged. Each piece stays its own module, integrated through
+  ports/seams. Curator files forward, Sherlock digs backward — a pair with
+  a seam, not a merge.
+- **Curator (Darren, Nov 6):** the real-time cataloger, curating as it
+  happens, chapter by chapter.
+- **Sherlock (Darren, Nov 6):** the deep researcher, after the fact. He
+  assembles the bounds by which retrieval needs to cohere to comply — he
+  takes a simple query and makes it exhaustive. An enterprise problem
+  going back 15–20 years through data takes time to assemble the correct
+  story. He consumes ERIE to do it. Once he finds that story he delivers
+  it to Watson.
+- **Watson (Darren, Oct 26 + Nov 6):** takes Sherlock's verified
+  information and creates human-readable prose from it. Machine gets
+  Sherlock alone, clinical. Human gets Sherlock → Watson.
+- **PEEP + RATR (Darren, Nov 4):** the bridge between ARCHE and the
+  browser. PEEP sees what's going on in a chat with a model like Muse
+  or GPT; RATR keeps the independent record. PEEP looks into the
+  browser — what is typed into the boxes lives in the browser, and the
+  reply comes back on the event bus — not scraping, not automated
+  copying from servers.
+- **Sherlock KID seam, still open:** Sherlock currently uses ERIE
+  evidence ids, not KIDs — it needs a rebind to the K-record before it
+  plugs cleanly into the KATIE machine. Curator already reads the
+  K-record directly. Do not invent this as done.
+- No KT neuron mechanism, no KTN-LLM, no trifecta-loop / monitoring-layer
+  mechanism is in this plan. Those are dark / stealth (Oct 24 order).
 
 ## Goal
 
@@ -116,8 +162,25 @@ nothing entered manually.
 ### Phase 8 — One interface
 
 The single place Darren sits down and talks to the whole machine.
-Design only, no build, until Darren orders it. Out of scope until
-Phases 1–7 are green.
+Design only, no build, until Darren orders it. Phases 1–7 are green
+(main `021ca73`, Phase 7 suite 103 passed, 0 failed), so Phase 8
+design is now initiated (2026-11-06, Darren: "revise it and then
+initiate" — Scribe, not N-10T).
+
+Design scope, Phase 8:
+- One place, one conversation: Darren talks, the whole machine answers
+  through that one place. No separate terminals / services to run.
+- It shows the record, not just the reply: the K-record underneath,
+  what was believed, when, and why, one click away.
+- Curator's chapters / day summaries are filed forward and readable
+  here; Sherlock's investigations are dug backward, through ERIE, and
+  told here by Watson — different jobs, different engines, same screen.
+- Hands (ROSIE) only move with approval, and the approval is visible
+  here before anything moves.
+- Design only: a written design doc on a branch, `docs/assembly-phase-8-interface-design.md`,
+  with what the interface does, what it never does, and the decision
+  gates for a build. No code, no build, no push to main, until Darren
+  orders the build.
 
 ## What is NOT in scope
 
