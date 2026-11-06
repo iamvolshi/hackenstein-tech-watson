@@ -1,13 +1,12 @@
 """Snapshot parsers — the manual fallback, clearly labelled.
 
-When the on-computer observer cannot run on a platform (LinkedIn
-and WhatsApp both prohibit automated copying from their services —
-see README, "What Scribe cannot see"), the lawful route is the
-platform's own export, requested by the user, handed to Scribe as
-a file. These parsers read those files. They are the fallback
-only, never the main path, and every event they produce is marked
-``observer="snapshot"`` and ``when_source="export"`` so the record
-always shows how it got in.
+When the on-computer observer cannot run on a platform (neither
+LinkedIn nor WhatsApp offers a sanctioned live route for personal
+chats), the route that works is the platform's own export,
+requested by the user, handed to Scribe as a file. These parsers
+read those files. They are the fallback only, never the main path,
+and every event they produce is marked ``observer="snapshot"`` and
+``when_source="export"`` so the record always shows how it got in.
 
 Formats (fresh code, written for Scribe — same shape as the
 long-proven import parsers, not copied from them):

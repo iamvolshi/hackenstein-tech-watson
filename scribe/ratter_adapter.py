@@ -148,6 +148,7 @@ class RatterEntry:
     observer: str
     prev_hash: str
     hash: str
+    capture: str = "dom"  # "typed" | "bus" | "dom"; pre-capture entries are "dom"
     envelope: dict = field(default_factory=dict, repr=False)
 
     def to_dict(self) -> dict:
@@ -162,6 +163,7 @@ class RatterEntry:
             "text": self.text,
             "kind": self.kind,
             "observer": self.observer,
+            "capture": self.capture,
             "prev_hash": self.prev_hash,
             "hash": self.hash,
         }
@@ -182,6 +184,7 @@ class RatterEntry:
             observer=payload.get("observer", ""),
             prev_hash=integrity.get("previous_chain_hash", ""),
             hash=integrity.get("chain_hash", ""),
+            capture=payload.get("capture", "dom"),
             envelope=envelope,
         )
 

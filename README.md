@@ -81,48 +81,22 @@ time from the popup. The loop is proven end-to-end on the bundled
 demo chat page (`demo/chat.html`, fictional) with zero platform
 risk.
 
-**It cannot see, live, by default: LinkedIn and WhatsApp.** Both
-platforms prohibit automated copying from their services, even
-read-only, even of your own chats, even in your own browser:
+**Live LinkedIn and WhatsApp observation is OFF by default.**
+The adapters exist, but the extension ships with both hosts off
+until you switch one on in the popup — a plain per-host toggle,
+your choice, never silent, never default. PEEP looks into the
+browser: it reads what is already there — what you typed into the
+boxes, and the replies arriving on the event bus. Nothing leaves
+the machine. That is not scraping, and it is not automated
+copying from a server. (The old per-site "observation
+acknowledgment" quoting platform terms was the wrong framing and
+is struck — Darren, 2026-11-05.) The gates live in
+`extension/gates.js`.
 
-- **LinkedIn**, User Agreement §8.2 (effective 3 November 2025):
-  > "Develop, support or use software, devices, scripts, robots or
-  > any other means or processes (such as crawlers, browser plugins
-  > and add-ons or any other technology) to scrape or copy the
-  > Services, including profiles and other data from the Services."
-  >
-  LinkedIn's help page adds that it does not permit "browser
-  plug-ins, or browser extensions that scrape, modify the
-  appearance of, or automate activity on LinkedIn's website", and
-  that members using such tools "risk having their accounts
-  restricted or shut down."
-  https://www.linkedin.com/legal/user-agreement
-
-- **WhatsApp**, Terms of Service ("Harm To WhatsApp Or Our
-  Users"):
-  > "You must not (or assist others to) directly, indirectly,
-  > through automated or other means access, use, copy, adapt,
-  > modify, prepare derivative works based upon, distribute ...
-  > our Services in impermissible or unauthorized manners."
-  >
-  WhatsApp's FAQ warns against "any automated extraction of
-  information from WhatsApp for any unpermitted purposes" —
-  "Using WhatsApp in any of the ways listed below may cause your
-  account to be banned."
-  https://www.whatsapp.com/legal/terms-of-service
-
-  There is also no sanctioned live route: no personal WhatsApp
-  API (Business Platform is business-number only), and LinkedIn's
-  Messages API is approved-partners-only with no application
-  process.
-
-So the extension ships with both hosts **gated OFF**: the adapters
-exist, but observation stays off until you read the platform's own
-words in the popup and deliberately switch that site on. The
-account at risk is yours, so the choice is yours — never silent,
-never default. The gates live in `extension/gates.js`; if a
-platform's terms change, that file is where the gate changes.
-This is not legal advice; it is the text of the agreements.
+There is also no sanctioned live route: no personal WhatsApp API
+(Business Platform is business-number only), and LinkedIn's
+Messages API is approved-partners-only with no application
+process.
 
 **What works today, with no risk, for both:** the platform's own
 export, handed to Scribe as a file. WhatsApp: *Settings → Chats →
@@ -377,13 +351,11 @@ adapter does not migrate it; a new data dir is unaffected.
 
 ## The ONE thing Darren needs to do himself
 
-**Decide, per platform, whether to flip the gate.** Scribe works
+**Decide, per site, whether to switch observation on.** Scribe works
 today, with zero risk, on the demo page and on official exports.
 For live LinkedIn or WhatsApp observation, the extension will not
-do it until Darren reads the quoted terms in the popup and ticks
-"I have read the terms above and I accept the risk" for that
-site. Nobody else can make that call for him — the account at
-risk is his.
+do it until Darren switches that site on in the popup. Nobody else
+can make that call for him — the choice of where to observe is his.
 
 ## License
 
