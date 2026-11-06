@@ -59,11 +59,22 @@ class SherlockCase:
 
     def append(self, *, when: str, source: str, endpoint: str, sender: str,
                text: str, ratter_seq: int | None, event_id: str,
-               kinds: list[str] | None = None) -> dict | None:
+               kinds: list[str] | None = None, kid: str | None = None,
+               katie_event_id: str | None = None,
+               k_start: int | None = None, day: int | None = None,
+               tick: int | None = None) -> dict | None:
         """Add one observed chat event as canonical Sherlock evidence.
 
         Returns the evidence item, or None when this exact message is
         already in the case (dedupe by content hash).
+
+        The KID binding (``kid`` / ``katie_event_id`` / ``k_start`` /
+        ``day`` / ``tick``) is the live KATIE record for this turn,
+        passed in by the caller at runtime — see
+        ``scribe.kid_seam``. It is stored alongside the legacy
+        ``id`` (the observer's event id), never instead of it, and
+        never hard-coded: a caller that has no binding passes none,
+        and the item stays unbound until ``reconcile_case`` binds it.
         """
         bundle = self.read_all()
         case_id = _case_id(endpoint)
@@ -91,6 +102,11 @@ class SherlockCase:
             "text": text,
             "hash": text_hash,
             "ratter_seq": ratter_seq,
+            "kid": kid,
+            "katie_event_id": katie_event_id,
+            "k_start": k_start,
+            "day": day,
+            "tick": tick,
         }
         case["sources"].append(
             {"id": event_id, "fileName": endpoint, "caseId": case_id,

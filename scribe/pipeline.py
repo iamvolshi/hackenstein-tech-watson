@@ -134,6 +134,10 @@ class ScribePipeline:
             # SHERLOCK investigates: the observation joins the case
             # bundle for its chat, with the derived kinds attached,
             # and the case's open questions are recomputed.
+            # KID rebind (Phase 8, Darren's ruling — proper seam,
+            # never hard-coded): the KATIE record the loop just
+            # wrote for this turn (ctx.record) is the binding, passed
+            # in at runtime from the live record.
             self.sherlock.append(
                 when=event.when,
                 source=event.source,
@@ -143,6 +147,11 @@ class ScribePipeline:
                 ratter_seq=ratter_entry.seq,
                 event_id=event.event_id,
                 kinds=reading["kinds"],
+                kid=ctx.record.kid,
+                katie_event_id=ctx.record.event_id,
+                k_start=ctx.record.k_start,
+                day=ctx.record.day,
+                tick=ctx.record.tick,
             )
             self.sherlock.open_questions(event.endpoint)
         # ELLE derives lessons from the pool. Scribe never replies —
@@ -235,6 +244,20 @@ class ScribePipeline:
             filed += 1
         return {"parsed": len(parsed["messages"]), "skipped": parsed["skipped"],
                 "filed": filed}
+
+    def reconcile_sherlock(self) -> dict:
+        """Bind legacy Sherlock evidence to the K-record, at runtime.
+
+        Bundles written before the KID seam carry no KID. This
+        re-reads the live K-record and matches each unbound item
+        by exact text, channel and sender — see
+        ``scribe.kid_seam.reconcile_case``. Nothing is invented:
+        an item that matches nothing stays unbound.
+        """
+        from .kid_seam import reconcile_case
+
+        with self._lock:
+            return reconcile_case(self.sherlock, self.loop.katie)
 
     # -- re-filing from RATTER (the Curator consumer path) -------------
 
