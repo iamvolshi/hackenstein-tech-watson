@@ -17,6 +17,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from .interface import ENDPOINT
+
 _PAGE = Path(__file__).resolve().parent / "interface_page.html"
 
 
@@ -124,7 +126,7 @@ def _handler_for(interface):
                     if not body.get("query"):
                         raise ValueError("requisition needs 'query'")
                     self._send(200, interface.requisition(
-                        body["query"], body.get("endpoint", interface.ENDPOINT)))
+                        body["query"], body.get("endpoint") or ENDPOINT))
                 elif parsed.path == "/api/sherlock/deliver":
                     if not body.get("task_id"):
                         raise ValueError("deliver needs 'task_id'")

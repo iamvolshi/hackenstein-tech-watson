@@ -385,10 +385,13 @@ def test_http_server_loopback_only(tmp_path):
         code, body = get("/api/days")
         assert code == 200
         assert body["days"] == [_today()]
-        # No page yet: 404 with a plain message, never a fake page.
-        with pytest.raises(urllib.error.HTTPError) as exc:
-            urllib.request.urlopen(base + "/")
-        assert exc.value.code == 404
+        # The page now exists: GET / serves it (it used to 404 with
+        # "no page yet" before the page builder delivered it).
+        with urllib.request.urlopen(base + "/") as resp:
+            assert resp.status == 200
+            page = resp.read().decode("utf-8")
+        assert "Scribe" in page
+        assert "Sherlock" in page
         # Unknown route: 404. Bad input: 400.
         with pytest.raises(urllib.error.HTTPError) as exc:
             urllib.request.urlopen(base + "/api/nope")
