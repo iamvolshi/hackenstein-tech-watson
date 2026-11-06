@@ -42,39 +42,46 @@ def _today() -> str:
 def test_persona_plate_live_engine(tmp_path):
     iface = ScribeInterface(tmp_path / "data")
     rows = {row["id"]: row for row in iface.plate()}
+    assert [row["id"] for row in iface.plate()] == [
+        "scribe", "brunel", "build_your_own"]
     assert rows["scribe"]["status"] == "available"
     assert rows["scribe"]["cartridge"] == "brunel"
     assert rows["brunel"]["status"] == "available"
     assert rows["brunel"]["cartridge"] == "brunel"
-    assert rows["caveman"]["status"] == "not_available"
-    assert rows["caveman"]["cartridge"] is None
-    assert "not registered" in rows["caveman"]["reason"]
-    assert rows["psyrene"]["status"] == "in_development"
-    assert "still in development" in rows["psyrene"]["reason"]
+    assert rows["brunel"]["name"] == "Brunel"
+    # No cartridge file, no row at all — caveman and psyrene
+    # are not on the plate, not even as "not available" seats.
+    assert "caveman" not in rows
+    assert "psyrene" not in rows
     assert rows["build_your_own"]["status"] == "coming_later"
     assert rows["build_your_own"]["cartridge"] is None
 
 
 def test_persona_plate_reads_availability_at_runtime():
-    # Brunel registered -> available; nothing registered -> not available.
+    # Brunel registered -> scribe + brunel available.
     available = {r["id"]: r for r in plate(_StubEngine(("brunel",)))}
     assert available["scribe"]["status"] == "available"
     assert available["brunel"]["status"] == "available"
+    # Nothing registered -> only the build-your-own socket.
+    # Scribe goes with brunel: no cartridge, no default voice.
     bare = {r["id"]: r for r in plate(_StubEngine(()))}
-    assert bare["scribe"]["status"] == "not_available"
-    assert bare["brunel"]["status"] == "not_available"
-    # Caveman never flips to available on a stale table — it has no
-    # cartridge id to check, so it stays not_available either way.
-    assert bare["caveman"]["status"] == "not_available"
+    assert set(bare) == {"build_your_own"}
+    # A cartridge nobody hard-coded shows up by name from the
+    # registry, and scribe stays off the plate without brunel.
+    other = {r["id"]: r for r in plate(_StubEngine(("testy",)))}
+    assert set(other) == {"testy", "build_your_own"}
+    assert other["testy"]["status"] == "available"
+    assert other["testy"]["cartridge"] == "testy"
 
 
 def test_resolve_persona_refusals_are_plain():
     engine = _StubEngine(("brunel",))
     assert resolve_persona(engine, "scribe") == "brunel"
     assert resolve_persona(engine, "brunel") == "brunel"
-    with pytest.raises(ValueError, match="not_available|not registered|cannot answer"):
+    # No cartridge file -> unknown persona, plainly.
+    with pytest.raises(ValueError, match="unknown persona|no cartridge file"):
         resolve_persona(engine, "caveman")
-    with pytest.raises(ValueError, match="in development|cannot answer"):
+    with pytest.raises(ValueError, match="unknown persona|no cartridge file"):
         resolve_persona(engine, "psyrene")
     with pytest.raises(ValueError, match="cannot answer|coming_later|later"):
         resolve_persona(engine, "build_your_own")
@@ -86,7 +93,7 @@ def test_resolve_persona_refusals_are_plain():
 
 def test_talk_with_unavailable_persona_raises(tmp_path):
     iface = ScribeInterface(tmp_path / "data")
-    with pytest.raises(ValueError, match="cannot answer"):
+    with pytest.raises(ValueError, match="unknown persona|no cartridge file"):
         iface.talk("hello", persona="caveman")
 
 
@@ -348,7 +355,7 @@ def test_status_shape(tmp_path):
     assert state["bridge"] == "loopback only"
     assert state["observing"] is False
     assert state["persona"] == "scribe"
-    assert len(state["personas"]) == 5
+    assert len(state["personas"]) == 3
     assert state["sockets"]["sockets"] == "empty"
     assert state["sherlock_tasks"] == {"total": 0, "requisitioned": 0,
                                        "delivered": 0}

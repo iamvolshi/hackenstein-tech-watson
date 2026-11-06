@@ -16,8 +16,12 @@ loop boot left anywhere in the live path.
 
 What the boot does, in order:
 
-1. ``ARCHEngine().boot()`` — cartridge registry, session store.
-   It touches no engine: no TEMPE, no KATIE, no ERIE, no ELLE.
+1. ``ARCHEngine(cartridge_manifest_path=...).boot()`` — the
+   cartridge registry is loaded from the manifest in
+   ``cartridges/cartridges.json`` at the repo root, session
+   store. It touches no engine: no TEMPE, no KATIE, no ERIE,
+   no ELLE. A missing or malformed manifest fails the boot
+   plainly; nothing is invented to cover it.
 2. ``EngineLoop.boot()`` on the data dir — births or reloads the
    kernel KID, verifies the K-record chain, reads the record back.
    A tampered chain raises ``KatieError`` and the constructor
@@ -81,6 +85,7 @@ from backend.arche.providers.base import BaseProvider, ProviderRequest  # noqa: 
 from backend.arche.providers.mock_provider import MockProvider  # noqa: E402
 
 from .engines import EngineContext, EngineLoop, ResumeInfo  # noqa: E402
+from .personas import DEFAULT_CARTRIDGE_ID  # noqa: E402
 from .engines.tempe import absolute_day  # noqa: E402
 
 __all__ = ["ArcheeEngine", "ResumeInfo"]
@@ -123,8 +128,25 @@ class ArcheeEngine:
     lessons log live exactly where they always did.
     """
 
-    def __init__(self, data_dir: str | Path | None = None) -> None:
-        self._engine = ARCHEngine()
+    def __init__(
+        self,
+        data_dir: str | Path | None = None,
+        cartridge_manifest_path: str | Path | None = None,
+    ) -> None:
+        # Cartridges come from the folder, not from code: the
+        # manifest at <repo root>/cartridges/cartridges.json is
+        # passed to ARCHEE, which loads it into its own registry
+        # at boot. The path is resolved from this module's file
+        # location, never from the caller's working directory —
+        # starting Scribe from anywhere boots the same plate.
+        # A missing or malformed manifest raises
+        # CartridgeManifestError out of boot(): the engine stays
+        # unbooted, and Scribe never falls back to inventing
+        # cartridges to cover a bad file.
+        if cartridge_manifest_path is None:
+            cartridge_manifest_path = _ROOT / "cartridges" / "cartridges.json"
+        self._manifest_path = Path(cartridge_manifest_path)
+        self._engine = ARCHEngine(cartridge_manifest_path=self._manifest_path)
         self._status = self._engine.boot()
         if not self._status.booted:
             raise RuntimeError(f"ARCHEngine failed to boot: {self._status!r}")
@@ -183,21 +205,45 @@ class ArcheeEngine:
         """Lessons ELLE newly derived on the most recent turn."""
         return list(self._last_lessons)
 
+    @property
+    def manifest_path(self) -> Path:
+        """The cartridge manifest this boot read from."""
+        return self._manifest_path
+
     def cartridges(self) -> tuple[str, ...]:
-        """Cartridge ids the engine registry knows (default: brunel)."""
+        """Cartridge ids the engine registry knows (from the manifest)."""
         return tuple(self._engine.available_cartridges())
 
+    def cartridge_names(self) -> dict[str, str]:
+        """Display name per cartridge id, read from the live registry."""
+        names: dict[str, str] = {}
+        for cartridge_id in self.cartridges():
+            descriptor = self._engine.select_cartridge(cartridge_id)
+            names[cartridge_id] = descriptor.name or cartridge_id
+        return names
+
     def new_session(
-        self, cartridge_id: str = "brunel", metadata: dict[str, Any] | None = None
+        self, cartridge_id: str | None = None, metadata: dict[str, Any] | None = None
     ) -> str:
         """Open a session on a cartridge. Returns the session id.
 
-        The session is stamped at creation with the loop's identity
-        (``scribe_kid``, ``scribe_boot_day``) when a loop is booted —
-        ARCHEE's own metadata seam, set here because ARCHEE
-        copy-protects metadata read-only after creation. Caller
-        metadata is kept; the ``scribe_*`` keys are Scribe's own.
+        No cartridge given means the default voice's cartridge
+        (``personas.DEFAULT_CARTRIDGE_ID``) — and only when it
+        is actually registered in the live registry, else a
+        plain refusal. The session is stamped at creation with
+        the loop's identity (``scribe_kid``, ``scribe_boot_day``)
+        when a loop is booted — ARCHEE's own metadata seam, set
+        here because ARCHEE copy-protects metadata read-only
+        after creation. Caller metadata is kept; the
+        ``scribe_*`` keys are Scribe's own.
         """
+        if cartridge_id is None:
+            cartridge_id = DEFAULT_CARTRIDGE_ID
+        if cartridge_id not in self.cartridges():
+            raise ValueError(
+                f"cartridge {cartridge_id!r} is not registered in ARCHEE "
+                "right now — it is not in the cartridges folder."
+            )
         merged: dict[str, Any] = dict(metadata or {})
         if self._resume is not None:
             merged["scribe_kid"] = self._resume.kid

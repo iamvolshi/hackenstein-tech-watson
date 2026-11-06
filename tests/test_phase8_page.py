@@ -267,10 +267,10 @@ def test_rosie_request_without_environment_refuses_over_http(server):
 
 
 # ------------------------------------------------------------------
-# Status: sockets empty, caveman not_available
+# Status: sockets empty, plate from the cartridges folder
 # ------------------------------------------------------------------
 
-def test_status_sockets_empty_and_caveman_not_available(server):
+def test_status_sockets_empty_and_plate_from_folder(server):
     code, state = server.get_json("/api/status")
     assert code == 200
     assert state["bridge"] == "loopback only"
@@ -278,12 +278,15 @@ def test_status_sockets_empty_and_caveman_not_available(server):
     assert state["sockets"]["elle_provider"] is None
     assert state["sockets"]["watson_provider"] is None
     rows = {row["id"]: row for row in state["personas"]}
-    assert rows["caveman"]["status"] == "not_available"
-    assert rows["caveman"]["cartridge"] is None
-    assert "not registered" in rows["caveman"]["reason"]
-    assert rows["psyrene"]["status"] == "in_development"
+    # Only what the cartridges folder offers: scribe through
+    # brunel, brunel itself, and the build-your-own socket.
+    assert set(rows) == {"scribe", "brunel", "build_your_own"}
     assert rows["build_your_own"]["status"] == "coming_later"
     assert rows["scribe"]["status"] == "available"
+    # No cartridge file, no row — caveman and psyrene are
+    # not on the plate at all.
+    assert "caveman" not in rows
+    assert "psyrene" not in rows
 
 
 # ------------------------------------------------------------------
