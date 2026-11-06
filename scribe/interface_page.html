@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scribe — one conversation</title>
+<style>
+body { font-family: sans-serif; margin: 0; padding: 12px; background: #f4f2ee; color: #222; }
+header, section { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+#status-line { font-size: 13px; color: #444; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+#messages { min-height: 180px; max-height: 320px; overflow-y: auto; border: 1px solid #ddd; padding: 8px; margin-bottom: 8px; }
+.msg { margin-bottom: 10px; }
+.msg .who { font-weight: bold; }
+.msg .reply { margin: 2px 0; }
+.msg .cannot { color: #8a1f1f; font-weight: bold; }
+.msg .record-link { font-size: 13px; color: #0645ad; cursor: pointer; text-decoration: underline; }
+.msg .record { font-size: 13px; background: #f8f8f0; border: 1px solid #ddd; padding: 6px; margin-top: 4px; }
+.tag { font-size: 11px; font-weight: bold; padding: 1px 5px; border-radius: 3px; background: #e8e8e8; }
+.tag.fact { background: #d6ead6; }
+.tag.derived { background: #f5e6b8; }
+.tag.judgment { background: #e3d1f2; }
+#composer { width: 78%; padding: 6px; }
+button { padding: 6px 10px; cursor: pointer; }
+.persona { border: 1px solid #ddd; padding: 6px; margin-bottom: 6px; cursor: pointer; }
+.persona.selected { border-color: #222; background: #f0f0ff; }
+.persona.unavailable { color: #555; cursor: default; }
+.persona .reason { font-size: 13px; }
+label.switch { display: block; margin: 4px 0; }
+#notice { color: #8a1f1f; min-height: 1em; }
+input[type=text], input[type=number] { padding: 5px; width: 90%; margin: 3px 0; }
+.task { border: 1px solid #ddd; padding: 6px; margin-bottom: 6px; }
+.task .bounds { font-size: 13px; color: #444; }
+.telling { background: #f8f0ff; border: 1px solid #cbb; padding: 6px; margin-top: 6px; }
+.clinical { background: #f0f0f0; border: 1px solid #bbb; padding: 6px; margin-top: 6px; font-size: 13px; }
+.approval-card { border: 2px solid #8a6d00; background: #fff8dc; padding: 8px; margin-top: 6px; }
+.day-item { cursor: pointer; color: #0645ad; text-decoration: underline; }
+ul { margin: 4px 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scribe — one conversation</h1>
+  <div id="status-line">Loading status…</div>
+  <div id="notice" role="status"></div>
+</header>
+
+<div class="grid">
+  <section id="conversation" aria-label="Conversation">
+    <h2>Conversation</h2>
+    <p>One conversation with the whole machine. Every reply is a turn already filed in the K-record.</p>
+    <div id="messages"></div>
+    <input id="composer" type="text" placeholder="Talk to the machine…" aria-label="Message">
+    <button id="send-btn" type="button">Send</button>
+    <p>Type <code>/close-day</code> or <code>close the day</code> to close the day, or use the button below.</p>
+  </section>
+
+  <div>
+    <section id="persona-plate" aria-label="Persona plate">
+      <h2>Persona plate</h2>
+      <p>Every reply comes as an ARCHE cartridge persona. The same record sits underneath — knowledge belongs to your record, never to the persona.</p>
+      <div id="personas">Loading personas…</div>
+      <div id="persona-note"></div>
+    </section>
+
+    <section id="observing" aria-label="Observing">
+      <h2>Observing — quiet, in this page</h2>
+      <p>PEEP looks into the browser: what is typed into the boxes, and the reply coming back on the event bus. No popup. Observing is read-only — it never clicks, types, or sends.</p>
+      <label class="switch"><input id="observing-on" type="checkbox"> Observing on</label>
+      <label class="switch"><input class="host" type="checkbox" value="web.whatsapp.com"> web.whatsapp.com</label>
+      <label class="switch"><input class="host" type="checkbox" value="www.linkedin.com"> www.linkedin.com</label>
+      <div id="bridge-status">Bridge: unknown</div>
+    </section>
+
+    <section id="close-day" aria-label="Close the day">
+      <h2>Close the day</h2>
+      <p>Closes today into a day summary. Same close as the typed command.</p>
+      <button id="close-day-btn" type="button">Close the day</button>
+      <div id="close-day-result"></div>
+    </section>
+  </div>
+</div>
+
+<div class="grid3">
+  <section id="curator" aria-label="Curator">
+    <h2>Curator — filing forward</h2>
+    <p>Today's chapters and day summary, as they are filed. Earlier days and search below.</p>
+    <div id="curator-today">Loading…</div>
+    <h3>Days</h3>
+    <ul id="days-list"></ul>
+    <h3>Search</h3>
+    <input id="search-box" type="text" placeholder="Search the filed record…" aria-label="Search">
+    <button id="search-btn" type="button">Search</button>
+    <div id="search-results"></div>
+  </section>
+
+  <section id="sherlock" aria-label="Sherlock">
+    <h2>Sherlock — digging backward</h2>
+    <p>Requisition an investigation, then go about your business. Sherlock brings the story when it is ready; Watson tells it. You never wait on Sherlock.</p>
+    <input id="sherlock-query" type="text" placeholder="What should Sherlock dig into?" aria-label="Investigation query">
+    <input id="sherlock-endpoint" type="text" value="Scribe — one conversation" aria-label="Endpoint">
+    <button id="sherlock-btn" type="button">Requisition</button>
+    <div id="sherlock-tasks">No tasks yet.</div>
+  </section>
+
+  <section id="rosie" aria-label="ROSIE hands">
+    <h2>ROSIE hands</h2>
+    <p>ROSIE works out of one folder only — never the whole computer. She runs PowerShell. Nothing runs without approval. The queue is the only way a hand moves; this page never runs a command.</p>
+    <h3>Work environment</h3>
+    <input id="rosie-workspace" type="text" placeholder="/path/to/rosie/workspace" aria-label="Workspace path">
+    <button id="rosie-env-btn" type="button">Set environment</button>
+    <div id="rosie-env"></div>
+    <h3>Ask for a hand</h3>
+    <input id="rosie-cmd" type="text" placeholder="Exact command, e.g. Get-ChildItem" aria-label="Command">
+    <input id="rosie-cwd" type="text" placeholder="Working directory (default: the workspace)" aria-label="Working directory">
+    <label>Timeout (seconds) — default display: 120
+      <input id="rosie-timeout" type="number" value="120" min="1" aria-label="Timeout in seconds">
+    </label>
+    <button id="rosie-request-btn" type="button">Request hand</button>
+    <div id="rosie-approval"></div>
+    <div id="rosie-result"></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+var currentPersona = "scribe";
+var personas = [];
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+  });
+}
+function notice(msg) { document.getElementById("notice").textContent = msg || ""; }
+function api(path, opts) {
+  return fetch(path, opts).then(function (r) {
+    return r.json().then(function (body) {
+      if (!r.ok) { throw new Error(body && body.error ? body.error : ("request failed: " + r.status)); }
+      return body;
+    });
+  });
+}
+function post(path, payload) {
+  return api(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+}
+
+function loadStatus() {
+  return api("/api/status").then(function (st) {
+    var kid = st.kid || "";
+    var shortKid = kid.length > 12 ? kid.slice(0, 12) + "…" : kid;
+    document.getElementById("status-line").textContent =
+      "KID " + shortKid + " · bridge: " + st.bridge + " (loopback only) · " +
+      "model sockets empty — ELLE: no provider picked, Watson: no provider picked · " +
+      "Sherlock tasks: " + st.sherlock_tasks.requisitioned + " requisitioned, " +
+      st.sherlock_tasks.delivered + " delivered";
+    document.getElementById("bridge-status").textContent =
+      "Bridge: " + st.bridge + " · observing: " + (st.observing ? "on" : "off");
+    document.getElementById("observing-on").checked = !!st.observing;
+    personas = st.personas || [];
+    renderPersonas();
+    if (st.rosie) {
+      document.getElementById("rosie-env").textContent =
+        "Environment: " + st.rosie.workspace + " · policy " + st.rosie.policy + " · shell " + st.rosie.shell;
+    }
+  }).catch(function (e) { notice("Status failed: " + e.message); });
+}
+
+function renderPersonas() {
+  var box = document.getElementById("personas");
+  box.innerHTML = "";
+  personas.forEach(function (p) {
+    var div = document.createElement("div");
+    div.className = "persona" + (p.id === currentPersona ? " selected" : "") +
+      (p.status !== "available" ? " unavailable" : "");
+    div.textContent = p.name + " — " + p.status;
+    var reason = document.createElement("div");
+    reason.className = "reason";
+    reason.textContent = p.reason || "";
+    div.appendChild(reason);
+    div.addEventListener("click", function () {
+      if (p.status !== "available") {
+        document.getElementById("persona-note").textContent =
+          p.name + " cannot answer yet: " + (p.reason || p.status);
+        return;
+      }
+      currentPersona = p.id;
+      document.getElementById("persona-note").textContent = "";
+      renderPersonas();
+    });
+    box.appendChild(div);
+  });
+}
+
+function addMessage(text, reply) {
+  var box = document.getElementById("messages");
+  var mine = document.createElement("div");
+  mine.className = "msg";
+  mine.innerHTML = "<div class='who'>Darren</div><div class='reply'></div>";
+  mine.querySelector(".reply").textContent = text;
+  box.appendChild(mine);
+  if (reply.closed_day) {
+    var done = document.createElement("div");
+    done.className = "msg";
+    done.innerHTML = "<div class='who'></div><div class='reply'></div>";
+    done.querySelector(".who").textContent = reply.persona + " (" + reply.cartridge + ")";
+    done.querySelector(".reply").textContent =
+      "Day closed: " + reply.closed_day.date + " — " + reply.closed_day.appended + " entries appended.";
+    box.appendChild(done);
+    loadDays();
+    return;
+  }
+  var wrap = document.createElement("div");
+  wrap.className = "msg";
+  var who = document.createElement("div");
+  who.className = "who";
+  who.textContent = reply.persona + " (" + reply.cartridge + ")";
+  wrap.appendChild(who);
+  if (reply.cannot_answer) {
+    var cant = document.createElement("div");
+    cant.className = "cannot";
+    cant.textContent = "cannot-answer — ERIE found nothing in the record for this, not a guess.";
+    wrap.appendChild(cant);
+  }
+  var body = document.createElement("div");
+  body.className = "reply";
+  body.textContent = reply.reply || "";
+  wrap.appendChild(body);
+  var link = document.createElement("span");
+  link.className = "record-link";
+  link.textContent = "record";
+  var rec = document.createElement("div");
+  rec.className = "record";
+  link.addEventListener("click", function () {
+    api("/api/record?event_id=" + encodeURIComponent(reply.katie_event_id)).then(function (r) {
+      rec.innerHTML = "";
+      var head = document.createElement("div");
+      head.innerHTML = "<span class='tag fact'>fact</span> K-record entry";
+      rec.appendChild(head);
+      [["KID", r.kid], ["event id", r.event_id], ["day", r.day], ["tick", r.tick],
+       ["trust", r.trust], ["Curator seq", r.curator_seq]].forEach(function (pair) {
+        var row = document.createElement("div");
+        row.textContent = pair[0] + ": " + pair[1];
+        rec.appendChild(row);
+      });
+      var derived = document.createElement("div");
+      derived.innerHTML = "Derived things are labelled <span class='tag derived'>derived</span>; " +
+        "a Watson telling is labelled <span class='tag judgment'>judgment</span>, never a fact.";
+      rec.appendChild(derived);
+    }).catch(function (e) { rec.textContent = "Record lookup failed: " + e.message; });
+  });
+  wrap.appendChild(link);
+  wrap.appendChild(rec);
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  loadDays();
+}
+
+function sendTalk() {
+  var input = document.getElementById("composer");
+  var text = input.value.trim();
+  if (!text) { return; }
+  input.value = "";
+  notice("");
+  post("/api/talk", {text: text, persona: currentPersona}).then(function (reply) {
+    addMessage(text, reply);
+  }).catch(function (e) { notice("Talk failed: " + e.message); });
+}
+
+function renderDay(d) {
+  var box = document.getElementById("curator-today");
+  box.innerHTML = "";
+  var head = document.createElement("div");
+  head.textContent = "Day " + d.date + " — chapters: " + (d.chapters.join(", ") || "none");
+  box.appendChild(head);
+  d.facts.forEach(function (f) {
+    var row = document.createElement("div");
+    row.innerHTML = "<span class='tag fact'>fact</span> ";
+    var span = document.createElement("span");
+    span.textContent = (f.what && f.what.text) || "";
+    row.appendChild(span);
+    box.appendChild(row);
+  });
+  d.summaries.forEach(function (s) {
+    var row = document.createElement("div");
+    row.innerHTML = "<span class='tag derived'>derived</span> <span class='tag judgment'>judgment</span> ";
+    var span = document.createElement("span");
+    span.textContent = (s.what && (s.what.text || s.what.summary)) || "";
+    row.appendChild(span);
+    box.appendChild(row);
+  });
+}
+
+function loadDays() {
+  api("/api/days").then(function (body) {
+    var list = document.getElementById("days-list");
+    list.innerHTML = "";
+    (body.days || []).forEach(function (date) {
+      var li = document.createElement("li");
+      var a = document.createElement("span");
+      a.className = "day-item";
+      a.textContent = date;
+      a.addEventListener("click", function () {
+        api("/api/day?date=" + encodeURIComponent(date)).then(renderDay)
+          .catch(function (e) { notice("Day failed: " + e.message); });
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    var days = body.days || [];
+    if (days.length) {
+      api("/api/day?date=" + encodeURIComponent(days[days.length - 1])).then(renderDay)
+        .catch(function () {});
+    }
+  }).catch(function (e) { notice("Days failed: " + e.message); });
+}
+
+function searchRecord() {
+  var q = document.getElementById("search-box").value.trim();
+  if (!q) { return; }
+  api("/api/search?q=" + encodeURIComponent(q)).then(function (body) {
+    var box = document.getElementById("search-results");
+    box.innerHTML = "";
+    (body.results || []).forEach(function (r) {
+      var row = document.createElement("div");
+      row.innerHTML = "<span class='tag " + esc(r.label) + "'>" + esc(r.label) + "</span> ";
+      var span = document.createElement("span");
+      span.textContent = r.text + " (" + r.when + ")";
+      row.appendChild(span);
+      box.appendChild(row);
+    });
+    if (!(body.results || []).length) { box.textContent = "No matches."; }
+  }).catch(function (e) { notice("Search failed: " + e.message); });
+}
+
+function loadTasks() {
+  api("/api/sherlock/tasks").then(function (body) {
+    var box = document.getElementById("sherlock-tasks");
+    box.innerHTML = "";
+    (body.tasks || []).forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "task";
+      var q = document.createElement("div");
+      q.textContent = t.query + " — " + t.status;
+      div.appendChild(q);
+      var bounds = document.createElement("div");
+      bounds.className = "bounds";
+      bounds.textContent = "Bounds: endpoint " + (t.bounds ? t.bounds.endpoint : t.endpoint) +
+        " · days on record: " + ((t.bounds && t.bounds.record_days || []).join(", ") || "none") +
+        " · KID " + ((t.bounds && t.bounds.kid) || "");
+      div.appendChild(bounds);
+      if (t.status === "requisitioned") {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Deliver";
+        btn.addEventListener("click", function () {
+          post("/api/sherlock/deliver", {task_id: t.task_id}).then(function (done) {
+            var tell = document.createElement("div");
+            tell.className = "telling";
+            tell.innerHTML = "<span class='tag judgment'>judgment</span> Watson's telling (prose, not fact):";
+            var prose = document.createElement("div");
+            prose.textContent = done.telling || "";
+            tell.appendChild(prose);
+            (done.citations || []).forEach(function (c) {
+              var row = document.createElement("div");
+              row.textContent = "Claim: " + (c.claim || c) + " — cited to the clinical bundle below.";
+              tell.appendChild(row);
+            });
+            div.appendChild(tell);
+            var bundle = document.createElement("div");
+            bundle.className = "clinical";
+            bundle.textContent = "Clinical bundle — Sherlock's evidence, separate from the telling:";
+            (done.clinical_bundle || []).forEach(function (item) {
+              var row = document.createElement("div");
+              row.textContent = "KID " + item.kid + " · katie_event_id " + item.katie_event_id +
+                " · " + (item.text || "");
+              bundle.appendChild(row);
+            });
+            div.appendChild(bundle);
+            loadStatus();
+          }).catch(function (e) { notice("Deliver failed: " + e.message); });
+        });
+        div.appendChild(btn);
+      } else {
+        var doneNote = document.createElement("div");
+        doneNote.textContent = "Delivered — open it again from a fresh requisition to re-read the telling.";
+        div.appendChild(doneNote);
+      }
+      box.appendChild(div);
+    });
+    if (!(body.tasks || []).length) { box.textContent = "No tasks yet."; }
+  }).catch(function (e) { notice("Sherlock tasks failed: " + e.message); });
+}
+
+function setObserving() {
+  var on = document.getElementById("observing-on").checked;
+  var hosts = Array.prototype.slice.call(document.querySelectorAll(".host"))
+    .filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+  post("/api/observing", {on: on, hosts: hosts}).then(function (r) {
+    document.getElementById("bridge-status").textContent =
+      "Bridge: loopback only · observing: " + (r.observing ? "on" : "off") +
+      " · hosts: " + (r.hosts.join(", ") || "none");
+  }).catch(function (e) { notice("Observing failed: " + e.message); });
+}
+
+document.getElementById("send-btn").addEventListener("click", sendTalk);
+document.getElementById("composer").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { sendTalk(); }
+});
+document.getElementById("close-day-btn").addEventListener("click", function () {
+  post("/api/close-day", {}).then(function (r) {
+    document.getElementById("close-day-result").textContent =
+      "Day closed: " + r.date + " — " + r.appended + " entries appended.";
+    loadDays();
+  }).catch(function (e) { notice("Close day failed: " + e.message); });
+});
+document.getElementById("search-btn").addEventListener("click", searchRecord);
+document.getElementById("observing-on").addEventListener("change", setObserving);
+Array.prototype.forEach.call(document.querySelectorAll(".host"), function (c) {
+  c.addEventListener("change", setObserving);
+});
+document.getElementById("sherlock-btn").addEventListener("click", function () {
+  var query = document.getElementById("sherlock-query").value.trim();
+  var endpoint = document.getElementById("sherlock-endpoint").value.trim() || "Scribe — one conversation";
+  if (!query) { notice("Sherlock needs a question."); return; }
+  post("/api/sherlock/requisition", {query: query, endpoint: endpoint}).then(function () {
+    document.getElementById("sherlock-query").value = "";
+    loadTasks();
+    loadStatus();
+  }).catch(function (e) { notice("Requisition failed: " + e.message); });
+});
+document.getElementById("rosie-env-btn").addEventListener("click", function () {
+  var workspace = document.getElementById("rosie-workspace").value.trim();
+  if (!workspace) { notice("ROSIE needs a workspace folder."); return; }
+  post("/api/rosie/environment", {workspace: workspace}).then(function (env) {
+    document.getElementById("rosie-env").textContent =
+      "Environment: " + env.workspace + " · policy " + env.policy + " · shell " + env.shell;
+  }).catch(function (e) { notice("Environment failed: " + e.message); });
+});
+document.getElementById("rosie-request-btn").addEventListener("click", function () {
+  var cmd = document.getElementById("rosie-cmd").value.trim();
+  var cwd = document.getElementById("rosie-cwd").value.trim() || undefined;
+  var timeout = parseInt(document.getElementById("rosie-timeout").value, 10) || 120;
+  if (!cmd) { notice("ROSIE needs an exact command."); return; }
+  post("/api/rosie/request", {cmd: cmd, cwd: cwd, timeout: timeout}).then(function (rec) {
+    var box = document.getElementById("rosie-approval");
+    box.innerHTML = "";
+    var card = document.createElement("div");
+    card.className = "approval-card";
+    card.textContent = "Approval — nothing runs until you approve. Exact command: " + rec.cmd +
+      " · working directory: " + rec.cwd + " · timeout: " + rec.timeout + "s";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Approve";
+    btn.addEventListener("click", function () {
+      post("/api/rosie/approve", {uuid: rec.uuid}).then(function () {
+        card.textContent = "Approved and issued to the queue: " + rec.cmd;
+        var check = document.createElement("button");
+        check.type = "button";
+        check.textContent = "Check result";
+        check.addEventListener("click", function () {
+          api("/api/rosie/result?uuid=" + encodeURIComponent(rec.uuid)).then(function (body) {
+            document.getElementById("rosie-result").textContent =
+              body.result ? ("Result: " + JSON.stringify(body.result)) : "No result yet — the poller has not answered.";
+          }).catch(function (e) { notice("Result check failed: " + e.message); });
+        });
+        box.appendChild(check);
+      }).catch(function (e) { notice("Approve failed: " + e.message); });
+    });
+    card.appendChild(btn);
+    box.appendChild(card);
+  }).catch(function (e) { notice("Hand request failed: " + e.message); });
+});
+
+loadStatus();
+loadDays();
+loadTasks();
+</script>
+</body>
+</html>
