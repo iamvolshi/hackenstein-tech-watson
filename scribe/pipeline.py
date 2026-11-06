@@ -56,7 +56,7 @@ from pathlib import Path
 from scribe.peep_adapter import Bridge, ChatEvent, PeepStore, utcnow_iso
 from scribe.ratter_adapter import RatterLog
 from .archee_adapter import ArcheeEngine
-from .curator_file import CuratorFile, file_ratter_log, hash_text
+from .curator_file import CuratorFile, check_summary_date, file_ratter_log, hash_text, today_date
 from .derive import derive
 from .sherlock_adapter import SherlockCase
 from .snapshot import parse_linkedin_export, parse_whatsapp_export
@@ -116,6 +116,7 @@ class ScribePipeline:
             sender=event.sender,
             text=event.text,
             ratter_seq=ratter_entry.seq,
+            capture=event.capture,
         )
         judgments = 0
         telling = None
@@ -242,6 +243,47 @@ class ScribePipeline:
         return file_ratter_log(
             self.ratter.read_all(), self.curator.path, derive_fn=derive
         )
+
+    # -- day close (Phase 7: the day-filing half) ----------------------
+
+    def close_day(self, date: str | None = None) -> dict:
+        """Close one day: chapter summaries + one day summary, from the filed record.
+
+        Reads only the Curator file — no re-observation, no
+        re-derivation through the live loop, no engine calls, no PEEP
+        or RATTER writes. ``date`` defaults to today (UTC, same clock
+        as ``today_date``). Returns counts: chapters with facts that
+        day, summaries considered (one per chapter + one day summary),
+        facts read, entries appended, summaries skipped as already
+        filed. Idempotent: a second close of the same day appends
+        nothing. An empty day files nothing.
+        """
+        with self._lock:
+            date = date or today_date()
+            check_summary_date(date)
+            grouped = self.curator.day_facts(date)
+            chapters = sorted(grouped)
+            facts = sum(len(facts) for facts in grouped.values())
+            appended = skipped = 0
+            for endpoint in chapters:
+                if self.curator.file_chapter_summary(endpoint=endpoint, date=date) is None:
+                    skipped += 1
+                else:
+                    appended += 1
+            summaries = len(chapters) + 1 if chapters else 0
+            if chapters:
+                if self.curator.file_day_summary(date=date) is None:
+                    skipped += 1
+                else:
+                    appended += 1
+            return {
+                "date": date,
+                "chapters": len(chapters),
+                "summaries": summaries,
+                "facts": facts,
+                "appended": appended,
+                "skipped": skipped,
+            }
 
     # -- verification --------------------------------------------------
 

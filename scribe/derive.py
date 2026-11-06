@@ -56,6 +56,9 @@ _PATTERNS = {
     "commitment": _COMMITMENT,
 }
 
+# The derived kinds, in fixed order — the day close counts these.
+DERIVED_KINDS = tuple(_PATTERNS)
+
 
 def derive_kinds(text: str) -> list[str]:
     """Derived event kinds for one observed message, in fixed order.

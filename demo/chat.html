@@ -8,6 +8,9 @@
   h1 { font-size: 20px; } .note { color: #555; font-size: 13px; }
   .msg { border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
   .msg b { display: block; font-size: 13px; color: #555; }
+  .composer { margin-top: 16px; }
+  .composer textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; }
+  .composer button { padding: 7px 14px; margin-top: 6px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -16,7 +19,12 @@
 Open this page, start the Scribe bridge, load the Scribe Observer extension, click
 <strong>Start observing</strong> — PEEP sees these messages, RATTER records them,
 Curator files them. Nothing here is a real conversation.</p>
+<p class="note">Two places prove the capture: type in the composer box and send — PEEP reads
+what you typed (capture "typed"). The reply comes back on the event bus: this page
+fetches <code>replies.json</code> for it, and the bus hook sees the reply in the
+fetch response (capture "bus"). The message list is only the fallback (capture "dom").</p>
 
+<div id="messages">
 <div class="msg" data-scribe-message data-sender="Mara" data-when="2026-11-05T14:02:00Z" data-text="Hi Theo — are we still on for coffee tomorrow?">
   <b>Mara · 14:02</b> Hi Theo — are we still on for coffee tomorrow?
 </div>
@@ -32,5 +40,64 @@ Curator files them. Nothing here is a real conversation.</p>
 <div class="msg" data-scribe-message data-sender="Mara" data-when="2026-11-05T14:06:00Z" data-text="Lovely, count me in. See you Tuesday.">
   <b>Mara · 14:06</b> Lovely, count me in. See you Tuesday.
 </div>
+</div>
+
+<div class="composer">
+  <textarea id="composer" data-scribe-input data-scribe-self="Mara" rows="2" placeholder="Type a message as Mara…"></textarea>
+  <button id="send" data-scribe-send type="button">Send</button>
+</div>
+
+<script>
+// Demo chat logic — fictional, local only. Sending appends your
+// message to the list, then fetches replies.json: that fetch IS
+// the event bus bringing the reply back, and the reply is appended
+// from the fetched payload.
+(function () {
+  "use strict";
+  var list = document.getElementById("messages");
+  var box = document.getElementById("composer");
+  var replyIndex = 0;
+
+  function addMessage(sender, text, isReply) {
+    var div = document.createElement("div");
+    div.className = "msg";
+    div.setAttribute("data-scribe-message", "");
+    div.setAttribute("data-sender", sender);
+    div.setAttribute("data-text", text);
+    if (isReply) div.setAttribute("data-reply", "true");
+    var head = document.createElement("b");
+    head.textContent = sender;
+    div.appendChild(head);
+    div.appendChild(document.createTextNode(" " + text));
+    list.appendChild(div);
+  }
+
+  function send() {
+    var text = box.value.trim();
+    if (!text) return;
+    addMessage("Mara", text, false);
+    box.value = "";
+    // The reply comes back on the event bus.
+    fetch("replies.json")
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        var replies = data.replies || [];
+        if (!replies.length) return;
+        var reply = replies[replyIndex % replies.length];
+        replyIndex += 1;
+        addMessage(reply.sender, reply.text, true);
+      })
+      .catch(function () {});
+  }
+
+  document.getElementById("send").addEventListener("click", send);
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  });
+})();
+</script>
 </body>
 </html>

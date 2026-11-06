@@ -1,8 +1,9 @@
-// Scribe Observer — popup. Shows the gates, takes the user's choice.
+// Scribe Observer — popup. Shows the hosts, takes the user's choice.
 //
-// Nothing here enables a gated host by itself: enabling WhatsApp or
-// LinkedIn requires the user to tick "I have read the terms above
-// and I accept the risk" — the choice, and the account, are theirs.
+// Each known host is a plain on/off switch: the user chooses where
+// PEEP may look. No terms quote, no acknowledgment checkbox, no
+// risk blessing — that framing was struck (Darren, 2026-11-05).
+// PEEP looks into the browser; it reads what is already there.
 function send(type, data) {
   return new Promise((resolve) => {
     chrome.runtime.sendMessage({ type, ...(data || {}) }, (r) => resolve(r || {}));
@@ -27,40 +28,17 @@ async function refresh() {
 
   const box = document.getElementById("gates");
   box.innerHTML = "";
-  for (const [host, gate] of Object.entries(gates.gated)) {
+  for (const [host, gate] of Object.entries(gates.known)) {
     const div = el("div");
     div.className = "gate";
     const enabled = gates.enabled.includes(host);
-    div.appendChild(el("h2", `${gate.platform} — ${host} ${enabled ? "(enabled)" : "(OFF — gated)"}`));
-    const quote = el("blockquote", gate.quote);
-    div.appendChild(quote);
-    const risk = el("p", gate.risk);
-    risk.className = "risk";
-    div.appendChild(risk);
-    if (!enabled) {
-      const label = el("label");
-      const box_ = document.createElement("input");
-      box_.type = "checkbox";
-      box_.id = `ack-${host}`;
-      label.appendChild(box_);
-      label.appendChild(document.createTextNode(" I have read the terms above and I accept the risk."));
-      div.appendChild(label);
-      const btn = el("button", `Enable ${gate.platform} observation`);
-      btn.disabled = true;
-      box_.addEventListener("change", () => { btn.disabled = !box_.checked; });
-      btn.addEventListener("click", async () => {
-        await send("scribe-enable-host", { host });
-        refresh();
-      });
-      div.appendChild(btn);
-    } else {
-      const btn = el("button", `Disable ${gate.platform} observation`);
-      btn.addEventListener("click", async () => {
-        await send("scribe-disable-host", { host });
-        refresh();
-      });
-      div.appendChild(btn);
-    }
+    div.appendChild(el("h2", `${gate.platform} — ${host} ${enabled ? "(enabled)" : "(off)"}`));
+    const btn = el("button", enabled ? `Disable ${gate.platform} observation` : `Enable ${gate.platform} observation`);
+    btn.addEventListener("click", async () => {
+      await send(enabled ? "scribe-disable-host" : "scribe-enable-host", { host });
+      refresh();
+    });
+    div.appendChild(btn);
     box.appendChild(div);
   }
 }

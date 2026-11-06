@@ -12,15 +12,12 @@
   button { padding: 7px 12px; margin: 4px 4px 4px 0; cursor: pointer; }
   .gate { border: 1px solid #ccc; border-radius: 6px; padding: 8px; margin: 8px 0; }
   .gate h2 { font-size: 13px; margin: 0 0 4px; }
-  .gate blockquote { margin: 6px 0; padding-left: 8px; border-left: 3px solid #999; color: #444; font-size: 12px; }
-  .risk { color: #b3261e; font-weight: 600; }
-  label { display: block; margin-top: 6px; }
   .small { font-size: 12px; color: #555; }
 </style>
 </head>
 <body>
 <h1>Scribe Observer</h1>
-<p>PEEP sees the chat you have open. RATTER records it. Curator files it. Nothing leaves your computer.</p>
+<p>PEEP looks into the browser: what you type into the boxes, and the replies arriving on the event bus. RATTER records it. Curator files it. Nothing leaves your computer.</p>
 <p class="status">Bridge: <span id="bridge" class="down">checking…</span></p>
 <p>
   <button id="toggle">Start observing</button>
@@ -29,7 +26,7 @@
 </p>
 <p class="small">Observing is read-only: the extension never clicks, types, sends, or changes the page. You can stop it any time; stopping deletes nothing already recorded.</p>
 <h2>Where PEEP may look</h2>
-<p class="small">Demo page (localhost): always allowed — it is Scribe's own page.</p>
+<p class="small">Demo page (localhost): always allowed — it is Scribe's own page. Any other site stays off until you switch it on here.</p>
 <div id="gates"></div>
 <script src="popup.js"></script>
 </body>

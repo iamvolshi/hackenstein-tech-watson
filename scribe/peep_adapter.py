@@ -19,8 +19,8 @@ Mapping (observation adds no interpretation — verbatim only):
   ``sequence`` = a per-conversation counter resumed from the store,
   ``occurred_at`` = ``when`` parsed as a datetime.
 - ``payload`` carries the observation verbatim: ``source``,
-  ``sender``, ``text``, ``kind``, ``observer``, ``when_source`` —
-  plus ``when`` itself, the original ISO string, so the round-trip
+  ``sender``, ``text``, ``kind``, ``observer``, ``when_source``,
+  ``capture`` — plus ``when`` itself, the original ISO string, so the round-trip
   is byte-identical (the real event model stores ``occurred_at`` as
   a ``datetime``, whose ``isoformat()`` would spell ``Z`` as
   ``+00:00``).
@@ -70,6 +70,8 @@ from peep.store import EventStore  # noqa: E402
 
 __all__ = [
     "OBSERVERS",
+    "CAPTURES",
+    "Capture",
     "ChatEvent",
     "ChatKind",
     "ChatSource",
@@ -92,6 +94,17 @@ CHAT_REPLY = "chat.reply"
 
 ChatKind = Literal["message", "reply"]
 ChatSource = Literal["whatsapp", "linkedin", "demo", "other"]
+
+# Where the observation was captured, in the browser. "typed" = the
+# local user typed it into a composer box (the primary capture for
+# outbound messages). "bus" = the reply arriving on the page's
+# event bus (fetch / XHR / WebSocket response, seen by the MAIN-world
+# hook). "dom" = the message-list scan, the fallback. Every filed
+# fact carries this, so the record always shows which of the two
+# places — or the fallback — captured it. Snapshots (a file the
+# user handed in) keep "dom": they were never captured live.
+Capture = Literal["typed", "bus", "dom"]
+CAPTURES = ("typed", "bus", "dom")
 
 # Who observed it. "extension" = the browser observer watching a chat
 # the user has open. "snitch" = the user pressed SNITCH to capture
@@ -145,6 +158,7 @@ class ChatEvent:
     kind: ChatKind = "message"
     observer: str = "extension"
     when_source: str = "observed"  # "observed" | "platform" | "export"
+    capture: Capture = "dom"
     event_id: str = field(default_factory=lambda: str(uuid.uuid4()))
 
     def __post_init__(self) -> None:
@@ -152,6 +166,8 @@ class ChatEvent:
             raise ValueError(f"kind must be message|reply, got {self.kind!r}")
         if self.observer not in OBSERVERS:
             raise ValueError(f"observer must be one of {OBSERVERS}, got {self.observer!r}")
+        if self.capture not in CAPTURES:
+            raise ValueError(f"capture must be one of {CAPTURES}, got {self.capture!r}")
         if not self.text:
             raise ValueError("text must not be empty: PEEP records what was said")
         if not self.endpoint or not self.sender:
@@ -173,6 +189,7 @@ class ChatEvent:
             "kind": self.kind,
             "observer": self.observer,
             "when_source": self.when_source,
+            "capture": self.capture,
         }
 
     @classmethod
@@ -196,6 +213,7 @@ class ChatEvent:
             "kind",
             "observer",
             "when_source",
+            "capture",
         }
         unknown = set(data) - allowed
         if unknown:
@@ -210,6 +228,7 @@ class ChatEvent:
             kind=data.get("kind", "message"),
             observer=data.get("observer", "extension"),
             when_source=data.get("when_source", "observed"),
+            capture=data.get("capture", "dom"),
         )
 
     # -- mapping to / from the real PeepEvent --------------------------
@@ -246,6 +265,7 @@ def to_peep_event(event: ChatEvent, sequence: int) -> PeepEvent:
             "kind": event.kind,
             "observer": event.observer,
             "when_source": event.when_source,
+            "capture": event.capture,
             "when": event.when,
         },
         metadata=dict(_ADAPTER_METADATA),
@@ -274,6 +294,9 @@ def from_peep_event(event: PeepEvent) -> ChatEvent:
         kind=payload["kind"],
         observer=payload["observer"],
         when_source=payload["when_source"],
+        # Events stored before capture existed carry no capture;
+        # they came from the DOM scan, which was the only capture.
+        capture=payload.get("capture", "dom"),
     )
 
 

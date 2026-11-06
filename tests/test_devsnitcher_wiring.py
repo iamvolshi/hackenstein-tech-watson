@@ -65,7 +65,7 @@ def test_redaction_bundle_redacts_secrets(tmp_path):
 
 def test_observe_calls_redaction_before_send():
     src = (EXT / "content" / "observe.js").read_text(encoding="utf-8")
-    assert "redactObserved(read.text)" in src
+    assert "redactObserved(obs.text)" in src
     assert "DevsnitcherRedaction.redactText" in src
     # The redacted text — not the raw read — is what gets sent.
     assert re.search(r"text:\s*text,", src)
@@ -73,7 +73,9 @@ def test_observe_calls_redaction_before_send():
 
 def test_background_injects_redaction_bundle_first():
     src = (EXT / "background.js").read_text(encoding="utf-8")
-    match = re.search(r'files:\s*\[(.*?)\]', src, re.DOTALL)
-    assert match, "background.js must list injected files"
-    files = match.group(1)
+    # Two injections now: page-bus.js (MAIN world) first, then the
+    # isolated-world pair. Find the injection holding observe.js.
+    matches = re.findall(r'files:\s*\[(.*?)\]', src, re.DOTALL)
+    assert matches, "background.js must list injected files"
+    files = next(m for m in matches if "observe.js" in m)
     assert files.index("devsnitcher-redaction.js") < files.index("observe.js")

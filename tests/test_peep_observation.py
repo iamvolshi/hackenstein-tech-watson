@@ -142,6 +142,7 @@ def test_chat_event_round_trips_through_real_peep_event():
         "kind": "message",
         "observer": "extension",
         "when_source": "observed",
+        "capture": "dom",
         "when": "2026-11-05T14:03:00Z",
     }
     assert peep_event.occurred_at.isoformat() == "2026-11-05T14:03:00+00:00"
