@@ -51,9 +51,12 @@ verified → Curator-format file.
 
 Exit: 10+ observed events filed end to end, chain verified.
 
-**Gate:** the first real cut on Darren's own chats needs his observation
-acknowledgment for LinkedIn / WhatsApp. STOP and ask. That is his account
-at risk, not a step to take for him.
+**Gate struck 2026-11-05 — Darren's correction:** the observation is
+PEEP looking into the browser, not scraping. What is typed into the
+boxes lives in the browser, and the reply comes back on the event bus
+— grab what we need from those places. His own computer, his own
+browser, his own data passing through. The old LinkedIn / WhatsApp
+acknowledgment gate was the wrong framing and is struck.
 
 ### Phase 3 — Retrieval + learning: real ERIE + ELLE
 
@@ -102,8 +105,10 @@ out of scope until those dependencies exist here.
 
 ### Phase 7 — Filer + first live cut
 
-Curator filing end to end from a real observed chat. Needs the Phase 2
-gate first.
+Curator filing end to end from a real observed chat, observed the
+right way: PEEP looking into the browser — what is typed into the
+boxes, and the reply coming back on the event bus. No scraping,
+no automated copying from their servers.
 
 Exit: a day's chats filed as a K-record — chapters and summaries,
 nothing entered manually.
@@ -116,7 +121,8 @@ Phases 1–7 are green.
 
 ## What is NOT in scope
 
-- Live LinkedIn / WhatsApp observation (gated — Darren's acknowledgment).
+- Scraping LinkedIn / WhatsApp from their servers (never — observation
+  is PEEP in the browser, on Darren's own machine).
 - Model providers for ELLE's CognitiveProvider / WATSON's LlmAnalyzer
   (sockets stay sockets until Darren picks one).
 - The ROSIE agent path (strands / litellm / AWS).
