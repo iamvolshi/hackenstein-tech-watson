@@ -1,38 +1,37 @@
-"""ARCHE boot — the director, once, at startup.
+"""ARCHE boot — thin delegate to the ONE boot (Darren's ruling, 2026-11-05).
 
-ARCHE is the dad: he directs, he does not do the work himself. In
-Scribe his boot is one call: build the engine loop, birth or reload
-the kernel KID, verify the K-record chain, read the record back.
-After boot, the loop owns live state; the cartridge / config is
-never re-read.
+ARCHEE's boot is the one boot path. This module used to boot the
+engine loop directly; it now delegates to
+``scribe.archee_adapter.ArcheeEngine``, which boots ARCHEngine
+first and then the loop (TEMPE -> KATIE -> ERIE -> ELLE) on the
+data dir. Same shape in (a data dir), same shape out (a live loop
+plus a resume summary) — the call sites keep working, but there
+is only one live path underneath. The pipeline boots through
+``ArcheeEngine`` directly; nothing boots the loop standalone any
+more.
 
-The loop itself lives in ``scribe.engines`` (``EngineLoop`` — the
-TEMPE -> KATIE -> ERIE -> ELLE loop, copied verbatim from the bots
-repo). The Discord-specific wrapper (``bot/arche.py`` in the bots
-repo, which imports a Discord persona) stays there; Scribe does
-not run Discord, so it boots the loop directly. When the real
-ARCHEngine grows a boot the bots can call, this module is the
-socket it plugs into: same shape in (a data dir), same shape out
-(a live loop plus a resume summary).
+Fail closed, as before: a tampered K-record raises ``KatieError``
+out of ``boot()`` and the machine refuses to start.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
+from .archee_adapter import ArcheeEngine
 from .engines import EngineLoop, ResumeInfo
 
 __all__ = ["boot", "shutdown", "ResumeInfo"]
 
 
 def boot(data_dir: str | Path) -> tuple[EngineLoop, ResumeInfo]:
-    """ARCHE boot, once. Raises KatieError if the chain is tampered.
+    """ARCHE boot, once, via the unified ARCHEE boot.
 
-    Fail closed: a tampered K-record refuses to boot rather than
-    starting up on a lie.
+    Raises KatieError if the chain is tampered — fail closed.
     """
-    loop = EngineLoop(data_dir=Path(data_dir))
-    resume = loop.boot()
-    return loop, resume
+    engine = ArcheeEngine(data_dir)
+    resume = engine.resume
+    assert resume is not None  # a data dir always boots a loop
+    return engine.loop, resume
 
 
 def shutdown(loop: EngineLoop, reason: str = "clean shutdown"):
