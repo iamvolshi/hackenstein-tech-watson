@@ -24,20 +24,29 @@ reply. The cartridge/system prompt is carried through from
 the request it is given, never invented here.
 
 Cost rule (Darren, Nov 6): run this on mostly free or
-supercheap models. Every default is cheap or free, verified
-against OpenRouter's live models list (Nov 7, 2026):
-talk and Watson default to ``meta/muse-glimmer-30b``
+supercheap models. Testing rule (Darren, Nov 6): while
+testing, the defaults are the best FREE models — $0,
+verified against OpenRouter's live models list (Nov 7,
+2026). Talk defaults to ``google/gemma-4-26b-a4b-it:free``
+(fast: only 3.8B parameters activate per token, 262K
+context); ELLE defaults to
+``nvidia/nemotron-3-ultra-550b-a55b:free`` (an open
+frontier-reasoning model, 55B active parameters, 1M
+context — the best reasoning available among free
+models); Watson defaults to ``google/gemma-4-31b-it:free``
+(a 30.7B dense model with configurable thinking, 262K
+context). The paid upgrade path, picked only by env var,
+never by default: talk/Watson ``meta/muse-glimmer-30b``
 ($0.30/$1.20 per million tokens in/out — Darren's Nov 5
-Elara bot model); ELLE defaults to
-``deepseek/deepseek-chat-v3.1`` ($0.25/$0.95 per million —
-a 671B hybrid reasoning model, the best reasoning
-available in the cheap tier). The expensive upgrade is
-``anthropic/claude-opus-5.5`` ($4/$20 per million), picked
-only by env var, never by default. Every call records its
-token usage and a dollar cost estimate (``last_usage``,
-``last_cost_usd``) so a day's reasoning pass can show
-what it cost in plain numbers; a model with no known
-price reports its cost as unknown, never as zero.
+Elara bot model), ELLE ``deepseek/deepseek-chat-v3.1``
+($0.25/$0.95 per million — a 671B hybrid reasoning
+model), and the expensive upgrade
+``anthropic/claude-opus-5.5`` ($4/$20 per million).
+Every call records its token usage and a dollar cost
+estimate (``last_usage``, ``last_cost_usd``) so a day's
+reasoning pass can show what it cost in plain numbers;
+a free model costs $0.00, filed as 0 — a model with no
+known price reports its cost as unknown, never as zero.
 """
 from __future__ import annotations
 
@@ -63,24 +72,30 @@ from backend.arche.providers.base import BaseProvider, ProviderRequest, Provider
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 # One default per part — different models for different parts.
-# Talk is the fast conversational one: meta/muse-glimmer-30b
-# (Darren's Nov 5 Elara bot model, $0.30/$1.20 per million
-# tokens in/out — supercheap, verified in OpenRouter's live
-# catalog, Nov 7, 2026). Watson tells in good prose: the same
-# glimmer default. ELLE is super reasoning, inside the cheap
-# tier: her default is deepseek/deepseek-chat-v3.1 — a 671B
-# hybrid reasoning model, $0.25/$0.95 per million tokens,
-# verified in the same live catalog. It is the best reasoning
-# available among free/supercheap models; the expensive
-# upgrade, anthropic/claude-opus-5.5 ($4/$20 per million), is
-# picked only with OPENROUTER_MODEL_ELLE, never by default.
-# The env override is how Darren picks a different model for
-# any part; deepseek-v4-flash-0731 ($0.04/$0.30 per million)
-# is the even-cheaper reasoning alternative if the cost stings.
+# Testing defaults (Darren, Nov 6): the best FREE models,
+# $0, each verified in OpenRouter's live models list, Nov 7,
+# 2026. Talk is the fast conversational one:
+# google/gemma-4-26b-a4b-it:free — instruction-tuned, only
+# 3.8B parameters activate per token, 262K context. Watson
+# tells in good prose: google/gemma-4-31b-it:free — a 30.7B
+# dense model with configurable thinking, 262K context.
+# ELLE is super reasoning, among free models: her default is
+# nvidia/nemotron-3-ultra-550b-a55b:free — an open
+# frontier-reasoning model, 55B active parameters out of
+# 550B, 1M context, reasoning on by default. No :free
+# variant was assumed for any of these: gpt-oss-120b:free,
+# gpt-oss-20b:free, deepseek-v4.1-flash:free,
+# deepseek-v4-flash-0731:free, qwen3.6-35b-a3b:free,
+# llama-3.1-8b-instruct:free and mistral-nemo:free were all
+# checked and do NOT exist in the catalog. The paid upgrade
+# path is by env var only: talk/Watson meta/muse-glimmer-30b
+# ($0.30/$1.20 per million), ELLE deepseek/deepseek-chat-v3.1
+# ($0.25/$0.95 per million), expensive upgrade
+# anthropic/claude-opus-5.5 ($4/$20 per million).
 DEFAULT_MODELS = {
-    "talk": "meta/muse-glimmer-30b",
-    "elle": "deepseek/deepseek-chat-v3.1",
-    "watson": "meta/muse-glimmer-30b",
+    "talk": "google/gemma-4-26b-a4b-it:free",
+    "elle": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "watson": "google/gemma-4-31b-it:free",
 }
 DEFAULT_MODEL = DEFAULT_MODELS["talk"]
 
@@ -88,7 +103,12 @@ DEFAULT_MODEL = DEFAULT_MODELS["talk"]
 # OpenRouter's live models list, Nov 7, 2026. Only models
 # whose price was actually seen in the catalog are listed —
 # a model not listed here reports its cost as unknown.
+# The free testing defaults are priced (0.0, 0.0): a free
+# model's call costs $0.00, filed as 0, never as unknown.
 MODEL_PRICES = {
+    "google/gemma-4-26b-a4b-it:free": (0.0, 0.0),
+    "nvidia/nemotron-3-ultra-550b-a55b:free": (0.0, 0.0),
+    "google/gemma-4-31b-it:free": (0.0, 0.0),
     "meta/muse-glimmer-30b": (0.0000003, 0.0000012),
     "deepseek/deepseek-chat-v3.1": (0.00000025, 0.00000095),
     "deepseek/deepseek-v4-flash-0731": (0.0000000434, 0.0000003),

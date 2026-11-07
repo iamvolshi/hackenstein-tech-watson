@@ -191,20 +191,28 @@ def test_model_for_falls_back_to_shared_then_default(monkeypatch):
 
 def test_elle_default_is_the_reasoning_model(monkeypatch):
     _clear_model_env(monkeypatch)
-    # ELLE is super reasoning, inside the cheap tier: her
-    # default is DeepSeek V3.1, a 671B hybrid reasoning model
-    # at $0.25/$0.95 per million tokens — verified in
-    # OpenRouter's live catalog, Nov 7, 2026. Never the fast
-    # talk default, never the expensive Opus upgrade.
-    assert model_for("elle") == "deepseek/deepseek-chat-v3.1"
+    # ELLE is super reasoning, among FREE models (Darren's
+    # testing rule, Nov 6): her default is Nemotron 3 Ultra
+    # (free) — an open frontier-reasoning model, 55B active
+    # parameters, 1M context, verified in OpenRouter's live
+    # catalog, Nov 7, 2026. Never the fast talk default,
+    # never the expensive Opus upgrade.
+    assert model_for("elle") == "nvidia/nemotron-3-ultra-550b-a55b:free"
     assert model_for("elle") != model_for("talk")
-    assert model_for("talk") == "meta/muse-glimmer-30b"
+    assert model_for("talk") == "google/gemma-4-26b-a4b-it:free"
+    assert model_for("watson") == "google/gemma-4-31b-it:free"
 
 
 def test_cost_usd_from_known_prices(monkeypatch):
+    # The free testing defaults cost $0.00, filed as 0 —
+    # never None, never a fake number.
+    usage = {"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000}
+    assert cost_usd("google/gemma-4-26b-a4b-it:free", usage) == 0.0
+    assert cost_usd("nvidia/nemotron-3-ultra-550b-a55b:free", usage) == 0.0
+    assert cost_usd("google/gemma-4-31b-it:free", usage) == 0.0
+    # The paid upgrade path, for comparison only:
     # $0.30/$1.20 per million for glimmer, $0.25/$0.95 for
     # DeepSeek V3.1 — the live catalog prices, Nov 7, 2026.
-    usage = {"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000}
     assert cost_usd("meta/muse-glimmer-30b", usage) == pytest.approx(1.50)
     assert cost_usd("deepseek/deepseek-chat-v3.1", usage) == pytest.approx(1.20)
     # The expensive upgrade, for comparison only: $4/$20 per M.
@@ -227,11 +235,11 @@ def test_provider_records_usage_and_cost(monkeypatch):
     seen = {}
     _fake_ok(monkeypatch, seen)
     made = OpenRouterProvider(part="elle")
-    assert made.model == "deepseek/deepseek-chat-v3.1"
+    assert made.model == "nvidia/nemotron-3-ultra-550b-a55b:free"
     made.generate(_request())
     assert made.last_usage == {"prompt_tokens": 1, "completion_tokens": 2}
-    # 1 prompt token at $0.25/M + 2 completion at $0.95/M.
-    assert made.last_cost_usd == pytest.approx(0.25e-6 + 2 * 0.95e-6)
+    # A free model: 1 prompt token + 2 completion tokens at $0.
+    assert made.last_cost_usd == 0.0
 
 
 def test_sockets_report_each_part_separately(monkeypatch):

@@ -118,7 +118,7 @@ def test_no_provider_is_a_plain_refusal_not_a_fake_pass(tmp_path):
 
 def test_one_pass_calls_once_and_files_verdicts_and_cost(monkeypatch, tmp_path):
     provider = _elle_provider(monkeypatch)
-    assert provider.model == "deepseek/deepseek-chat-v3.1"
+    assert provider.model == "nvidia/nemotron-3-ultra-550b-a55b:free"
     grey = GreyList(tmp_path / "data")
     first = grey.add("the rota is pinned for Friday", source="talk")
     second = grey.add("somebody said the rota moved to Monday", source="talk")
@@ -137,7 +137,7 @@ def test_one_pass_calls_once_and_files_verdicts_and_cost(monkeypatch, tmp_path):
     # Exactly one call, over the whole list, with ELLE's model.
     assert result["called"] is True
     assert len(calls) == 1
-    assert calls[0]["model"] == "deepseek/deepseek-chat-v3.1"
+    assert calls[0]["model"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
     body_text = calls[0]["messages"][1]["content"]
     assert first["id"] in body_text
     assert second["id"] in body_text
@@ -151,10 +151,10 @@ def test_one_pass_calls_once_and_files_verdicts_and_cost(monkeypatch, tmp_path):
         "lesson": "the rota stands for Friday",
         "derived": True,
     }]
-    # Cost in plain numbers: 1000 in at $0.25/M, 200 out at $0.95/M.
+    # Cost in plain numbers: a free model — 1000 in, 200 out, $0.00.
     assert result["prompt_tokens"] == 1000
     assert result["completion_tokens"] == 200
-    assert result["cost_usd"] == pytest.approx(0.00025 + 0.00019)
+    assert result["cost_usd"] == 0.0
     # The settled item leaves the open list; the grey stay on it.
     assert [item["id"] for item in grey.open_items()] == [
         second["id"], third["id"],
@@ -162,8 +162,8 @@ def test_one_pass_calls_once_and_files_verdicts_and_cost(monkeypatch, tmp_path):
     # The pass itself is on record, with its cost.
     passes = grey.passes()
     assert len(passes) == 1
-    assert passes[0]["model"] == "deepseek/deepseek-chat-v3.1"
-    assert passes[0]["cost_usd"] == pytest.approx(0.00044)
+    assert passes[0]["model"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert passes[0]["cost_usd"] == 0.0
     assert passes[0]["lessons"][0]["derived"] is True
 
 
@@ -270,9 +270,9 @@ def test_close_day_runs_the_pass_and_reports_its_cost(
     closed = iface.close_day_button()
     grey_pass = closed["grey_pass"]
     assert grey_pass["called"] is True
-    assert grey_pass["model"] == "deepseek/deepseek-chat-v3.1"
+    assert grey_pass["model"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
     assert grey_pass["settled"] == [item["id"]]
-    assert grey_pass["cost_usd"] == pytest.approx(0.000125 + 0.000095)
+    assert grey_pass["cost_usd"] == 0.0
     assert iface.grey.open_items() == []
 
 
