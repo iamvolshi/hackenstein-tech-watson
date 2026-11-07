@@ -13,7 +13,6 @@ import urllib.error
 
 import pytest
 
-from backend.arche.providers.base import ProviderRequest
 from scribe.interface import ScribeInterface
 from scribe.model_sockets import (
     elle_socket,
@@ -26,6 +25,7 @@ from scribe.openrouter_provider import (
     ENDPOINT,
     OpenRouterError,
     OpenRouterProvider,
+    ProviderRequest,
     cost_usd,
     model_for,
     provider,

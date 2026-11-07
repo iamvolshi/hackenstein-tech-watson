@@ -43,8 +43,21 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
+
+# The provider interface lives in the vendored ARCHEE tree
+# (archee/backend/arche/providers/base.py), whose modules
+# import each other as `backend.arche...` — so the ARCHEE
+# repo root goes on the path here, the same bootstrap
+# scribe/archee_adapter.py does. Without it this module
+# cannot be imported before the pipeline boots, and the
+# interface CLI would fail on its first import.
+_ARCHEE_DIR = Path(__file__).resolve().parents[1] / "archee"
+if str(_ARCHEE_DIR) not in sys.path:
+    sys.path.insert(0, str(_ARCHEE_DIR))
 
 from backend.arche.providers.base import BaseProvider, ProviderRequest, ProviderResponse
 

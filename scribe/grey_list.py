@@ -31,9 +31,7 @@ import re
 import uuid
 from pathlib import Path
 
-from backend.arche.providers.base import ProviderRequest
-
-from .openrouter_provider import cost_usd
+from .openrouter_provider import ProviderRequest, cost_usd
 from .peep_adapter import utcnow_iso
 
 GREY_LIST_FILE = "grey-list.jsonl"
