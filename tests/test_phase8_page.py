@@ -99,6 +99,19 @@ def test_get_root_serves_page_with_all_sections(server):
         "the page must not fetch from anywhere but loopback"
 
 
+def test_page_gives_erie_no_voice(server):
+    # Darren's ruling: ERIE has no voice like that. Her
+    # cannot-answer is record status, never a spoken line in the
+    # conversation — the page must not render it under a reply.
+    _, raw = server.get("/")
+    page = raw.decode("utf-8")
+    assert "ERIE found nothing in the record" not in page
+    assert 'className = "cannot"' not in page
+    # The record link stays: the status is one click away, in the
+    # record, where it belongs.
+    assert "record" in page
+
+
 def test_page_has_no_popups_anywhere(server):
     _, raw = server.get("/")
     page = raw.decode("utf-8")

@@ -15,7 +15,6 @@ h2 { font-size: 16px; margin: 0 0 8px; border-bottom: 1px solid #ddd; padding-bo
 .msg { margin-bottom: 10px; }
 .msg .who { font-weight: bold; }
 .msg .reply { margin: 2px 0; }
-.msg .cannot { color: #8a1f1f; font-weight: bold; }
 .msg .record-link { font-size: 13px; color: #0645ad; cursor: pointer; text-decoration: underline; }
 .msg .record { font-size: 13px; background: #f8f8f0; border: 1px solid #ddd; padding: 6px; margin-top: 4px; }
 .tag { font-size: 11px; font-weight: bold; padding: 1px 5px; border-radius: 3px; background: #e8e8e8; }
@@ -218,12 +217,9 @@ function addMessage(text, reply) {
   who.className = "who";
   who.textContent = reply.persona + " (" + reply.cartridge + ")";
   wrap.appendChild(who);
-  if (reply.cannot_answer) {
-    var cant = document.createElement("div");
-    cant.className = "cannot";
-    cant.textContent = "cannot-answer — ERIE found nothing in the record for this, not a guess.";
-    wrap.appendChild(cant);
-  }
+  // ERIE has no voice in the conversation: her cannot-answer is
+  // record status, not something she says. It stays in the API
+  // reply and behind the record link, never spoken in the chat.
   var body = document.createElement("div");
   body.className = "reply";
   body.textContent = reply.reply || "";
