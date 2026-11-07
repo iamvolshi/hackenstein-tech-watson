@@ -74,6 +74,16 @@ def server(tmp_path, monkeypatch):
 # GET / serves the one page, with every section, no popups
 # ------------------------------------------------------------------
 
+def test_get_root_serves_page_as_html_not_plain_text(server):
+    # Darren's Chrome showed the raw page source as text: the
+    # server was sending the page as text/plain. It must be
+    # text/html or a browser shows source instead of the page.
+    with urllib.request.urlopen(server.base + "/") as resp:
+        assert resp.status == 200
+        assert resp.headers.get_content_type() == "text/html"
+        assert resp.read().decode("utf-8").lstrip().startswith("<!DOCTYPE html>")
+
+
 def test_get_root_serves_page_with_all_sections(server):
     code, raw = server.get("/")
     assert code == 200

@@ -44,13 +44,16 @@ def _handler_for(interface):
         def log_message(self, *args):  # noqa: D102 - keep the server quiet
             pass
 
-        def _send(self, code: int, payload) -> None:
-            if isinstance(payload, (dict, list)):
-                body = json.dumps(payload).encode("utf-8")
-                ctype = "application/json"
+        def _send(self, code: int, payload, ctype: str | None = None) -> None:
+            if ctype is None:
+                if isinstance(payload, (dict, list)):
+                    body = json.dumps(payload).encode("utf-8")
+                    ctype = "application/json"
+                else:
+                    body = str(payload).encode("utf-8")
+                    ctype = "text/plain; charset=utf-8"
             else:
                 body = str(payload).encode("utf-8")
-                ctype = "text/plain; charset=utf-8"
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
@@ -72,7 +75,10 @@ def _handler_for(interface):
             try:
                 if parsed.path == "/":
                     if _PAGE.is_file():
-                        self._send(200, _PAGE.read_text(encoding="utf-8"))
+                        self._send(
+                            200, _PAGE.read_text(encoding="utf-8"),
+                            "text/html; charset=utf-8",
+                        )
                     else:
                         self._send(
                             404,
