@@ -101,14 +101,28 @@ def test_talk_with_unavailable_persona_raises(tmp_path):
 # Model sockets: wired in, left empty
 # ------------------------------------------------------------------
 
-def test_model_sockets_empty():
+def test_model_sockets_empty(monkeypatch):
+    # No key in the environment: every socket is empty, and the
+    # reason says the key is missing — never a live claim.
+    for name in (
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_MODEL",
+        "OPENROUTER_MODEL_TALK",
+        "OPENROUTER_MODEL_ELLE",
+        "OPENROUTER_MODEL_WATSON",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    from scribe.model_sockets import talk_socket
+
+    assert talk_socket() is None
     assert elle_socket() is None
     assert watson_socket() is None
     state = sockets_status()
+    assert state["talk_provider"] is None
     assert state["elle_provider"] is None
     assert state["watson_provider"] is None
     assert state["sockets"] == "empty"
-    assert "no model provider picked" in state["reason"]
+    assert "OPENROUTER_API_KEY" in state["reason"]
 
 
 # ------------------------------------------------------------------
