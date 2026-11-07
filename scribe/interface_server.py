@@ -117,6 +117,8 @@ def _handler_for(interface):
                         body["text"], body.get("persona", "scribe")))
                 elif parsed.path == "/api/close-day":
                     self._send(200, interface.close_day_button())
+                elif parsed.path == "/api/reason-grey":
+                    self._send(200, interface.reason_grey_list())
                 elif parsed.path == "/api/observing":
                     if "on" not in body:
                         raise ValueError("observing needs 'on': true or false")

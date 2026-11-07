@@ -53,7 +53,18 @@ class _Server:
 
 
 @pytest.fixture
-def server(tmp_path):
+def server(tmp_path, monkeypatch):
+    # Hermetic on the model sockets: whatever OPENROUTER_*
+    # vars the shell happens to carry must not leak into the
+    # status the page tests read — the sockets are empty here.
+    for name in (
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_MODEL",
+        "OPENROUTER_MODEL_TALK",
+        "OPENROUTER_MODEL_ELLE",
+        "OPENROUTER_MODEL_WATSON",
+    ):
+        monkeypatch.delenv(name, raising=False)
     srv = _Server(tmp_path)
     yield srv
     srv.close()

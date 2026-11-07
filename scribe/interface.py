@@ -22,10 +22,11 @@ What it gathers up, through the pipeline, never around it:
 - Observing: in the page, demure, no popup anywhere. Off until
   switched on, per host.
 
-Nothing here runs a model: the provider is the deterministic
-mock (labelled as such). The model sockets stay empty
-(``scribe/model_sockets.py``). No Big Wheel, no animation, no
-folder enlarge — those are parked, not built.
+The model behind a reply comes from the sockets
+(``scribe/model_sockets.py``): OpenRouter when a key is set
+in the environment, else the deterministic mock, labelled
+as such. No Big Wheel, no animation, no folder enlarge —
+those are parked, not built.
 """
 from __future__ import annotations
 
@@ -37,6 +38,8 @@ from pathlib import Path
 
 from . import model_sockets, personas, watson_adapter
 from .curator_file import check_summary_date, hash_text
+from .grey_list import GreyList
+from .openrouter_provider import OpenRouterError
 from .peep_adapter import utcnow_iso
 from .pipeline import ScribePipeline
 from .interface_hands import InterfaceHands
@@ -78,6 +81,7 @@ class ScribeInterface(InterfaceHands):
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.pipeline = ScribePipeline(self.data_dir)
+        self.grey = GreyList(self.data_dir)
         self.queue = RosieQueue(
             Path(queue_dir) if queue_dir is not None
             else self.data_dir / "rosie-queue"
@@ -114,19 +118,23 @@ class ScribeInterface(InterfaceHands):
     def talk(self, text: str, persona: str = "scribe") -> dict:
         """One turn in the one conversation.
 
-        Runs through ARCHEE with the default mock provider, files
-        the message as a Curator fact, and returns the reply with
-        its record link. A close-day command closes the day
-        instead of taking a turn. When ERIE found nothing, the
-        reply says cannot-answer plainly — the mock reply is
-        never presented as an answer from the record.
+        Runs through ARCHEE with the socket's provider —
+        OpenRouter when a key is set, else the default mock —
+        files the message as a Curator fact, and returns the
+        reply with its record link and the label of the provider
+        that actually answered. A close-day command closes the
+        day instead of taking a turn. When ERIE found nothing,
+        the reply says cannot-answer plainly — the reply is
+        never presented as an answer from the record. If the
+        key is set but OpenRouter errors, the error surfaces
+        plainly; the mock never quietly answers in its place.
         """
         if not isinstance(text, str) or not text.strip():
             raise ValueError("nothing to say — talk needs some text")
         text = text.strip()
         cartridge = personas.resolve_persona(self.pipeline.archee, persona)
         if text.lower() in CLOSE_COMMANDS:
-            closed = self.pipeline.close_day()
+            closed = self._close_day_with_grey()
             return {
                 "closed_day": closed,
                 "kid": self.pipeline.resume.kid,
@@ -137,7 +145,9 @@ class ScribeInterface(InterfaceHands):
             }
         with self._lock:
             session = self._session_for(persona)
-            reply = self.pipeline.archee.turn(session, text)
+            model = model_sockets.talk_socket()
+            reply = self.pipeline.archee.turn(session, text, provider=model)
+            provider_label = model.label if model is not None else PROVIDER_LABEL
             ctx = self.pipeline.archee.last_context
             record = ctx.record
             erie_found = bool(ctx.erie.found)
@@ -149,6 +159,16 @@ class ScribeInterface(InterfaceHands):
                 text=text,
                 capture="typed",
             )
+            # A cannot-answer turn files a grey item — the
+            # question the record does not settle — and nothing
+            # else. No model call happens here: ELLE's model is
+            # never called per turn, only in the once-a-day pass.
+            grey_item = None
+            if not erie_found:
+                grey_item = self.grey.add(
+                    text, source="talk", day=record.day, tick=record.tick,
+                )
+            grey_open = len(self.grey.open_items())
         result = {
             "reply": reply,
             "persona": persona,
@@ -163,8 +183,11 @@ class ScribeInterface(InterfaceHands):
             "cannot_answer": not erie_found,
             "erie_cannot_answer": not erie_found,
             "curator_seq": filed["seq"] if filed is not None else None,
-            "provider": PROVIDER_LABEL,
+            "provider": provider_label,
+            "grey_items_open": grey_open,
         }
+        if grey_item is not None:
+            result["grey_item_id"] = grey_item["id"]
         if not erie_found:
             result["note"] = (
                 "ERIE found nothing in the record for this — "
@@ -406,11 +429,48 @@ class ScribeInterface(InterfaceHands):
             "skipped_unbound": skipped,
         }
 
+    # -- ELLE's grey list: once a day, one call -----------------------
+
+    def reason_grey_list(self) -> dict:
+        """One reasoning pass over ELLE's grey list, explicit only.
+
+        This is the ONLY place ELLE's model is called: one
+        batched pass over the open grey items, never per turn,
+        never on a timer. No key set means no socket — that
+        raises plainly, never a faked pass. An empty list makes
+        no call and costs zero. The pass record, with its
+        tokens and dollar cost, is filed by the grey list.
+        """
+        model = model_sockets.elle_socket()
+        if model is None:
+            raise ValueError(
+                "no ELLE model socket — set OPENROUTER_API_KEY "
+                "in the environment to reason over the grey list"
+            )
+        return self.grey.reason_over(model)
+
+    def _close_day_with_grey(self) -> dict:
+        """Close the day, then reason over the grey list once.
+
+        The pass is part of the day's close, but it never
+        breaks the close: with no key, or an empty list, or
+        an OpenRouter failure, the close still lands and the
+        pass result says plainly what happened (or did not).
+        """
+        closed = self.pipeline.close_day()
+        try:
+            closed["grey_pass"] = self.reason_grey_list()
+        except ValueError as exc:
+            closed["grey_pass"] = {"called": False, "reason": str(exc)}
+        except OpenRouterError as exc:
+            closed["grey_pass"] = {"called": False, "error": str(exc)}
+        return closed
+
     # -- day close, verify, status, serve ------------------------------
 
     def close_day_button(self) -> dict:
         """The button path for closing the day — same as the typed command."""
-        return self.pipeline.close_day()
+        return self._close_day_with_grey()
 
     def verify(self) -> dict:
         """Verify every layer, through the pipeline."""
@@ -426,6 +486,7 @@ class ScribeInterface(InterfaceHands):
             "persona": self.default_persona,
             "personas": self.plate(),
             "sockets": model_sockets.status(),
+            "grey_items_open": len(self.grey.open_items()),
             "sherlock_tasks": {
                 "total": len(tasks),
                 "requisitioned": sum(1 for t in tasks if t.get("status") == "requisitioned"),
