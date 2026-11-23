@@ -11,8 +11,8 @@
     "clean": "tsc --build --clean"
   },
   "dependencies": {
-    "@archetron/watson-protocol": "1.0.0",
-    "@archetron/watson-sdk": "1.0.0"
+    "@archetron/watson-protocol": "1.1.0",
+    "@archetron/watson-sdk": "1.1.0"
   }
 }
 
