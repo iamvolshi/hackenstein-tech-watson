@@ -154,3 +154,46 @@ describe('HTTP server', () => {
     expect(response.status).toBe(400);
   });
 });
+
+describe('CORS (Hackenstein calls from the browser)', () => {
+  let server: Server;
+  let base: string;
+  const saved = process.env['WATSON_CORS_ORIGINS'];
+
+  beforeAll(async () => {
+    server = createServer();
+    await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+    base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  });
+
+  afterAll(async () => {
+    process.env['WATSON_CORS_ORIGINS'] = saved;
+    await new Promise<void>((done) => server.close(() => done()));
+  });
+
+  it('answers a preflight and allows any origin when none is configured', async () => {
+    delete process.env['WATSON_CORS_ORIGINS'];
+    const pre = await fetch(`${base}/report`, {
+      method: 'OPTIONS',
+      headers: { origin: 'https://hackenstein.example', 'access-control-request-method': 'POST' },
+    });
+    expect(pre.status).toBe(204);
+    expect(pre.headers.get('access-control-allow-origin')).toBe('*');
+    expect(pre.headers.get('access-control-allow-headers')).toBe('content-type');
+    const res = await fetch(`${base}/report`, {
+      method: 'POST',
+      headers: { origin: 'https://hackenstein.example', 'content-type': 'application/json' },
+      body: JSON.stringify({ question: 'Who created the monster?', citations: [FACT_ONE] }),
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+  });
+
+  it('allows only the configured origins when they are set', async () => {
+    process.env['WATSON_CORS_ORIGINS'] = 'https://hackenstein.example';
+    const ok = await fetch(`${base}/health`, { headers: { origin: 'https://hackenstein.example' } });
+    expect(ok.headers.get('access-control-allow-origin')).toBe('https://hackenstein.example');
+    const other = await fetch(`${base}/health`, { headers: { origin: 'https://elsewhere.example' } });
+    expect(other.headers.get('access-control-allow-origin')).toBeNull();
+  });
+});

@@ -1,0 +1,22 @@
+# Render blueprint for the watson-bridge (Watson, Hackenstein's mouth).
+# Apply from the Render dashboard: New > Blueprint > iamvolshi/scribe, branch
+# watson-bridge-host, file watson/apps/watson-bridge/render.yaml.
+#
+# Deterministic path only: no API key, no model call. Nothing secret here.
+services:
+  - type: web
+    name: watson-bridge
+    runtime: node
+    plan: free
+    repo: https://github.com/iamvolshi/scribe
+    branch: watson-bridge-host
+    rootDir: watson
+    buildCommand: npm ci && node apps/watson-bridge/build-for-host.mjs
+    startCommand: node apps/watson-bridge/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # The page's origin (the Hackenstein preview); unset allows any origin.
+      - key: WATSON_CORS_ORIGINS
+        sync: false

@@ -123,3 +123,9 @@ npx jest apps/watson-bridge/tests --runInBand
 Covers: KID preserved through the evidence mapping, `POST /report` returning
 a full conclusion for cited facts, empty citations handled cleanly, and
 `/health`.
+
+## Host (Render)
+
+Blueprint: `watson/apps/watson-bridge/render.yaml` (Render > New > Blueprint > this repo, branch `watson-bridge-host`). Build: `npm ci && node apps/watson-bridge/build-for-host.mjs` from `watson/`, which builds the bridge's own packages in dependency order. Start: `node apps/watson-bridge/dist/index.js`. No key, deterministic path only.
+
+CORS: the browser page calls the bridge from another origin. `WATSON_CORS_ORIGINS` (comma-separated) limits who may; unset allows any origin, safe because the bridge holds no key.
